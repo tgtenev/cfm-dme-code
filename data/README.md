@@ -1,8 +1,8 @@
 # The data
 
-The scripts read eleven datasets.
+The scripts read fifteen datasets.
 SPARC is redistributed in `sparc/` under its authors' CC BY 4.0 license.
-The other ten are public, but they are not redistributed here.
+The other fourteen are public, but they are not redistributed here.
 Each is fetched from its source into the folder named below, where `SHA256SUMS` gives the SHA-256 of every file as it was fetched on the date given, so that a new fetch can be checked with `sha256sum -c SHA256SUMS` run inside the folder.
 A catalog that its host updates in place may differ from the copy used, and the checksums show where.
 Git ignores everything in these folders except the checksum files.
@@ -20,6 +20,10 @@ Git ignores everything in these folders except the checksum files.
 | `harris-mwgc-2010-2026-11-15/` | W. E. Harris, the catalog of parameters for Milky Way globular clusters, 2010 edition, cited as Harris 1996 (2010 edition), AJ 112, 1487, saved as `mwgc.dat.txt` | https://physics.mcmaster.ca/~harris/mwgc.dat, fetched by hand because the host refuses automated agents | 2026-11-15 | `globular-clusters/` |
 | `sparc-velocities-2026-11-22/` | Positions and heliocentric velocities of the SPARC galaxies: the replies of the Sesame name resolver (`sesame/`) and of three VizieR catalogs (`vizier/`): the Updated Nearby Galaxy Catalog (J/AJ/145/101), the ALFALFA HI source catalog (J/ApJ/861/49) and the homogenized HI data of HYPERLEDA (VII/238), with a manifest of every request | the VizieR mirror at the Harvard-Smithsonian Center for Astrophysics, https://vizier.cfa.harvard.edu, queried by the four `fetch_*.py` scripts in `rotation-curves/` | 2026-11-22 | `rotation-curves/layer_direction_test.py` |
 | `baumgardt-gc/` | The globular-cluster database of H. Baumgardt and M. Hilker, MNRAS 478, 1520 (2018), with its later updates: the combined table `combined_table.txt` (fetched 2026-07-17) and, in `pages/`, the velocity-dispersion page `veldis.html`, the N-body fit figures `rvfit/<cluster>_rvfit.pdf` and the stellar velocities of NGC 2419 `rv/ngc2419.txt` (fetched 2026-10-10) | https://people.smp.uq.edu.au/HolgerBaumgardt/globular/ | 2026-07-17 and 2026-10-10 | `globular-clusters/`, `mond-classes/` |
+| `nestorshachar2023-rc100-journal-tables-2026-11-07/` | Table B1 of A. Nestor Shachar et al., ApJ 944, 78 (2023), RC100, the best-fit parameters of 100 disks at z = 0.6 to 2.5, as copied from the journal's article page into `tableB1_as_pasted.tsv` (tab-separated, cells "value (error)") | https://iopscience.iop.org/article/10.3847/1538-4357/aca9cf, copied by hand because the host refuses automated agents | 2026-11-07 | `high-redshift/` |
+| `msa3d-2026/` | Tables 1 and 3 of J. M. Espejo Salcedo et al., arXiv:2606.27853v1 (2026), MSA-3D, in the paper's HTML version `html_2606.27853v1.html` | https://arxiv.org/html/2606.27853v1 | 2026-11-07 | `high-redshift/fractions_and_velocities.py` |
+| `ubler2017-kmos3d-tfr/` | Table E1 of H. Übler et al., ApJ 842, 121 (2017), the Tully–Fisher sample of KMOS3D, as table 3 of the VizieR catalog J/ApJ/842/121 (`vizier_J_ApJ_842_121_table3.tsv`) | https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/842/121/table3&-out.max=unlimited&-out.all | 2026-11-07 | `high-redshift/fractions_and_velocities.py` |
+| `wisnioski2019-kmos3d/` | Table 5 of E. Wisnioski et al., ApJ 886, 124 (2019), the KMOS3D galaxy catalogue, as table 5 of the VizieR catalog J/ApJ/886/124 (`table5.tsv`) | https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/886/124/table5&-out.max=unlimited&-out.all | 2026-11-07 | `high-redshift/fractions_and_velocities.py` |
 
 The archives of ACT DR6, KiDS-1000, Vikhlinin et al. and Viola et al. are kept with their extracted contents, so that both can be checked.
 The checksums of every dataset but the Baumgardt database were recorded when it was fetched.

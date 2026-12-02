@@ -1,0 +1,27 @@
+THE TEST WITH WIDER PRIORS (gas_layer_baseline_wide_priors.py): priors of 0.25 dex on the disk and bulge mass-to-light
+ratios, centred at 0.5 and 0.7. The reference values that the lines below quote in brackets are those of the
+test with priors of 0.10 dex. Nothing else differs from gas_layer_baseline.py.
+
+The gas-layer baseline test, T11 (the empirical function), input 'model'.
+Delta chi^2 SDs from 300 galaxy-bootstrap draws; slope SDs from 2000.
+================================================================================================================
+   153 galaxies, 3168 points; validity masks identical: True
+
+Part 1. The three models fitted to the data (M is the relation's fit of aqual-refit-main-T11-results.txt)
+   M midplane relation:        a0 = 0.9979e-10, chi^2 = 3447.80
+   R gas-layer relation:       a0 = 0.9827e-10, chi^2 = 3359.88
+   F gas-layer full solution:  a0 = 0.8546e-10, chi^2 = 3474.28  [26 s]
+   Delta chi^2 F minus R    +114.4 +/-  109.2 (+1.05 SD)
+   Delta chi^2 R minus M     -87.9 +/-   47.3 (-1.86 SD)
+   Delta chi^2 F minus M     +26.5 +/-  124.8 (+0.21 SD)
+   [part 1: 29 s]
+
+Part 2. The baseline test: R (gas-layer relation) as the baseline, F (gas-layer full solution) as the alternative
+   mock of F: R refitted a0 = 0.9300e-10, chi^2 = 266.23; F refitted a0 = 0.8547e-10, chi^2 = 0.06; expected Delta chi^2 (F minus R) -266.2
+   mock of R: R refitted a0 = 0.9828e-10, chi^2 = 0.06; F refitted a0 = 0.8277e-10, chi^2 = 248.26; expected Delta chi^2 (F minus R) +248.2
+   observed +114.4 +/- 109.2: from F's expectation +3.48 SD, from R's expectation -1.23 SD  [51 s]
+   Slope test, refit residuals of R on the unabsorbed AQUAL part (1 if F is right, 0 if R is): slope +0.491 +/- 0.269; rejection of F 1.9 SD, of R +1.8 SD; rms of the unabsorbed part 0.0360 dex (3165 points)
+      the unabsorbed part: median |.| 0.0049 dex, points beyond 0.05 dex 195, beyond 0.1 dex 81
+   Reverse slope test, refit residuals of F on the unabsorbed -(AQUAL part) (1 if R is right, 0 if F is): slope +0.391 +/- 0.313; rejection of R 1.9 SD, of F +1.2 SD; rms 0.0316 dex
+   Scatter of the residuals about each model: R 0.0986 dex, F 0.0963 dex
+   [part 2: 80 s]

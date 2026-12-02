@@ -1,0 +1,38 @@
+The RC100 test of the frozen scale restricted to the disks below the mass threshold in the standard relation
+kept: 79 of 100 disks; at z <= 1.2 28 of 33, beyond 51 of 67 (M200c from Moster et al. 2013 below 1e+13 Msun)
+
+V_b^2 from the paper's decomposition
+  kept, all z (79 disks): the law as it stands: mean rho -0.079 dex, chi2 130.0
+      masses shifted, scale frozen:   D = +0.034 dex, chi2 119.6
+      scale indexed, masses as given: n = +0.07 (-0.07 to +0.21), chi2 129.6;  n = 1 (a scale that tracks H): chi2 294.6, against 130.0 frozen
+      both free:                      D = +0.090 dex, n = -0.95, chi2 105.6
+  kept, z <= 1.2 (28 disks): the law as it stands: mean rho -0.121 dex, chi2 53.1
+      masses shifted, scale frozen:   D = +0.044 dex, chi2 45.8
+      scale indexed, masses as given: n = +0.68 (+0.30 to +1.09), chi2 47.0;  n = 1 (a scale that tracks H): chi2 48.9, against 53.1 frozen
+  kept, z > 1.2 (51 disks): the law as it stands: mean rho -0.057 dex, chi2 77.0
+      masses shifted, scale frozen:   D = +0.027 dex, chi2 73.2
+      scale indexed, masses as given: n = -0.02 (-0.19 to +0.13), chi2 76.9;  n = 1 (a scale that tracks H): chi2 245.7, against 77.0 frozen
+
+V_b^2 from a thin disk with a bulge
+  kept, all z (79 disks): the law as it stands: mean rho +0.001 dex, chi2 55.3
+      masses shifted, scale frozen:   D = -0.003 dex, chi2 55.3
+      scale indexed, masses as given: n = -0.35 (-0.71 to -0.03), chi2 53.6;  n = 1 (a scale that tracks H): chi2 100.9, against 55.3 frozen
+      both free:                      D = +0.096 dex, n = -1.46, chi2 49.8
+  kept, z <= 1.2 (28 disks): the law as it stands: mean rho -0.072 dex, chi2 18.8
+      masses shifted, scale frozen:   D = +0.062 dex, chi2 17.4
+      scale indexed, masses as given: n = +0.76 (+0.22 to +1.23), chi2 17.3;  n = 1 (a scale that tracks H): chi2 17.5, against 18.8 frozen
+  kept, z > 1.2 (51 disks): the law as it stands: mean rho +0.041 dex, chi2 36.4
+      masses shifted, scale frozen:   D = -0.039 dex, chi2 35.4
+      scale indexed, masses as given: n = -0.74 (-3.50 to -0.25), chi2 32.5;  n = 1 (a scale that tracks H): chi2 83.4, against 36.4 frozen
+
+V_b^2 from a thick disk with a bulge
+  kept, all z (79 disks): the law as it stands: mean rho -0.043 dex, chi2 57.5
+      masses shifted, scale frozen:   D = +0.040 dex, chi2 55.8
+      scale indexed, masses as given: n = -0.01 (-0.28 to +0.23), chi2 57.5;  n = 1 (a scale that tracks H): chi2 89.0, against 57.5 frozen
+      both free:                      D = +0.138 dex, n = -1.45, chi2 50.5
+  kept, z <= 1.2 (28 disks): the law as it stands: mean rho -0.110 dex, chi2 21.1
+      masses shifted, scale frozen:   D = +0.100 dex, chi2 17.4
+      scale indexed, masses as given: n = +1.11 (+0.59 to +1.54), chi2 17.4;  n = 1 (a scale that tracks H): chi2 17.5, against 21.1 frozen
+  kept, z > 1.2 (51 disks): the law as it stands: mean rho -0.006 dex, chi2 36.4
+      masses shifted, scale frozen:   D = +0.006 dex, chi2 36.4
+      scale indexed, masses as given: n = -0.25 (-0.72 to +0.08), chi2 35.7;  n = 1 (a scale that tracks H): chi2 71.5, against 36.4 frozen

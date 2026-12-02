@@ -1,0 +1,21 @@
+The law against the dark-matter fractions and circular velocities of disks at redshift 0.5 to 2.5
+law: free volume 0.19, scale a0 = 9.760e-11 m/s^2; offsets are measured minus the law's, with standard errors
+
+1. RC100: the dark-matter fraction within R_e, measured minus the law's 1 - 1/nu
+ z 0.6 to 1.2
+  thin disk with a bulge                         N  33: mean +0.084 +- 0.024 (+3.6 standard errors), scatter 0.136
+  thick disk (q0 = 0.25) with a bulge            N  33: mean +0.070 +- 0.024 (+3.0 standard errors), scatter 0.136
+  the paper's decomposition                      N  33: mean +0.068 +- 0.026 (+2.7 standard errors), scatter 0.147
+ z 1.2 to 2.5
+  thin disk with a bulge                         N  67: mean +0.083 +- 0.018 (+4.6 standard errors), scatter 0.148
+  thick disk (q0 = 0.25) with a bulge            N  67: mean +0.067 +- 0.018 (+3.8 standard errors), scatter 0.146
+  the paper's decomposition                      N  67: mean +0.050 +- 0.019 (+2.6 standard errors), scatter 0.159
+
+2. MSA-3D: the dark-matter fraction within R_e in the paper's decomposition, measured minus the law's
+  golden sample                                  N  23: mean +0.203 +- 0.032 (+6.3 standard errors), scatter 0.154
+  all disks                                      N  30: mean +0.189 +- 0.029 (+6.6 standard errors), scatter 0.157
+
+3. KMOS3D at z ~ 0.9: log v_circ,max measured minus the law's log V at 2.2 R_d, with the KMOS3D radii
+  matched without ambiguity and with a radius: 57 of the 65 galaxies at z < 1.1; median R_e 4.41 kpc
+  thin disk with a bulge                         N  57: mean +0.069 +- 0.012 dex (+5.8 standard errors), scatter 0.090
+  thick disk (q0 = 0.25) with a bulge            N  57: mean +0.092 +- 0.012 dex (+7.8 standard errors), scatter 0.089

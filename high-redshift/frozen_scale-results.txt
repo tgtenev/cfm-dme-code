@@ -1,0 +1,64 @@
+The RC100 disks with the shift of the baryonic masses and the redshift index of the law's scale free
+law: delta_fv = 0.19, a0 = 9.760e-11 m/s^2; background: flat, Omega_m = 0.3152; 100 disks, 33 at z <= 1.2 and 67 beyond; E(z) from 1.41 to 3.80
+the total field at R_e in units of a0: median 2.73 (16 to 84 percent 1.46 to 5.94); the law's baryonic share mu(X): median 0.762; the paper's 1 - f_DM: median 0.695
+rho = log10(V_b^2/V_c^2) + D - log10 mu(X/E^n), in dex. D is the shift of the baryonic masses, n the index of the scale, a0 (H(z)/H0)^n.
+
+V_b^2 from the paper's decomposition (median error of rho 0.106 dex)
+  all 100 (100 disks): the law as it stands: mean rho -0.064 +- 0.016 dex (scatter 0.162), chi2 156.2
+      masses shifted, scale frozen:   D = +0.025 (+0.017 to +0.035) dex, chi2 147.0
+      scale indexed, masses as given: n = +0.03 (-0.08 to +0.14), chi2 156.1;  n = 1 (a scale that tracks H): chi2 413.0
+      a constant factor on the scale: 1.09 (0.98 to 1.21), chi2 155.2
+      both free:                      D = +0.070 (+0.054 to +0.089) dex, n = -0.80 (-1.30 to -0.49), chi2 131.6
+  z <= 1.2 (33 disks): the law as it stands: mean rho -0.098 +- 0.030 dex (scatter 0.175), chi2 56.4
+      masses shifted, scale frozen:   D = +0.037 (+0.023 to +0.053) dex, chi2 50.3
+      scale indexed, masses as given: n = +0.43 (+0.08 to +0.81), chi2 53.6;  n = 1 (a scale that tracks H): chi2 60.8
+      a constant factor on the scale: 1.28 (1.08 to 1.55), chi2 52.9
+  z > 1.2 (67 disks): the law as it stands: mean rho -0.048 +- 0.019 dex (scatter 0.154), chi2 99.8
+      masses shifted, scale frozen:   D = +0.020 (+0.010 to +0.032) dex, chi2 95.9
+      scale indexed, masses as given: n = -0.02 (-0.14 to +0.10), chi2 99.8;  n = 1 (a scale that tracks H): chi2 352.3
+      a constant factor on the scale: 0.99 (0.87 to 1.14), chi2 99.8
+  all but the two odd rows (98 disks): the law as it stands: mean rho -0.071 +- 0.015 dex (scatter 0.153), chi2 146.9
+      masses shifted, scale frozen:   D = +0.028 (+0.019 to +0.037) dex, chi2 136.1
+      scale indexed, masses as given: n = +0.09 (-0.00 to +0.18), chi2 145.7;  n = 1 (a scale that tracks H): chi2 369.7
+      a constant factor on the scale: 1.14 (1.04 to 1.26), chi2 144.2
+      both free:                      D = +0.063 (+0.048 to +0.084) dex, n = -0.58 (-0.99 to -0.34), chi2 127.3
+
+V_b^2 from a thin disk with a bulge (median error of rho 0.270 dex)
+  all 100 (100 disks): the law as it stands: mean rho +0.022 +- 0.023 dex (scatter 0.230), chi2 65.4
+      masses shifted, scale frozen:   D = -0.026 (-0.047 to -0.004) dex, chi2 64.5
+      scale indexed, masses as given: n = -0.53 (-0.88 to -0.24), chi2 61.4;  n = 1 (a scale that tracks H): chi2 129.4
+      a constant factor on the scale: 0.74 (0.57 to 0.93), chi2 63.7
+      both free:                      D = +0.056 (+0.019 to +0.079) dex, n = -1.20 (-1.85 to -0.54), chi2 59.6
+  z <= 1.2 (33 disks): the law as it stands: mean rho -0.045 +- 0.037 dex (scatter 0.215), chi2 19.9
+      masses shifted, scale frozen:   D = +0.035 (-0.001 to +0.069) dex, chi2 19.3
+      scale indexed, masses as given: n = +0.43 (-0.06 to +0.89), chi2 19.3;  n = 1 (a scale that tracks H): chi2 20.6
+      a constant factor on the scale: 1.28 (1.02 to 1.59), chi2 19.1
+  z > 1.2 (67 disks): the law as it stands: mean rho +0.055 +- 0.028 dex (scatter 0.232), chi2 45.6
+      masses shifted, scale frozen:   D = -0.055 (-0.080 to -0.031) dex, chi2 42.8
+      scale indexed, masses as given: n = -0.96 (-3.59 to -0.45), chi2 39.0;  n = 1 (a scale that tracks H): chi2 108.7
+      a constant factor on the scale: 0.37 (0.00 to 0.61), chi2 39.1
+  all but the two odd rows (98 disks): the law as it stands: mean rho +0.003 +- 0.019 dex (scatter 0.191), chi2 45.9
+      masses shifted, scale frozen:   D = -0.011 (-0.028 to +0.008) dex, chi2 45.8
+      scale indexed, masses as given: n = -0.25 (-0.45 to -0.06), chi2 44.9;  n = 1 (a scale that tracks H): chi2 96.0
+      a constant factor on the scale: 0.89 (0.75 to 1.06), chi2 45.6
+      both free:                      D = +0.044 (+0.013 to +0.070) dex, n = -0.68 (-1.15 to -0.28), chi2 44.2
+
+V_b^2 from a thick disk with a bulge (median error of rho 0.270 dex)
+  all 100 (100 disks): the law as it stands: mean rho -0.021 +- 0.023 dex (scatter 0.232), chi2 65.8
+      masses shifted, scale frozen:   D = +0.015 (-0.007 to +0.036) dex, chi2 65.5
+      scale indexed, masses as given: n = -0.15 (-0.42 to +0.07), chi2 65.4;  n = 1 (a scale that tracks H): chi2 112.3
+      a constant factor on the scale: 1.02 (0.83 to 1.22), chi2 65.8
+      both free:                      D = +0.095 (+0.054 to +0.120) dex, n = -1.15 (-1.84 to -0.48), chi2 61.1
+  z <= 1.2 (33 disks): the law as it stands: mean rho -0.083 +- 0.037 dex (scatter 0.215), chi2 21.6
+      masses shifted, scale frozen:   D = +0.072 (+0.037 to +0.108) dex, chi2 19.3
+      scale indexed, masses as given: n = +0.80 (+0.37 to +1.23), chi2 19.4;  n = 1 (a scale that tracks H): chi2 19.6
+      a constant factor on the scale: 1.56 (1.25 to 1.90), chi2 19.0
+  z > 1.2 (67 disks): the law as it stands: mean rho +0.010 +- 0.029 dex (scatter 0.236), chi2 44.2
+      masses shifted, scale frozen:   D = -0.013 (-0.037 to +0.013) dex, chi2 44.1
+      scale indexed, masses as given: n = -0.38 (-0.83 to -0.07), chi2 42.5;  n = 1 (a scale that tracks H): chi2 92.7
+      a constant factor on the scale: 0.67 (0.41 to 0.93), chi2 42.6
+  all but the two odd rows (98 disks): the law as it stands: mean rho -0.040 +- 0.019 dex (scatter 0.192), chi2 47.5
+      masses shifted, scale frozen:   D = +0.030 (+0.013 to +0.049) dex, chi2 46.3
+      scale indexed, masses as given: n = +0.08 (-0.08 to +0.22), chi2 47.4;  n = 1 (a scale that tracks H): chi2 80.7
+      a constant factor on the scale: 1.18 (1.02 to 1.35), chi2 46.8
+      both free:                      D = +0.082 (+0.048 to +0.111) dex, n = -0.64 (-1.14 to -0.22), chi2 44.9

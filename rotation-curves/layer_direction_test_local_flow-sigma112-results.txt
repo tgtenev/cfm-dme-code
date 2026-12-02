@@ -1,0 +1,324 @@
+THE TEST WITH THE SPEEDS RELATIVE TO THE LOCAL FLOW (layer_direction_test_local_flow.py)
+In every line below, 'flow speed' is sqrt(w_los^2 + 2 sigma^2) with sigma = 112 km/s per component, and 'u_los' is
+w_los, the line-of-sight velocity relative to the Local Group's motion along the same line. The Monte Carlo draws w_los
+with its error and two transverse components with sigma. Nothing else differs from layer_direction_test.py.
+
+THE DIRECTION OF A NEW LAYER AGAINST THE INNER ROTATION CURVES AND THE SPEEDS THROUGH THE FABRIC
+======================================================================================================================
+law: the boost law of Paper I, Eq. (8), at delta = 0.19, a0 = 9.76e-11 m/s^2, on SPARC's tabulated field; the fit
+machinery of refit_core.py refits every galaxy's ratios, distance and inclination over all points with g_bar > 0.
+153 galaxies, total chi^2 4323.67.
+trail: Delta = F 2 v T nu^p, T = (1/Gamma) (nu - 1 + delta)/delta, 1/Gamma the mean interval between renewal events,
+190 to 650 yr; the gradient rule p = 1, F 1.0 to 2.6; the flux rule p = 0, F 0.85 to 0.92.
+frame: the Sun 369.82 km/s toward (l, b) = (264.021, 48.253); the Local Group 627 km/s toward (276, 30);
+H0 = 73.0 km/s/Mpc for the Hubble flow at SPARC's distance; relative transverse velocity 200 km/s per component.
+
+1. THE SAMPLE: THE LAW'S BOOST nu(g_bar/a0) AT THE INNERMOST VALID POINT, AT THE FITTED RATIOS
+   boost above 10: 9 galaxies; above 5: 32 galaxies (of 153 with two or more valid points)
+   galaxy        f_D  D (Mpc)   r_in (kpc)  boost   nu(X_obs)  residual  sigma_obs | 2nd point: r, boost, residual
+   CamB           2    3.36 +/-  0.26   0.16     9.73    56.77   -0.801   0.656   |  0.41   6.68 -0.622
+   D512-2         1   15.20 +/-  4.56   0.96     5.52     5.68   -0.014   0.112   |  1.92   5.43 +0.006
+   D564-8         2    8.79 +/-  0.28   0.51     8.11    15.25   -0.299   0.162   |  1.02   7.99 -0.112
+   DDO064         1    6.80 +/-  2.04   0.10    23.45     8.91   +0.450   0.639   |  0.30   8.96 +0.214   *
+   DDO154         2    4.04 +/-  0.20   0.49     5.79     8.71   -0.203   0.110   |  0.99   5.78 -0.121
+   DDO170         1   15.40 +/-  4.62   1.87     5.42     6.27   -0.075   0.104   |  3.36   5.51 +0.049
+   F565-V2        1   51.80 +/- 10.40   1.26     6.94    11.89   -0.260   0.403   |  2.51   6.04 -0.092
+   F568-3         1   82.40 +/-  8.24   0.64     5.29    14.62   -0.496   0.604   |  1.18   4.67 -0.333
+   F583-1         1   35.40 +/-  8.85   0.26     6.78     4.98   +0.159   0.775   |  0.44   5.56 -0.499
+   F583-4         1   53.30 +/- 10.70   0.22     7.31     6.61   +0.050   0.400   |  0.76   4.49 -0.013
+   IC2574         2    3.91 +/-  0.20   0.85    14.94    22.14   -0.180   0.047   |  1.14  13.88 -0.146   *
+   KK98-251       1    6.80 +/-  2.04   0.25    11.10    23.80   -0.352   0.411   |  0.41   9.11 -0.247   *
+   NGC0100        1   13.50 +/-  4.05   0.23     5.36    19.56   -0.622   1.046   |  0.69   3.92 -0.334
+   NGC3109        2    1.33 +/-  0.07   0.26    16.15    27.31   -0.239   0.232   |  0.52  12.57 -0.128   *
+   NGC4068        2    4.37 +/-  0.22   0.21     6.34    19.78   -0.541   0.679   |  0.64   4.49 -0.311
+   UGC00731       1   12.50 +/-  3.75   0.91     6.12     4.04   +0.221   0.082   |  1.81   5.57 +0.230
+   UGC00891       1   10.20 +/-  3.10   1.48     5.00     8.05   -0.242   0.113   |  2.97   4.90 -0.050
+   UGC01281       2    5.27 +/-  0.24   0.38    10.91    22.20   -0.328   0.453   |  0.54   8.93 -0.268   *
+   UGC04278       1    9.51 +/-  2.85   0.14     7.63    20.42   -0.463   0.883   |  0.42   4.97 -0.220
+   UGC04483       2    3.34 +/-  0.31   0.08     5.93     8.35   -0.170   0.476   |  0.24   4.28 -0.170
+   UGC05005       1   53.70 +/- 10.70   0.78     5.03    10.13   -0.350   0.487   |  2.34   4.54 -0.178
+   UGC05750       1   58.70 +/- 11.70   0.31    11.06    77.79   -0.879   1.262   |  1.47   5.99 -0.446   *
+   UGC05764       1    7.47 +/-  2.24   0.36     6.45     4.44   +0.196   0.092   |  0.73   4.79 +0.062
+   UGC05829       1    8.64 +/-  2.59   0.63     8.96     8.25   +0.040   0.300   |  1.26   7.28 +0.166
+   UGC05918       1    7.66 +/-  2.30   0.56     7.36     6.74   +0.044   0.207   |  1.11   7.15 +0.152
+   UGC06667       4   18.00 +/-  2.50   0.87     8.11     6.57   +0.104   0.150   |  1.74   7.29 +0.212
+   UGC07559       2    4.97 +/-  0.25   0.36     6.02    11.56   -0.319   0.304   |  0.72   5.13 -0.238
+   UGC07577       2    2.59 +/-  0.13   0.38    14.32    29.35   -0.326   0.512   |  0.57   9.73 -0.422   *
+   UGC07866       2    4.57 +/-  0.23   0.33     5.17     6.02   -0.078   0.293   |  0.66   5.34 +0.040
+   UGC08837       2    7.21 +/-  0.36   0.52    11.51    24.40   -0.346   0.256   |  1.05   9.89 -0.122   *
+   UGCA442        2    4.35 +/-  0.22   0.42     6.79     7.53   -0.051   0.125   |  1.26   4.75 -0.106
+   UGCA444        2    0.98 +/-  0.05   0.12    14.55     8.67   +0.245   0.351   |  0.19  15.58 +0.323   *
+   (* boost above 10)
+
+2. THE SPEEDS THROUGH THE FABRIC (km/s)
+   v_hel and its source; cz_CMB; u_los = cz_CMB - H0 D with its error H0 e_D (+) the velocity error; the Local Group's
+   line-of-sight and transverse parts there; w_los = u_los minus the Local Group's line-of-sight part; the flow speed
+   (transverse part equal to the Local Group's); the Monte Carlo's 16th, 50th and 84th percentiles.
+   galaxy        v_hel   cz_CMB   u_los +/- err   LG_los LG_perp   w_los  v_flow  v_16  v_50  v_84  source of v_hel
+   CamB            77.0     24.2      57 +/-   20    -278    562      57    168   461   637   824  Sesame Sca 2004AJ....127.2031K
+   D512-2         830.0   1018.2    -268 +/-  333     177    601    -268    312   522   717   922  ALFALFA AGC 242165
+   D564-8         483.0    759.4    -232 +/-   21     350    520    -232    281   388   570   759  ALFALFA AGC 191794
+   DDO064         521.0    791.2      -4 +/-  149     299    551      -4    158   500   675   856  Sesame Sca 2022ApJS..261...21Y
+   DDO154         374.0    648.2      43 +/-   15     311    545      43    164   526   678   849  Sesame Sca 2022ApJS..261...21Y
+   DDO170         940.0   1204.9    -221 +/-  337     301    550    -221    272   478   676   880  Sesame Sca 2022ApJS..261...21Y
+   F565-V2       3683.0   3978.9    -174 +/-  759     372    505    -174    236   537   817  1248  ALFALFA AGC 196124
+   F568-3        5907.0   6223.5    -191 +/-  602     399    484    -191    248   489   739  1074  ALFALFA AGC 201888
+   F583-1        2267.0   2360.6    -277 +/-  646      53    625    -277    319   617   866  1211  VII/238 PGC 86657
+   F583-4        3611.0   3714.9    -252 +/-  781      76    622    -252    297   638   909  1336  VII/238 PGC 86660
+   IC2574          48.0    139.1     -81 +/-   15     -66    624     -81    178   485   672   863  Sesame Sca 2020ApJ...902..145K
+   KK98-251       126.0    -51.3     -83 +/-  149    -464    421     -83    179   581   742   910  VII/238 PGC 166192
+   NGC0100        847.0    499.7     100 +/-  296    -586    224     100    187   378   615   871  Sesame Sca 2022ApJS..261...21Y
+   NGC3109        403.0    737.5      33 +/-    5     608    154      33    162   655   697   775  Sesame Sca 2012AJ....144....4M
+   NGC4068        208.0    389.7     -28 +/-   17      99    619     -28    161   463   654   847  Sesame Sca 2020ApJ...902..145K
+   UGC00731       638.9    398.2      14 +/-  274    -529    337      14    159   460   687   928  Sesame Sca z 1991RC3v9.C......0D
+   UGC00891       643.0    330.6     101 +/-  226    -515    358     101    188   426   622   826  Sesame Sca 2022ApJS..261...21Y
+   UGC01281       154.0   -109.0      17 +/-   18    -511    364      17    159   549   647   781  Sesame Sca 2022ApJS..261...21Y
+   UGC04278       557.0    707.9     -64 +/-  208      77    622     -64    171   502   692   881  Sesame Sca 2020ApJ...902..145K
+   UGC04483       156.0    213.1      86 +/-   23    -117    616      86    180   458   648   843  Sesame Sca 2020ApJ...902..145K
+   UGC05005      3819.4   4105.6    -170 +/-  781     356    516    -170    233   547   831  1285  Sesame Sca z 2020ApJS..249....3A
+   UGC05750      4167.0   4489.5    -208 +/-  854     412    472    -208    261   537   838  1375  Sesame Sca 2022ApJS..261...21Y
+   UGC05764       582.0    867.8       2 +/-  164     320    539       2    158   504   681   868  Sesame Sca 2022ApJS..261...21Y
+   UGC05829       628.0    903.0     -22 +/-  189     294    554     -22    160   495   680   868  Sesame Sca 2022ApJS..261...21Y
+   UGC05918       339.1    449.7     -77 +/-  168     -32    626     -77    176   497   687   876  Sesame Sca z 2002LEDA.........0P
+   UGC06667       974.0   1165.0    -265 +/-  183     116    616    -265    309   503   689   882  Sesame Sca 2016A&amp;A...595A.118V
+   UGC07559       218.0    468.0    -138 +/-   19     243    578    -138    210   435   618   812  Sesame Sca 2004AJ....127.2031K
+   UGC07577       194.9    416.0      46 +/-    9     181    600      46    165   499   675   857  Sesame Sca 2012AJ....144....4M
+   UGC07866       358.9    596.2      43 +/-   18     219    587      43    164   501   673   857  Sesame Sca z 2002LEDA.........0P
+   UGC08837       140.0    267.7    -270 +/-   27      11    627    -270    313   533   709   893  Sesame Sca 2020ApJ...902..145K
+   UGCA442        267.0    -17.8     -21 +/-   17    -314    543     -21    160   511   670   843  Sesame Sca 2020ApJ...902..145K
+   UGCA444       -130.0   -463.4     -90 +/-    4    -444    442     -90    182   613   723   864  Sesame Sca 2012AJ....144....4M
+   relative line-of-sight velocity w_los over the wide sample: rms 147 km/s, rms after the errors 0 km/s;
+   over the 14 galaxies with TRGB, Cepheid or supernova distances: rms 113 km/s, after the errors 112 km/s
+   error of u_los, distances from TRGB: 14 galaxies, 4 to 27 km/s
+   error of u_los, distances from Ursa Major: 1 galaxies, 183 to 183 km/s
+   error of u_los, distances from Hubble flow: 17 galaxies, 149 to 854 km/s
+   source of the heliocentric velocity over the 153 galaxies of the fit: ALFALFA 9, Sesame 141, VII/238 3
+   Monte Carlo over the wide sample: 16th percentiles 378 to 655 km/s, 84th percentiles 759 to 1375 km/s
+   flow speed over the wide sample: 158 to 319 km/s, median 180; |u_los| 2 to 277, median 85
+   check, all galaxies: the resolver's velocity minus the Updated Nearby Galaxy Catalog's for 56 galaxies: median +0.0 km/s, within 20 km/s for 55, largest -23.0 km/s (NGC6503)
+   check, the wide sample: the resolver's velocity minus the Updated Nearby Galaxy Catalog's for 18 galaxies: median +0.0 km/s, within 20 km/s for 18, largest -11.1 km/s (UGC07577)
+   check, all galaxies: the resolver's velocity minus the homogenized HI velocity of VII/238 for 139 galaxies: median +0.0 km/s, within 20 km/s for 122, largest -2981.0 km/s (UGC05750)
+   check, the wide sample: the resolver's velocity minus the homogenized HI velocity of VII/238 for 25 galaxies: median -0.1 km/s, within 20 km/s for 23, largest -2981.0 km/s (UGC05750)
+
+3. THE TRAIL AT THE INNERMOST POINT, OVER THE RADIUS (each range over 1/Gamma and F; the law's stretch)
+   galaxy        r_in  nu     T (kyr)    | gradient rule at v_flow, at |u_los|, at v_16-v_84 | flux rule at v_flow, at v_84
+   CamB          0.16   9.73   8.9- 30.5 |  0.187- 1.662  0.063- 0.562  0.512- 8.134 | 0.0163-0.0604 0.2957
+   D512-2        0.96   5.52   4.7- 16.1 |  0.017- 0.154  0.015- 0.132  0.029- 0.455 | 0.0027-0.0098 0.0291
+   D564-8        0.51   8.11   7.3- 25.0 |  0.067- 0.594  0.055- 0.491  0.092- 1.605 | 0.0070-0.0259 0.0700
+   DDO064        0.10  23.45  22.6- 77.4 |  1.720-15.300  0.041- 0.366  5.425-82.647 | 0.0624-0.2309 1.2472
+   DDO154        0.49   5.79   5.0- 17.0 |  0.020- 0.176  0.005- 0.046  0.063- 0.909 | 0.0029-0.0107 0.0556
+   DDO170        1.87   5.42   4.6- 15.8 |  0.007- 0.066  0.006- 0.054  0.013- 0.214 | 0.0012-0.0043 0.0140
+   F565-V2       1.26   6.94   6.1- 21.0 |  0.016- 0.145  0.012- 0.107  0.037- 0.767 | 0.0020-0.0074 0.0391
+   F568-3        0.64   5.29   4.5- 15.3 |  0.019- 0.167  0.014- 0.128  0.037- 0.723 | 0.0030-0.0112 0.0484
+   F583-1        0.26   6.78   6.0- 20.4 |  0.101- 0.902  0.088- 0.783  0.196- 3.425 | 0.0127-0.0471 0.1789
+   F583-4        0.22   7.31   6.5- 22.2 |  0.131- 1.168  0.111- 0.989  0.282- 5.251 | 0.0153-0.0565 0.2542
+   IC2574        0.85  14.94  14.1- 48.4 |  0.090- 0.804  0.041- 0.365  0.247- 3.903 | 0.0051-0.0190 0.0924
+   KK98-251      0.25  11.10  10.3- 35.2 |  0.167- 1.487  0.078- 0.693  0.542- 7.556 | 0.0128-0.0474 0.2410
+   NGC0100       0.23   5.36   4.5- 15.6 |  0.041- 0.360  0.022- 0.192  0.082- 1.677 | 0.0064-0.0238 0.1108
+   NGC3109       0.26  16.15  15.3- 52.5 |  0.315- 2.803  0.064- 0.566  1.277-13.434 | 0.0166-0.0614 0.2944
+   NGC4068       0.21   6.34   5.5- 18.9 |  0.055- 0.489  0.010- 0.086  0.158- 2.574 | 0.0074-0.0273 0.1437
+   UGC00731      0.91   6.12   5.3- 18.2 |  0.012- 0.103  0.001- 0.009  0.034- 0.603 | 0.0016-0.0060 0.0349
+   UGC00891      1.48   5.00   4.2- 14.3 |  0.005- 0.048  0.003- 0.026  0.012- 0.213 | 0.0009-0.0034 0.0151
+   UGC01281      0.38  10.91  10.1- 34.6 |  0.095- 0.841  0.010- 0.090  0.326- 4.125 | 0.0074-0.0273 0.1337
+   UGC04278      0.14   7.63   6.8- 23.3 |  0.130- 1.156  0.048- 0.431  0.382- 5.964 | 0.0145-0.0536 0.2764
+   UGC04483      0.08   5.93   5.1- 17.5 |  0.140- 1.247  0.067- 0.597  0.356- 5.822 | 0.0201-0.0744 0.3473
+   UGC05005      0.78   5.03   4.2- 14.4 |  0.013- 0.115  0.009- 0.084  0.030- 0.635 | 0.0022-0.0081 0.0447
+   UGC05750      0.31  11.06  10.3- 35.1 |  0.196- 1.740  0.156- 1.384  0.402- 9.155 | 0.0150-0.0556 0.2928
+   UGC05764      0.36   6.45   5.6- 19.3 |  0.033- 0.292  0.001- 0.005  0.104- 1.597 | 0.0043-0.0160 0.0876
+   UGC05829      0.63   8.96   8.1- 27.9 |  0.038- 0.337  0.005- 0.046  0.117- 1.830 | 0.0036-0.0133 0.0723
+   UGC05918      0.56   7.36   6.6- 22.4 |  0.031- 0.276  0.014- 0.121  0.087- 1.372 | 0.0036-0.0133 0.0659
+   UGC06667      0.87   8.11   7.3- 25.0 |  0.043- 0.382  0.037- 0.328  0.070- 1.092 | 0.0045-0.0167 0.0476
+   UGC07559      0.36   6.02   5.2- 17.8 |  0.037- 0.333  0.025- 0.219  0.078- 1.289 | 0.0053-0.0196 0.0757
+   UGC07577      0.38  14.32  13.5- 46.2 |  0.172- 1.529  0.048- 0.426  0.520- 7.943 | 0.0102-0.0378 0.1962
+   UGC07866      0.33   5.17   4.4- 14.9 |  0.023- 0.204  0.006- 0.054  0.070- 1.066 | 0.0038-0.0140 0.0729
+   UGC08837      0.52  11.51  10.7- 36.6 |  0.151- 1.347  0.131- 1.161  0.258- 3.844 | 0.0112-0.0414 0.1182
+   UGCA442       0.42   6.79   6.0- 20.5 |  0.032- 0.281  0.004- 0.038  0.101- 1.485 | 0.0040-0.0147 0.0773
+   UGCA444       0.12  14.55  13.7- 47.0 |  0.621- 5.526  0.308- 2.741  2.088-26.174 | 0.0363-0.1344 0.6367
+   the gradient rule at the flow speed: wide sample, trail above a tenth of the radius 12 to 30 of 32, above the radius 1 to 11; boost above 10: above a tenth 7 to 9 of 9, above the radius 1 to 7
+   the flux rule at the flow speed: wide sample, trail above a tenth of the radius 0 to 2 of 32, above the radius 0 to 0; boost above 10: above a tenth 0 to 2 of 9, above the radius 0 to 0
+   the gradient rule at the line-of-sight component: wide sample, trail above a tenth of the radius 4 to 21 of 32, above the radius 0 to 3; boost above 10: above a tenth 3 to 8 of 9, above the radius 0 to 3
+   the flux rule at the line-of-sight component: wide sample, trail above a tenth of the radius 0 to 0 of 32, above the radius 0 to 0; boost above 10: above a tenth 0 to 0 of 9, above the radius 0 to 0
+   the same with the stretch that the observed field gives, nu(X_obs), at the flow speed:
+   the gradient rule: above a tenth of the radius 18 to 30 of 32, above the radius 2 to 17; median 0.1542 to 1.3718
+   the flux rule: above a tenth of the radius 2 to 6 of 32, above the radius 0 to 0; median 0.0101 to 0.0374
+
+4. THE BOOST LEFT (boost_left.py: sheared arrangement; in the plane of motion / normal to it), solved on a grid of
+   the displacement scale K = v F/Gamma (km/s yr) and interpolated in log K. Static check: the undisplaced solve against
+   the spherical law.
+   CamB         static check at the innermost point +0.0008, largest over its radii 0.0020; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.96/0.98, 0.69/0.67, 0.15/0.19
+   D512-2       static check at the innermost point +0.0000, largest over its radii 0.0017; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 1.00/1.00, 0.92/0.90
+   D564-8       static check at the innermost point +0.0000, largest over its radii 0.0013; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.97/0.97, 0.43/0.49
+   DDO064       static check at the innermost point +0.0036, largest over its radii 0.0036; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.60/0.56, -0.11/0.23, -0.07/0.05
+   DDO154       static check at the innermost point +0.0000, largest over its radii 0.0015; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.99/0.99, 0.75/0.72
+   DDO170       static check at the innermost point -0.0001, largest over its radii 0.0020; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 1.00/1.00, 0.98/0.97
+   F565-V2      static check at the innermost point +0.0003, largest over its radii 0.0032; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.99/1.00, 0.85/0.84
+   F568-3       static check at the innermost point +0.0002, largest over its radii 0.0015; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.99/1.00, 0.85/0.83
+   F583-1       static check at the innermost point +0.0002, largest over its radii 0.0035; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.93/0.94, 0.31/0.43
+   F583-4       static check at the innermost point +0.0028, largest over its radii 0.0039; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.98/1.00, 0.82/0.83, 0.19/0.38
+   IC2574       static check at the innermost point +0.0000, largest over its radii 0.0062; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.90/0.89, 0.21/0.30
+   KK98-251     static check at the innermost point +0.0001, largest over its radii 0.0025; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.98/0.99, 0.77/0.75, 0.12/0.20
+   NGC0100      static check at the innermost point +0.0011, largest over its radii 0.0037; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.99/1.00, 0.93/0.96, 0.46/0.52
+   NGC3109      static check at the innermost point +0.0006, largest over its radii 0.0041; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.94/0.96, 0.51/0.55, 0.04/0.13
+   NGC4068      static check at the innermost point +0.0008, largest over its radii 0.0015; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.99/1.00, 0.89/0.91, 0.28/0.42
+   UGC00731     static check at the innermost point +0.0002, largest over its radii 0.0056; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.99/1.00, 0.86/0.83
+   UGC00891     static check at the innermost point +0.0000, largest over its radii 0.0009; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 1.00/1.00, 0.97/0.97
+   UGC01281     static check at the innermost point +0.0002, largest over its radii 0.0076; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.99/1.00, 0.85/0.85, 0.20/0.27
+   UGC04278     static check at the innermost point +0.0004, largest over its radii 0.0063; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.97/0.99, 0.76/0.73, 0.06/0.26
+   UGC04483     static check at the innermost point +0.0008, largest over its radii 0.0008; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.97/0.99, 0.78/0.75, 0.16/0.26
+   UGC05005     static check at the innermost point +0.0005, largest over its radii 0.0025; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.99/1.00, 0.88/0.87
+   UGC05750     static check at the innermost point +0.0003, largest over its radii 0.0036; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.94/0.99, 0.71/0.67, -0.02/0.29
+   UGC05764     static check at the innermost point +0.0002, largest over its radii 0.0031; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.95/0.97, 0.49/0.54
+   UGC05829     static check at the innermost point +0.0004, largest over its radii 0.0082; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.95/0.96, 0.43/0.50
+   UGC05918     static check at the innermost point +0.0000, largest over its radii 0.0066; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.98/0.98, 0.58/0.60
+   UGC06667     static check at the innermost point -0.0000, largest over its radii 0.0078; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.98/0.99, 0.68/0.67
+   UGC07559     static check at the innermost point +0.0001, largest over its radii 0.0013; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.97/0.98, 0.57/0.59
+   UGC07577     static check at the innermost point +0.0017, largest over its radii 0.0078; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.96/0.99, 0.70/0.69, 0.05/0.21
+   UGC07866     static check at the innermost point -0.0000, largest over its radii 0.0028; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 1.00/1.00, 0.99/0.99, 0.71/0.68
+   UGC08837     static check at the innermost point +0.0000, largest over its radii 0.0065; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.99/1.00, 0.89/0.88, 0.23/0.33
+   UGCA442      static check at the innermost point +0.0013, largest over its radii 0.0018; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.99/1.00, 0.93/0.96, 0.49/0.53
+   UGCA444      static check at the innermost point -0.0002, largest over its radii 0.0034; boost left at the innermost point, gradient rule, K = 1e4, 1e5, 1e6: 0.96/0.94, 0.30/0.40, 0.01/0.09
+   static check over the wide sample: largest deviation 0.0082 at the data radii and 0.0036 at the innermost points
+   predicted residual at the innermost point, log10 of the boost left, clipped at -2 (dex):
+      grad-central    the gradient rule, central: the flow speed, the geometric means of 1/Gamma and F, the mean of the two directions
+      grad-rigid      the gradient rule, central with the rigid displacement (the innermost point only)
+      grad-least-flow the gradient rule, least at the flow speed: 190 yr, F = 1.0, the larger boost of the two directions
+      grad-least-los  the gradient rule, least at |u_los|: 190 yr, F = 1.0, the larger boost of the two directions
+      flux-central    the flux rule, central: the flow speed, the geometric means of 1/Gamma and F, the mean of the two directions
+      flux-most       the flux rule, most exposed: the 84th percentile of the speed, 650 yr, F = 0.92, the smaller boost of the two directions
+   galaxy        observed |    grad-central      grad-rigid grad-least-flow  grad-least-los    flux-central       flux-most
+   CamB         -0.801   |          -0.161          +0.009          -0.043          -0.008          -0.004          -0.037
+   D512-2       -0.014   |          -0.002          -0.001          -0.000          -0.000          -0.000          -0.001
+   D564-8       -0.299   |          -0.029          -0.017          -0.004          -0.003          -0.000          -0.004
+   DDO064       +0.450   |          -1.308          -0.199          -0.411          -0.017          +0.018          -0.162
+   DDO154       -0.203   |          -0.003          -0.002          -0.000          -0.000          -0.000          -0.002
+   DDO170       -0.075   |          -0.000          -0.000          +0.000          +0.000          -0.000          -0.000
+   F565-V2      -0.260   |          -0.004          -0.001          -0.000          -0.000          -0.000          -0.003
+   F568-3       -0.496   |          -0.004          -0.002          -0.000          -0.000          -0.000          -0.004
+   F583-1       +0.159   |          -0.065          -0.009          -0.010          -0.009          -0.001          -0.022
+   F583-4       +0.050   |          -0.137          +0.067          -0.032          -0.026          -0.006          -0.048
+   IC2574       -0.180   |          -0.049          -0.023          -0.010          -0.002          -0.000          -0.007
+   KK98-251     -0.352   |          -0.120          -0.030          -0.028          -0.007          -0.001          -0.029
+   NGC0100      -0.622   |          -0.026          +0.002          -0.002          -0.001          -0.001          -0.024
+   NGC3109      -0.239   |          -0.252          -0.060          -0.073          -0.007          -0.002          -0.034
+   NGC4068      -0.541   |          -0.043          +0.014          -0.004          -0.000          -0.002          -0.030
+   UGC00731     +0.221   |          -0.002          -0.001          -0.000          -0.000          -0.000          -0.002
+   UGC00891     -0.242   |          -0.000          -0.000          -0.000          -0.000          -0.000          -0.000
+   UGC01281     -0.328   |          -0.063          -0.002          -0.011          -0.000          -0.001          -0.015
+   UGC04278     -0.463   |          -0.123          +0.048          -0.026          -0.005          -0.004          -0.044
+   UGC04483     -0.170   |          -0.120          +0.010          -0.026          -0.006          -0.005          -0.055
+   UGC05005     -0.350   |          -0.003          -0.002          -0.000          -0.000          -0.000          -0.005
+   UGC05750     -0.879   |          -0.220          +0.151          -0.082          -0.060          -0.008          -0.035
+   UGC05764     +0.196   |          -0.017          +0.001          -0.001          -0.000          -0.000          -0.015
+   UGC05829     +0.040   |          -0.019          +0.003          -0.002          -0.000          -0.000          -0.008
+   UGC05918     +0.044   |          -0.008          -0.003          -0.001          -0.000          -0.000          -0.003
+   UGC06667     +0.104   |          -0.018          -0.003          -0.002          -0.002          -0.000          -0.003
+   UGC07559     -0.319   |          -0.014          -0.002          -0.002          -0.001          -0.000          -0.008
+   UGC07577     -0.326   |          -0.147          +0.072          -0.038          -0.005          -0.002          -0.021
+   UGC07866     -0.078   |          -0.003          -0.002          -0.000          +0.000          -0.000          -0.003
+   UGC08837     -0.346   |          -0.105          -0.040          -0.023          -0.020          -0.001          -0.012
+   UGCA442      -0.051   |          -0.022          +0.005          -0.001          -0.000          -0.001          -0.020
+   UGCA444      +0.245   |          -0.475          -0.147          -0.128          -0.042          -0.005          -0.131
+
+5. THE TESTS
+   boost above 10 (9 galaxies): residual at the innermost point, mean -0.217, median -0.326, rms 0.419 dex; the scatter beyond the observational error that sets chi^2 per point
+      to one for the unmodified law, 0.086 dex
+   a. Spearman's rho of the residual with x, and its two-sided permutation p (no dependence, as the flux rule requires):
+      the flow speed                                   : innermost point -0.533 (p 0.147); two innermost points -0.133 (p 0.743)
+      |u_los|                                          : innermost point -0.533 (p 0.148); two innermost points -0.133 (p 0.741)
+      u_los, signed                                    : innermost point +0.367 (p 0.336); two innermost points -0.100 (p 0.805)
+      w_los                                            : innermost point +0.367 (p 0.339); two innermost points -0.100 (p 0.809)
+      the gradient rule's central trail over the radius: innermost point +0.417 (p 0.267); two innermost points +0.483 (p 0.197)
+      the innermost radius, a control                  : innermost point -0.326 (p 0.385); two innermost points -0.477 (p 0.196)
+      the law's boost there, a control                 : innermost point +0.833 (p 0.008); two innermost points +0.717 (p 0.038)
+   b. the rho that the gradient rule would give: its predicted residuals plus noise, the noise the observed residuals
+      reshuffled or Gaussian with each point's sigma; median, 2.5 to 97.5 percent, and the share of draws at or beyond
+      the observed rho on the observed side
+      grad-central    x = the flow speed                   : observed -0.533; reshuffled +0.233 (-0.250 to +0.717), beyond 0.0000; Gaussian +0.200 (-0.350 to +0.750), beyond 0.0070
+      grad-central    x = the gradient rule's central trail: observed +0.417; reshuffled -0.533 (-0.917 to -0.050), beyond 0.0000; Gaussian -0.500 (-0.833 to +0.017), beyond 0.0008
+      grad-central    x = this case's predicted residual   : observed -0.417; reshuffled +0.533 (+0.050 to +0.917), beyond 0.0000; Gaussian +0.500 (-0.033 to +0.833), beyond 0.0005
+      grad-rigid      x = the flow speed                   : observed -0.533; reshuffled +0.133 (-0.583 to +0.733), beyond 0.0377; Gaussian +0.033 (-0.683 to +0.717), beyond 0.0707
+      grad-rigid      x = the gradient rule's central trail: observed +0.417; reshuffled -0.183 (-0.750 to +0.583), beyond 0.0590; Gaussian -0.117 (-0.683 to +0.567), beyond 0.0700
+      grad-rigid      x = this case's predicted residual   : observed -0.683; reshuffled +0.350 (-0.300 to +0.850), beyond 0.0003; Gaussian +0.183 (-0.650 to +0.850), beyond 0.0195
+      grad-least-flow x = the flow speed                   : observed -0.533; reshuffled +0.100 (-0.650 to +0.717), beyond 0.0512; Gaussian +0.100 (-0.633 to +0.750), beyond 0.0500
+      grad-least-flow x = the gradient rule's central trail: observed +0.417; reshuffled -0.267 (-0.833 to +0.367), beyond 0.0192; Gaussian -0.200 (-0.717 to +0.483), beyond 0.0450
+      grad-least-flow x = this case's predicted residual   : observed -0.333; reshuffled +0.283 (-0.400 to +0.833), beyond 0.0418; Gaussian +0.200 (-0.500 to +0.767), beyond 0.0805
+      grad-least-los  x = the flow speed                   : observed -0.533; reshuffled -0.067 (-0.733 to +0.600), beyond 0.1125; Gaussian -0.017 (-0.717 to +0.700), beyond 0.0870
+      grad-least-los  x = the gradient rule's central trail: observed +0.417; reshuffled -0.067 (-0.700 to +0.617), beyond 0.0917; Gaussian -0.017 (-0.650 to +0.617), beyond 0.1155
+      grad-least-los  x = this case's predicted residual   : observed +0.167; reshuffled +0.133 (-0.600 to +0.767), beyond 0.4680; Gaussian +0.017 (-0.683 to +0.717), beyond 0.3615
+      grad-central    two innermost points, x = the gradient rule's central trail: observed +0.483; reshuffled -0.317 (-0.833 to +0.433), beyond 0.0213; Gaussian -0.333, beyond 0.0103
+      grad-central    two innermost points, x = this case's predicted residual   : observed -0.733; reshuffled +0.367 (-0.400 to +0.850), beyond 0.0030; Gaussian +0.350, beyond 0.0015
+   c. the slope of the residual on each case's predicted residual, weighted least squares with an intercept;
+      the gradient rule requires a slope of 1 and the flux rule a slope of 0
+      grad-central   : slope -0.546 +/- 0.439 (bootstrap 16 to 84 percent -0.839 to -0.381), intercept -0.252 dex; predicted residuals -1.31 to -0.05
+      grad-rigid     : slope -2.896 +/- 1.976 (bootstrap 16 to 84 percent -3.609 to -2.152), intercept -0.283 dex; predicted residuals -0.20 to +0.15
+      grad-least-flow: slope -1.714 +/- 1.415 (bootstrap 16 to 84 percent -2.717 to -1.175), intercept -0.240 dex; predicted residuals -0.41 to -0.01
+      grad-least-los : slope -5.106 +/- 7.888 (bootstrap 16 to 84 percent -11.200 to +6.672), intercept -0.222 dex; predicted residuals -0.06 to -0.00
+   d. level test at the innermost points, chi^2 with the sigma above:
+      grad-central   : mean predicted -0.304 dex; chi^2 15.0 against 9.0 for no change, Delta chi^2 +6.0 on 9 points; largest terms DDO064 +6.9, UGCA444 +3.5, IC2574 -1.6
+      grad-rigid     : mean predicted -0.031 dex; chi^2 8.9 against 9.0 for no change, Delta chi^2 -0.1 on 9 points; largest terms IC2574 -0.8, UGCA444 +0.7, DDO064 +0.5
+      grad-least-flow: mean predicted -0.089 dex; chi^2 9.5 against 9.0 for no change, Delta chi^2 +0.5 on 9 points; largest terms DDO064 +1.3, UGCA444 +0.6, NGC3109 -0.5
+      grad-least-los : mean predicted -0.018 dex; chi^2 8.8 against 9.0 for no change, Delta chi^2 -0.2 on 9 points; largest terms UGC08837 -0.2, UGCA444 +0.2, IC2574 -0.1
+      flux-central   : mean predicted -0.000 dex; chi^2 8.9 against 9.0 for no change, Delta chi^2 -0.1 on 9 points; largest terms DDO064 -0.0, UGCA444 +0.0, NGC3109 -0.0
+      flux-most      : mean predicted -0.050 dex; chi^2 9.2 against 9.0 for no change, Delta chi^2 +0.2 on 9 points; largest terms UGCA444 +0.6, DDO064 +0.4, IC2574 -0.3
+   boost above 5 (32 galaxies): residual at the innermost point, mean -0.191, median -0.221, rms 0.354 dex; the scatter beyond the observational error that sets chi^2 per point
+      to one for the unmodified law, 0.072 dex
+   a. Spearman's rho of the residual with x, and its two-sided permutation p (no dependence, as the flux rule requires):
+      the flow speed                                   : innermost point -0.134 (p 0.465); two innermost points -0.142 (p 0.440)
+      |u_los|                                          : innermost point -0.134 (p 0.464); two innermost points -0.142 (p 0.435)
+      u_los, signed                                    : innermost point -0.124 (p 0.491); two innermost points -0.098 (p 0.591)
+      w_los                                            : innermost point -0.124 (p 0.496); two innermost points -0.098 (p 0.591)
+      the gradient rule's central trail over the radius: innermost point -0.107 (p 0.557); two innermost points -0.236 (p 0.193)
+      the innermost radius, a control                  : innermost point +0.116 (p 0.521); two innermost points +0.245 (p 0.180)
+      the law's boost there, a control                 : innermost point +0.066 (p 0.721); two innermost points +0.017 (p 0.926)
+   b. the rho that the gradient rule would give: its predicted residuals plus noise, the noise the observed residuals
+      reshuffled or Gaussian with each point's sigma; median, 2.5 to 97.5 percent, and the share of draws at or beyond
+      the observed rho on the observed side
+      grad-central    x = the flow speed                   : observed -0.134; reshuffled +0.080 (-0.225 to +0.407), beyond 0.0895; Gaussian +0.073 (-0.226 to +0.376), beyond 0.0870
+      grad-central    x = the gradient rule's central trail: observed -0.107; reshuffled -0.304 (-0.589 to +0.001), beyond 0.1000; Gaussian -0.271 (-0.553 to +0.042), beyond 0.1643
+      grad-central    x = this case's predicted residual   : observed +0.130; reshuffled +0.310 (-0.006 to +0.593), beyond 0.1260; Gaussian +0.277 (-0.047 to +0.560), beyond 0.1800
+      grad-rigid      x = the flow speed                   : observed -0.134; reshuffled +0.038 (-0.311 to +0.378), beyond 0.1703; Gaussian +0.018 (-0.316 to +0.342), beyond 0.1852
+      grad-rigid      x = the gradient rule's central trail: observed -0.107; reshuffled -0.033 (-0.365 to +0.323), beyond 0.3420; Gaussian -0.043 (-0.399 to +0.309), beyond 0.3685
+      grad-rigid      x = this case's predicted residual   : observed -0.303; reshuffled +0.132 (-0.227 to +0.471), beyond 0.0095; Gaussian +0.097 (-0.298 to +0.460), beyond 0.0232
+      grad-least-flow x = the flow speed                   : observed -0.134; reshuffled +0.054 (-0.290 to +0.388), beyond 0.1375; Gaussian +0.035 (-0.299 to +0.359), beyond 0.1600
+      grad-least-flow x = the gradient rule's central trail: observed -0.107; reshuffled -0.128 (-0.452 to +0.215), beyond 0.4532; Gaussian -0.094 (-0.430 to +0.273), beyond 0.4715
+      grad-least-flow x = this case's predicted residual   : observed +0.139; reshuffled +0.125 (-0.221 to +0.437), beyond 0.4672; Gaussian +0.090 (-0.270 to +0.451), beyond 0.3972
+      grad-least-los  x = the flow speed                   : observed -0.134; reshuffled -0.012 (-0.363 to +0.329), beyond 0.2490; Gaussian -0.008 (-0.349 to +0.329), beyond 0.2283
+      grad-least-los  x = the gradient rule's central trail: observed -0.107; reshuffled -0.024 (-0.365 to +0.336), beyond 0.3300; Gaussian -0.017 (-0.364 to +0.353), beyond 0.3115
+      grad-least-los  x = this case's predicted residual   : observed +0.143; reshuffled +0.030 (-0.317 to +0.382), beyond 0.2642; Gaussian +0.012 (-0.349 to +0.366), beyond 0.2535
+      grad-central    two innermost points, x = the gradient rule's central trail: observed -0.236; reshuffled -0.181 (-0.493 to +0.160), beyond 0.3723; Gaussian -0.172, beyond 0.3625
+      grad-central    two innermost points, x = this case's predicted residual   : observed +0.155; reshuffled +0.187 (-0.149 to +0.500), beyond 0.4238; Gaussian +0.189, beyond 0.4228
+   c. the slope of the residual on each case's predicted residual, weighted least squares with an intercept;
+      the gradient rule requires a slope of 1 and the flux rule a slope of 0
+      grad-central   : slope -0.048 +/- 0.378 (bootstrap 16 to 84 percent -0.288 to +0.545), intercept -0.070 dex; predicted residuals -1.31 to -0.00
+      grad-rigid     : slope +0.190 +/- 1.493 (bootstrap 16 to 84 percent -1.059 to +1.935), intercept -0.067 dex; predicted residuals -0.20 to +0.15
+      grad-least-flow: slope -0.265 +/- 1.263 (bootstrap 16 to 84 percent -0.960 to +2.021), intercept -0.070 dex; predicted residuals -0.41 to +0.00
+      grad-least-los : slope +2.754 +/- 6.211 (bootstrap 16 to 84 percent -2.336 to +13.123), intercept -0.062 dex; predicted residuals -0.06 to +0.00
+   d. level test at the innermost points, chi^2 with the sigma above:
+      grad-central   : mean predicted -0.111 dex; chi^2 36.9 against 32.0 for no change, Delta chi^2 +4.9 on 32 points; largest terms DDO064 +7.0, UGCA444 +3.6, IC2574 -2.1
+      grad-rigid     : mean predicted -0.005 dex; chi^2 31.5 against 32.0 for no change, Delta chi^2 -0.5 on 32 points; largest terms IC2574 -1.0, UGCA444 +0.7, DDO064 +0.5
+      grad-least-flow: mean predicted -0.030 dex; chi^2 32.2 against 32.0 for no change, Delta chi^2 +0.2 on 32 points; largest terms DDO064 +1.3, UGCA444 +0.6, NGC3109 -0.5
+      grad-least-los : mean predicted -0.007 dex; chi^2 31.7 against 32.0 for no change, Delta chi^2 -0.3 on 32 points; largest terms UGC08837 -0.2, UGCA444 +0.2, IC2574 -0.1
+      flux-central   : mean predicted -0.001 dex; chi^2 31.9 against 32.0 for no change, Delta chi^2 -0.1 on 32 points; largest terms DDO064 -0.0, UGCA444 +0.0, NGC3109 -0.0
+      flux-most      : mean predicted -0.025 dex; chi^2 32.1 against 32.0 for no change, Delta chi^2 +0.1 on 32 points; largest terms UGCA444 +0.6, UGC05764 +0.4, DDO064 +0.4
+
+6. EVERY GALAXY OF THE WIDE SAMPLE REFITTED WITH EACH RULE'S BOOST LEFT AT ALL ITS RADII (the fit machinery of
+   refit_core.py, the boost left entered as a fixed change of log g per point; Delta chi^2 against the unmodified law
+   on the same sample)
+   the unmodified law on the wide sample: chi^2 780.9
+   grad-central: Delta chi^2 summed -20.0 over 32 galaxies, -16.3 over the 9 with boost above 10; worse by more than 4: 1, better by more than 4: 2
+      most worsened: UGCA444 +4.4, DDO064 +1.3, UGC05764 +0.7, UGC06667 +0.6, F583-4 +0.2; most improved: IC2574 -10.5, NGC3109 -5.6, CamB -2.6, UGC08837 -2.5, KK98-251 -1.2
+   grad-least-flow: Delta chi^2 summed -4.4 over 32 galaxies, -3.5 over the 9 with boost above 10; worse by more than 4: 0, better by more than 4: 0
+      most worsened: UGCA444 +1.0, DDO064 +0.4, UGC05764 +0.0, UGC06667 +0.0, F583-4 +0.0; most improved: IC2574 -2.2, NGC3109 -1.4, CamB -0.6, UGC08837 -0.5, UGC05750 -0.4
+   grad-least-los: Delta chi^2 summed -1.4 over 32 galaxies, -1.1 over the 9 with boost above 10; worse by more than 4: 0, better by more than 4: 0
+      most worsened: UGCA444 +0.3, UGC06667 +0.0, F583-4 +0.0, DDO064 +0.0, UGC05918 +0.0; most improved: IC2574 -0.5, UGC08837 -0.4, UGC05750 -0.3, D564-8 -0.1, NGC3109 -0.1
+   flux-central: Delta chi^2 summed -0.3 over 32 galaxies, -0.2 over the 9 with boost above 10; worse by more than 4: 0, better by more than 4: 0
+      most worsened: UGCA444 +0.0, UGC05764 +0.0, UGC06667 +0.0, F583-4 +0.0, UGC05918 +0.0; most improved: NGC3109 -0.1, CamB -0.1, UGC05750 -0.0, UGC08837 -0.0, IC2574 -0.0
+   flux-most: Delta chi^2 summed -6.0 over 32 galaxies, -4.4 over the 9 with boost above 10; worse by more than 4: 0, better by more than 4: 0
+      most worsened: UGC05764 +0.7, UGCA444 +0.6, UGC06667 +0.3, DDO064 +0.2, UGC00731 +0.2; most improved: NGC3109 -1.7, IC2574 -1.7, CamB -1.1, UGC08837 -0.6, KK98-251 -0.5
+
+7. VARIANTS OF THE SPEED
+   H0 = 67.4 km/s/Mpc: flow speed 158 to 314 km/s (median 176); 16th to 84th percentiles, medians 510 and 863; |u_los| median 77
+   relative transverse velocity 100 km/s: flow speed 158 to 319 km/s (median 180); 16th to 84th percentiles, medians 554 and 766; |u_los| median 85
+   relative transverse velocity 300 km/s: flow speed 158 to 319 km/s (median 180); 16th to 84th percentiles, medians 486 and 986; |u_los| median 85
+
+[437 s]
