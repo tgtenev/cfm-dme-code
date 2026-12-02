@@ -8,7 +8,8 @@ This repository holds the code and the outputs behind two papers by T. G. Tenev:
 Each release is archived on Zenodo with its own DOI.
 Release 1.0.0 holds the code and outputs that Paper I cites.
 Release 1.0.1 adds the test of the stellar normalization of Paper II, Sect. 6.1, the option `--ml-centres` of three scripts with its outputs, and takes the empirical function's upper divisor as 5.60 in the catalogue of unit shapes; every other output is that of 1.0.0.
-Release 1.0.2 adds the tests of the law on disks at redshift 0.5 to 2.5 that Paper I reports in Sect. 4.3, in `high-redshift/`, and two results of Paper II: the test of the direction of a new layer with the speeds relative to the local flow, and the test against the gas layer with the mass-to-light priors widened to 0.25 dex. Its tables give the sections of the versions of the papers that cite it, and every output of 1.0.1 is unchanged.
+Release 1.0.2 adds the tests of the law on disks at redshift 0.5 to 2.5 that Paper I reports in Sect. 4.3, in `high-redshift/`, and two results of Paper II: the test of the direction of a new layer with the speeds relative to the local flow, and the test against the gas layer with the mass-to-light priors widened to 0.25 dex; every output of 1.0.1 is unchanged.
+Release 1.0.3 changes this README only: its tables give the sections of the versions of the papers that cite it, and five entries that pointed to text the papers do not hold are corrected. Every file of code and every output of 1.0.2 is unchanged.
 
 ## Layout
 
@@ -35,14 +36,13 @@ The commands are written with `python`; on Windows, `py -3` serves.
 |---|---|---|---|
 | The constrained fit of the 153 SPARC galaxies with one constant, in sixteen treatments, beside MOND's simple and standard functions and the empirical function at equal freedom; the full field solution; the scales of the comparison functions | §§4.1, 4.2, Table 2, Eq. (14), Appendix D | `rotation-curves/constrained_fit.py`, with `constrained_core.py` and `constrained_solve.py` | `constrained_fit-results.txt` |
 | The fits at each value of the counting factor | §4.2, Table 2, Appendix A | `rotation-curves/counting_factor_menu.py` | `counting_factor_menu-results.txt` |
-| The two-constant fit, a test of the relation between the free volume and the scale; the median shifts of distance and inclination; the bootstrap of the product | §§4.1, 4.2, Figures 5 and 6 | `rotation-curves/two_constant_fit.pl` | `two_constant_fit-results.txt`, `two_constant_fit-frozen-results.txt` |
+| The two-constant fit, a test of the relation between the free volume and the scale; the median shifts of distance and inclination; the bootstrap of the product | §§4.1, 4.2, Figures 5 and 6, Appendix D | `rotation-curves/two_constant_fit.pl` | `two_constant_fit-results.txt`, `two_constant_fit-frozen-results.txt` |
 | The full solution with catalog distances | §4.2 | `rotation-curves/catalog_distances_nodes.py`, `catalog_distances.py` | `catalog_distances-results.txt` |
 | A second implementation of the fit machinery, which reproduces the Perl fit | Data and code availability | `rotation-curves/aqual-refit-fit.py --part machinery` | `aqual-refit-machinery-results.txt` |
 | The data points inside 1 kpc and 0.5 kpc | §4.1 | `rotation-curves/inner_points.py` | `inner_points-results.txt` |
 | The data of Figure 4 | Figure 4 | `rotation-curves/rar_figure_data.py` | `rar-law.tsv`, `rar-simple.tsv`, `rar_figure_data-results.txt` |
 | The data of Figures 5 and 6 | Figures 5 and 6 | `rotation-curves/constrained_fit.py` and `two_constant_fit.pl` | `constrained_fit-valley.csv`; the node table of `two_constant_fit-results.txt` |
 | The layers' mean excess and the share of layers without excess | §3.4 | `field/layer_variation.py` | `layer_variation-results.txt` |
-| The cost of conduction on the scale of the layers | §3.4 | `field/conduction_checks.py` | `conduction_checks-results.txt` |
 | Lensing against dynamics | §5.2 | `field/two_potentials_checks.py` | `two_potentials_checks-results.txt` |
 | The kinetic values that Paper I quotes, the fiducial divisor, slope and onset among them | §§3.4, 3.5 | `kinetics/kinetic_windows.py` | `kinetic_windows-results.txt` |
 | Table 1's MOND column for the globular clusters | Table 1, §3.7 | `globular-clusters/gc_dynamical.py`, then `mond-classes/mond_gc.py` | `mond_gc-results.txt` |
@@ -56,7 +56,7 @@ The commands are written with `python`; on Windows, `py -3` serves.
 | Result | Paper II | Code | Outputs |
 |---|---|---|---|
 | The constrained fit and its full field solution | §§2, 5, 6.1 | `rotation-curves/constrained_fit.py` | `constrained_fit-results.txt` |
-| The exact AQUAL solutions in the disks, their check on a Kuzmin disk, and QUMOND's agreement | §6.1 | `rotation-curves/aqual-disk-densities.py`, `aqual-disk-solver.py` | `aqual-disk-solver-results.txt`, `aqual-disk-solver-validate-results.txt` |
+| The exact AQUAL solutions in the disks and QUMOND's agreement, with the solver's check on a Kuzmin disk | §6.1 | `rotation-curves/aqual-disk-densities.py`, `aqual-disk-solver.py` | `aqual-disk-solver-results.txt`, `aqual-disk-solver-validate-results.txt` |
 | The full solution against the algebraic relation, with catalog distances and wider priors, the slope tests, and the free volume of the two-constant fit | §6.1 | `rotation-curves/aqual-refit-solve.py`, `aqual-refit-fit.py` | `aqual-refit-main-*-results.txt`, `aqual-refit-kuzmin-results.txt` |
 | The same solutions coarse-grained at the catchment length | §6.1 | `rotation-curves/coarse_grained_solve.py`, `coarse_grained_merge.py`, `coarse_grained_fit.py` | `coarse_grained_fit-*-results.txt` |
 | The full solution against the relation averaged over the gas layer: the slope test and the distance from noiseless rotation curves of the full solution; the share of AQUAL's own departure that the data show | §§6.1, 7.3 | `rotation-curves/gas_layer_solve.py`, `gas_layer_baseline.py` | `gas_layer_baseline-model-results.txt`, `gas_layer_baseline-sparc-results.txt` |
@@ -118,7 +118,7 @@ The rest take seconds to minutes.
 - Paper II, Appendix A.5, 2.8 and 3.2 standard deviations: the slopes of `layer_direction_test_local_flow-sigma112-results.txt` and `-sigma200-results.txt` lie (1 − slope)/error below 1.
 - Paper II, Appendix B, the scales 0.951 and 0.948 × 10⁻¹⁰ m s⁻² at the edges of the divisor's window: cH_dS divided by the divisor, 5.42/5.70 and 5.87/6.19, with cH_dS = 5.42 and 5.87 × 10⁻¹⁰ m s⁻² at 67.4 and 73 km/s/Mpc.
 - Paper II §7.3, the 55 to 90 percent of AQUAL's own departure that the data do not show, and the scale's increase of 17 to 28 percent: `gas_layer_baseline-*-results.txt` give the share that the data show as 0.395 and 0.447 by the slope test and 0.106 and 0.180 by the comparison of χ², (E_R − observed)/(E_R − E_F), so that 0.553 to 0.894 is not shown; the increase is 2 × 0.0601 dex times that fraction, 0.0665 to 0.1075 dex, or 16.5 to 28.1 percent.
-- Paper II §6.1, the median departure of about 3 percent: the per-bin medians of `aqual-disk-solver-results.txt` §1 are −0.011 dex, and the median over the 153 galaxies of the column `G_T11_-10.0` of `aqual-refit-gamma-0.csv` and `-1.csv` is −0.0131 dex.
+- Paper II §6.1, the mean departure of 0.03 dex with 0.06 dex rms at the refitted mass-to-light ratios: the lines "Gamma at the full solution's fit" of `aqual-refit-main-T11-results.txt` give a mean of −0.0301 and −0.0303 dex and an rms of 0.0601 and 0.0575 dex on the model's own field and on SPARC's, where Gamma is the logarithm of the full solution's field over the algebraic relation's.
 
 ## Data
 
