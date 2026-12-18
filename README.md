@@ -18,6 +18,7 @@ It adds the code and outputs behind Paper II in the folders `common/`, `lenses/`
 It removes `avalanche/`, the lattice simulation of the avalanche kinetics, which Paper I no longer holds.
 It runs the kinetics of `kinetics/` at the working pair's scale of 0.976 × 10⁻¹⁰ m s⁻², and adds to `globular-clusters/gc_dynamical.py` the ambient factor P computed on Paper I's Eq. (8).
 The released scripts and outputs name the sections of today's Paper I, and quote its values where they compare with them; every other number of their outputs is that of 1.0.4.
+Release 1.0.6 changes the data of Paper II's Figure 6 only: in the row of the GAMA lenses the standard model's marker takes the row's band of 0.3 to 2 Mpc, as the papers' figure now draws it, and every other file of code and output of 1.0.5 is unchanged.
 
 ## Layout
 

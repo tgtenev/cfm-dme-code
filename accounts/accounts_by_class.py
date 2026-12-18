@@ -29,14 +29,6 @@ construction, and the standard model's globular clusters and rotation curves. An
 range alone, the marker stands at the geometric mean of the range. A value that no deposited output holds is null,
 and the results say so.
 
-Where the figure data depart from the drawn figure. The figure drew the rotation curves at 0.9975 with a thin bar,
-from a computation that the deposit does not hold; the figure data take the law at the constrained fit, 0.998 of the
-binned relation (Paper II's Table 2 gives 1.00), with no thin bar. The figure drew this model's web from the slot of
-web_model.py with the drive on the whole field; the figure data take the rule's drive, the model of record, and the two
-are equal at three decimals (Planck 1.001, ACT 0.995, shear 1.683). The standard model's marker in the row of the GAMA
-lenses is, as drawn, the band of log g_bar from -15 to -13, where the row's other markers take the lenses beyond
-0.3 Mpc; the band 0.3 to 2 Mpc gives 0.435.
-
 Inputs, all of them outputs of the deposit:
     globular-clusters/gc_dynamical-figdata.tsv            the 133 clusters with rich kinematics
     rotation-curves/constrained_fit-results.txt            the binned relation below 10^-11 m/s^2
@@ -92,7 +84,6 @@ HALO_KEY = 'gal13:point-wise|0.5'      # the law below 10^13 solar masses, ended
 MOND_KIDS = 'MOND, its own external field, neighbours boosted'
 MOND_GROUPS = 'MOND, its own external field (0.040 a_MOND)'
 STD_GROUPS = 'standard (group_stack.py)'
-GAMA_STD_BAND = 0                      # the band of log g_bar from -15 to -13 of the standard model's GAMA relation
 BANDS = ('0.1-0.3', '0.3-1', '1-3')
 MEDIAN_ERROR = 1.2533                  # the error of a median over that of a mean, sqrt(pi/2) rounded
 ACCOUNTS = ('this model', 'the standard model', 'MOND')         # the figure's order, top to bottom in a row
@@ -206,10 +197,9 @@ row('Galaxies', 'Isolated lenses, KiDS-1000: 0.3 to 2.6 Mpc',
 
 gama = lens('gama')
 rar = acc['galaxies']['rar']['GAMA']['models']
-g_std = rar['standard model']['bands'][GAMA_STD_BAND]
-g_std_03 = rar['standard model']['band_03_2']
+g_std = rar['standard model']['band_03_2']
 g_mond = rar[MOND_KIDS]['band_03_2']
-p_gstd = printed(ACC_RES, ('    standard model  ', '+-'), (g_std[0], g_std[1], g_std_03[0]), '.2f')
+p_gstd = printed(ACC_RES, ('    standard model  ', '+-'), (g_std[0], g_std[1]), '.2f')
 p_gmond = printed(ACC_RES, (f'    {MOND_KIDS}  ', '+-'), (g_mond[0], g_mond[1]), '.2f')
 key_r = f'{rel(ACC_FIG)}: galaxies > rar > GAMA > models >'
 row('Galaxies', 'Isolated lenses, GAMA, spectroscopic isolation: beyond 0.3 Mpc',
@@ -217,11 +207,10 @@ row('Galaxies', 'Isolated lenses, GAMA, spectroscopic isolation: beyond 0.3 Mpc'
                 value=f"{rel(LENS_RES['gama'])} line {gama['edge']}: the column none, every lens a central",
                 error=f"{rel(LENS_RES['gama'])} line {gama['data_line']}: the data over the model, "
                       f"{gama['data_over']} +- {gama['data_over_err']}, its error over its square"),
-    standard_model=entry(1.0 / g_std[0], hollow=True,
-                         value=f'{key_r} standard model > bands[{GAMA_STD_BAND}], the band of log g_bar from -15 to '
-                               f'-13, the inverse of the data over the model (printed: {p_gstd}); the row\'s other '
-                               f'markers take the lenses beyond 0.3 Mpc, and the band 0.3 to 2 Mpc gives '
-                               f'{1.0 / g_std_03[0]:.3f} (band_03_2, printed on the same line)'),
+    standard_model=entry(1.0 / g_std[0], err=g_std[1] / g_std[0] ** 2,
+                         value=f'{key_r} standard model > band_03_2, the band 0.3 to 2 Mpc, the inverse of the '
+                               f'data over the model (printed: {p_gstd})',
+                         error=f'{key_r} standard model > band_03_2, its error over its square (printed: {p_gstd})'),
     MOND=entry(1.0 / g_mond[0], err=g_mond[1] / g_mond[0] ** 2,
                value=f'{key_r} {MOND_KIDS} > band_03_2, the band 0.3 to 2 Mpc, the inverse of the data over the '
                      f'model (printed: {p_gmond})',

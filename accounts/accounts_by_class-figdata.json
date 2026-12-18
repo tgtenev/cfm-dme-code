@@ -91,12 +91,13 @@
     }
    },
    "the standard model": {
-    "value": 0.4619291454796165,
+    "value": 0.4347119382374713,
     "range": null,
-    "error": null,
-    "hollow": true,
+    "error": 0.08685094440738002,
+    "hollow": false,
     "sources": {
-     "value": "accounts/mond_lenses_groups_clusters-figdata.json: galaxies > rar > GAMA > models > standard model > bands[0], the band of log g_bar from -15 to -13, the inverse of the data over the model (printed: accounts/mond_lenses_groups_clusters-results.txt line 78); the row's other markers take the lenses beyond 0.3 Mpc, and the band 0.3 to 2 Mpc gives 0.435 (band_03_2, printed on the same line)"
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: galaxies > rar > GAMA > models > standard model > band_03_2, the band 0.3 to 2 Mpc, the inverse of the data over the model (printed: accounts/mond_lenses_groups_clusters-results.txt line 78)",
+     "error": "accounts/mond_lenses_groups_clusters-figdata.json: galaxies > rar > GAMA > models > standard model > band_03_2, its error over its square (printed: accounts/mond_lenses_groups_clusters-results.txt line 78)"
     }
    },
    "MOND": {
