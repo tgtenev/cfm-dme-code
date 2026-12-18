@@ -6,14 +6,11 @@ Part 2 gives the anisotropy of the Sun's own field under the anisotropic form of
 which the layers' conductivity acts on the Sun's field directly.
 Part 3 gives what the scale-selective coupling leaves: the stretch acts on the field only through its mean over a
 volume one catchment length across, so the only variation is the sampling noise of that mean over the domains of
-the volume, at most 2 A^2 of them by Paper II's Appendix C.
+the volume, at least 2 A^2 of them by Paper I's §4.2.
 
-Supports Paper I section 3.4 (three layers in ten with no excess and a mean excess of 0.44 at the Sun; 6,050
-domains; 0.006 and 0.016 percent per domain; 0.5 and 1.3 percent; under 1e-3 of a wide binary's internal
-acceleration; under 0.006 dex) and section 3.7 (the ratio of 0.69), and Paper II section 3.1 and Table 1 (6,050
-domains; 0.5 percent at the Sun and 1.3 percent at a boost of 30), section 6.3 (0.69), Appendix A.2 (0.47 and 1.25
-percent, 1.3 percent and under 0.006 dex, N of about 50, under 2e-4) and Appendix C (2 A^2 of 6,050 to 6,500, at
-most 0.055 of a catchment length, 3.2 to 11 pc).
+Supports Paper I §4.1 (the ratio of 0.69) and §4.2 (three layers in ten with no excess and a mean excess of 0.44 at
+the Sun; 2 A^2 of 6,050 domains, each at most 0.055 of a catchment length, 3.2 to 11 pc; 0.47 and 1.25 percent,
+1.3 percent and under 0.006 dex, N of about 50; under 1e-3 of a wide binary's internal acceleration; under 2e-4).
 
 Inputs: none. Output: field/layer_variation-results.txt.
 Run from the repository root (under a second; the script writes its output itself):
@@ -139,7 +136,7 @@ for name in tab:
     say(f"   {name} | {one_r / r['g']:.1e}, {one_r:.2e} m/s^2 | {rel / N:.1e}, {rel / N * r['g']:.2e} m/s^2 | "
         f"{noise[name] * 100:.2f} percent | {noise[name] ** 2:.1e} | {n_min:.0f}, a margin of {N / n_min:.0f}")
 
-say("3c. the values that Papers I and II quote")
+say("3c. the values that Paper I quotes")
 for lc in (30.0, 200.0):
     n_ring = L_orb / (lc * PC)
     sharp = math.sqrt(2 * s_bin / (lc * PC)) * dg
@@ -151,8 +148,7 @@ lim_deep = 1 / math.sqrt(N)
 say(f"   in the limit of a large boost the noise of one volume tends to 1 over the root of {N:.0f}, "
     f"{lim_deep * 100:.2f} percent, {math.log10(1 + lim_deep):.4f} dex")
 say(f"   a domain as thick as it is wide is at most {N ** (-1 / 3):.4f} of a catchment length across, "
-    f"{LC[0] * N ** (-1 / 3):.1f} to {LC[1] * N ** (-1 / 3):.1f} pc in the tightened window; at the rod's amplification "
-    f"of 57 a volume one catchment length across holds at least {2 * 57 ** 2} domains")
+    f"{LC[0] * N ** (-1 / 3):.1f} to {LC[1] * N ** (-1 / 3):.1f} pc in the tightened window")
 say(f"   at the Sun the mean excess is {sun['m']:.2f}, the mean number of roughenings {sun['m'] / DELTA:.1f}, and the "
     f"share of layers with no excess {sun['phi']:.2f}")
 

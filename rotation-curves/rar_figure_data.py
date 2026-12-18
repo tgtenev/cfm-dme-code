@@ -1,4 +1,4 @@
-"""The data of Paper I's Figure 4: the radial-acceleration relation of the 153 SPARC galaxies at the minimum of the
+"""The data of Paper I's Figure 5: the radial-acceleration relation of the 153 SPARC galaxies at the minimum of the
 constrained fit and at the fitted scale of MOND's simple function, with the binned residuals of both.
 
 It imports the fit machinery through constrained_core.py (which imports refit_core.py and aqual-refit-fit.py of this
@@ -18,7 +18,7 @@ It writes two files into rotation-curves/, one row per valid point, sorted by ga
 where g_obs' = g_obs/q^2 is the observed acceleration corrected by the fitted distance and inclination, g_bar is
 invariant under them, and the residual is lg g_obs' - lg(nu g_bar). It prints the objectives, the scatter and the
 binned mean residuals in 0.25-dex bins of lg g_bar from -12.6, kept where both laws have 8 points or more, as the lower
-panel of Figure 4 shows them. The figure and the script that draws it are not part of this repository.
+panel of Figure 5 shows them. The figure and the script that draws it are not part of this repository.
 
 Inputs: those of constrained_fit.py (data/sparc/ and the Gamma tables in rotation-curves/, which the loader reads).
 Run from the repository root (about 4 s):

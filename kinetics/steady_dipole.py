@@ -1,10 +1,10 @@
 """The first-order steady trail of the stored axes behind a moving body, from the dipole equation, against the
 extent of the arrangement.
 
-Three rules for the direction of a new layer are compared (Paper II sections 3.1 and A.3):
+Three rules for the direction of a new layer are compared (Paper I §5.2 and Appendix A.2):
     rule A  across the coarse-grained field, the potential gradient
     rule B  across the gradient inside a freshly smoothed, uncrimped domain
-    rule C  across the transmitted flux, the identification that Paper II adopts
+    rule C  across the transmitted flux, the identification that Paper I adopts
 l1.L1.steady solves equation (2) of l1.py: the stored axis is the rule's axis 2 v T upstream, the stretch is the law
 v T upstream, and the field obeys the dipole part of the field equation. The trail of the axes is reported over the
 predicted trail 2 v T nu^p (p = 2, 1, 0 for rules A, B, C) at several radii, for an arrangement that ends at r_out,
@@ -19,7 +19,7 @@ phi1 = r and 1/r of linearized AQUAL, and the particular solutions give for an a
     rule C: trail / (2 v T)      = 1 - (corrections from the body and from r_out).
 The script prints those forms beside the numbers, at the fiducial free volume of 0.19.
 
-Supports Paper II section 3.1 and Appendix A.3: under rule C the trail is 0.85 to 0.92 times 2 v T inside 5 radii
+Supports Paper I §5.2 and Appendix A.2: under rule C the trail is 0.85 to 0.92 times 2 v T inside 5 radii
 for r_out = 50 and 100 R; under rule B it grows as (1/2) ln(R_out/r) times 2 v T nu; under rule A it grows linearly
 with the extent of the arrangement.
 

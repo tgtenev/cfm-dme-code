@@ -15,7 +15,7 @@ body); (b) the same with Phi at r_out continuing the displaced arrangement; (c) 
 the body. Each is solved on the polar grid (128 x 215 cells) and by the dipole equation of l1.py (20,000 nodes),
 at the fiducial free volume of 0.19.
 
-Supports Paper II Appendix A.3: beyond about 2 body radii the field and the flux follow the displaced axes, and one
+Supports Paper I §3.3 and Appendix A.2: beyond about 2 body radii the field and the flux follow the displaced axes, and one
 smoothing removes under 1 percent of the offset (in case (a), f_C falls below 0.01 at r = 2 R).
 
 Inputs: none (imports kinetics/axfem.py and kinetics/l1.py). Output: kinetics/linear_response-results.txt.

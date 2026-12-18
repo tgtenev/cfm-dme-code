@@ -2,7 +2,7 @@ r"""The test of the frozen scale of frozen_scale.py, restricted to the disks tha
 places below the mass threshold.
 
 RESULTS SUPPORTED
-  Paper I, Sect. 4.3. By RC100's own halo masses every disk lies below the mass threshold of about 1e13 solar masses;
+  Paper I §5.3. By RC100's own halo masses every disk lies below the mass threshold of about 1e13 solar masses;
   the relation of Moster, Naab and White (2013) places 5 of the 33 disks at z <= 1.2 and 16 of the 67 beyond above it.
   Without those 21 disks a scale that tracks the expansion rate still costs 165, 46 and 32 in chi2 in the three
   decompositions.

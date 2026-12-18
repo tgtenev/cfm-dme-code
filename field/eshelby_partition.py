@@ -14,7 +14,7 @@ Checks:
     at K0 = -(4/3) mu0 with no misfit of its own, E_int + E_ext = 0 for a compatible dilation, so the continuum is
     passive. The unit expresses e = delta for every k, and Z1 = 1, its largest value.
 
-Supports Paper II section 5.1 and Eq. (11): E_int + E_ext = (1/6)(3 K0 + 4 mu0) eps_u^2 v_u = 0 and
+Supports Paper I §4.2 and Eq. (19): E_int + E_ext = (1/6)(3 K0 + 4 mu0) eps_u^2 v_u = 0 and
 Z1 = (eps_u/delta_fv)^2, with Z1 = 1 at full pinning.
 
 Inputs: none. Output: field/eshelby_partition-results.txt. Needs sympy.
@@ -30,7 +30,7 @@ K = sp.Symbol('K', real=True)
 A = e * a**3 / 3
 E_ext = sp.integrate(6 * mu * A**2 / r**6 * 4 * sp.pi * r**2, (r, a, sp.oo))
 E_ext = sp.simplify(E_ext.subs(a, (3 * v / (4 * sp.pi))**sp.Rational(1, 3)))
-print('0. exterior shear energy E_ext =', E_ext, ' (Paper II Eq. (11): (2/3) mu0 eps_u^2 v_u)')
+print('0. exterior shear energy E_ext =', E_ext, ' (Paper I Eq. (19): (2/3) mu0 eps_u^2 v_u)')
 K0abs = sp.Rational(4, 3) * mu                       # |K0|, which prices the demand of the self-noise closure
 Z1_of = lambda Eext: sp.simplify(2 * Eext / (K0abs * delta**2 * v))
 print('   general: Z1 =', Z1_of(E_ext), ' i.e. (e/delta)^2')

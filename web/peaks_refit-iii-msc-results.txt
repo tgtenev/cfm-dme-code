@@ -1,0 +1,18 @@
+The acoustic peaks refitted, variant iii-msc (peaks_refit.py)
+standard, tau prior: total chi^2 583.01 (peaks_fit.py: 583.01); omega_b 0.02234, omega_c 0.12063, 100theta_MC 1.04081, n_s 0.96273, ln10^10A_s 3.05314, tau 0.05793, A_planck 1.00050
+variant: gathered mass, deficits unboosted, self-consistent drive, mean stretch less one
+   the field of max(offset, 0): the second Hermite term's share of the offset field's variance, by redshift and largest k: z 1090, k to 30/Mpc: 3.66e-03, z 1090, k to 3/Mpc: 1.21e-02, z 500, k to 30/Mpc: 3.23e-03, z 500, k to 3/Mpc: 1.07e-02, z 200, k to 30/Mpc: 3.04e-03, z 200, k to 3/Mpc: 1.01e-02
+   S_PLUS = sqrt(1/4 + the largest share) = 0.5120, taken as 0.512
+   at the standard fit's parameters, without refitting: total 980.01, +397.00 from the standard model
+   coefficient: z 3044: 0.0943, z 1534: 0.1978, z 1090: 0.2738, z 789: 0.3722, z 490: 0.6047, z 305: 0.9925, z 100: 3.0743, z 10: 28.0290
+   TT ratio at l 100, 220, 300, 400, 540, 800: 1.0470, 1.0740, 1.0842, 1.0326, 0.9934, 1.0003
+   run time so far 149 s
+   outer iteration 0: total 708.18; run time 259 s
+   outer iteration 1: total 698.33; run time 400 s
+   outer iteration 2: total 698.59; run time 520 s
+   outer iteration 3: total 698.59; run time 645 s
+   refitted, tau prior: chi^2 698.44 (TT 250.7, TE 257.9, EE 212.3), priors 0.01 + 0.15, total 698.59; Delta +115.58 from the standard model, 10.8 sigma
+      omega_b 0.02126, omega_c 0.12613, 100theta_MC 1.04174, n_s 0.98400, ln10^10A_s 3.04483, tau 0.05667, A_planck 1.00022
+      shifts in the standard fit's sigma: omega_b -7.30, omega_c +4.03, 100theta_MC +2.97, n_s +4.87, ln10^10A_s -0.58, tau -0.19
+      outer iterations 708.18, 698.33, 698.59, 698.59
+Run time 718 s.

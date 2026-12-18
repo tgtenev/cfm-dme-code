@@ -1,6 +1,6 @@
 The gas-layer baseline test, T11 (the empirical function), input 'model'.
 Delta chi^2 SDs from 300 galaxy-bootstrap draws; slope SDs from 2000.
-VARIANT: mass-to-light priors, and the noiseless mocks, centred at 0.55,0.77 (disk, bulge) instead of 0.5,0.7, a test of the stellar normalization (Paper II, Sect. 6.1).
+VARIANT: mass-to-light priors, and the noiseless mocks, centred at 0.55,0.77 (disk, bulge) instead of 0.5,0.7, a test of the stellar normalization (Paper I, Sect. 5.1).
 ================================================================================================================
    153 galaxies, 3168 points; validity masks identical: True
 

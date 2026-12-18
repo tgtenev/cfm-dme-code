@@ -1,0 +1,231 @@
+
+==============================================================================
+0. Data files and their SHA-256 (untrusted downloads, read with numpy.loadtxt)
+==============================================================================
+  smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_bandpowers.dat        0113871c95b026db
+  smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_CMBmarged_cov.dat     1ce3e79dbe1e7285
+  smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_CMBmarged_lensing_fiducial_correction.dat 26f97ac6c742656c
+  binning_matrix_act.txt                                             a88fa3dc1ac5289e
+  binning_matrix_planck.txt                                          05c66f714075a5e1
+  clkk_bandpowers_act.txt                                            7660d216c48aa639
+  clkk_bandpowers_planck.txt                                         4bed1f5593d59fae
+  covmat_act_cmbmarg.txt                                             18ce4a7c542b7e23
+  covmat_actplanck_cmbmarg.txt                                       50900b99f89c3c6a
+  Planck windows: win/window1-9.dat and lensdelta/window1-9.dat
+  CAMB version: 2.0.5
+
+==============================================================================
+1. LCDM baseline: Planck 2018 best fit (TT,TE,EE+lowE+lensing, Plik)
+==============================================================================
+  CAMB: sigma8 = 0.8120 (table 0.8120), S8 = 0.8331 (0.8331), Om = 0.3158 (0.3158), Ob = 0.04939
+  chi* = 13869.3 Mpc = 3.1144 c/H0, z* = 1089.90
+  Limber validation, ratio to CAMB full C_L^kk (nonlinear, Takahashi halofit):
+     L    CAMB [L(L+1)]^2C^pp/2pi   Limber(Weyl)/CAMB   Limber(Om*delta_tot)/CAMB
+      8   9.6820e-08            0.99148             0.99106
+     10   1.0599e-07            0.99454             0.99416
+     20   1.3080e-07            0.99865             0.99838
+     40   1.3779e-07            0.99970             0.99953
+     98   1.0282e-07            0.99996             0.99985
+    196   5.8650e-08            1.00001             0.99993
+    392   2.7012e-08            1.00001             0.99994
+    751   1.0645e-08            0.99990             0.99982
+   1017   6.6585e-09            0.99988             0.99981
+   2032   2.1813e-09            1.00049             1.00043
+   3000   1.1620e-09            1.00260             1.00254
+
+  Bandpower fits of the amplitude A of the PBF spectrum (this computation):
+    Planck 2018 PR3 MV 8-400 (CMB-marginalized cov.)             A = 1.0100 +- 0.0263   chi2(PBF) = 9.13 for 9 bins
+    ACT DR6 baseline 40-763 (CMB-marginalized cov., lens-only)   A = 1.0159 +- 0.0257   chi2(PBF) = 14.08 for 10 bins
+    ACT DR6 + Planck PR4 baseline (CMB-marginalized cov.)        A = 1.0080 +- 0.0206   chi2(PBF) = 19.90 for 19 bins
+  Published: Planck 2018 1.011 +- 0.028 (Planck VIII Eq. 23); ACT DR6 1.013 +- 0.023 (Qu et al. 2024).
+
+  Shear Limber validation against CAMB source windows (PBF, Smail n(z), raw C_l of the convergence):
+    z_mean 0.6: ratio this/CAMB at l = 30, 100, 300, 1000, 2000: 0.9990 1.0031 0.9997 0.9994 0.9995
+    z_mean 1.0: ratio this/CAMB at l = 30, 100, 300, 1000, 2000: 0.9995 1.0034 0.9998 0.9996 0.9998
+
+  Baseline S8 = 0.8331 against the cosmic-shear measurements (tension with Planck S8 = 0.832 +- 0.013,
+  Planck VI Table 1, errors combined in quadrature):
+    KiDS-1000 COSEBIs (Asgari+2021)          S8 = 0.759 +0.024 -0.021   difference 2.7 sigma
+    DES Y3 fiducial (Secco/Amon+2022)        S8 = 0.759 +0.025 -0.023   difference 2.6 sigma
+    DES Y3 LCDM-optimized (Amon+2022)        S8 = 0.772 +0.018 -0.017   difference 2.7 sigma
+    HSC Y3 real space (Li+2023)              S8 = 0.769 +0.031 -0.034   difference 1.9 sigma
+    HSC Y3 Fourier (Dalal+2023)              S8 = 0.776 +0.032 -0.033   difference 1.6 sigma
+    KiDS-Legacy (Wright+2025)                S8 = 0.815 +0.016 -0.021   difference 0.8 sigma
+    DES Y6 NLA (DES Collab. 2026)            S8 = 0.798 +0.014 -0.015   difference 1.8 sigma
+    DES Y6 TATT (DES Collab. 2026)           S8 = 0.783 +0.019 -0.015   difference 2.1 sigma
+
+==============================================================================
+2. The model: the flat background, a smooth dark mass beyond the baryons, baryons tracing the PBF matter field
+==============================================================================
+  Background flat, Om=0.315, H0 = 67.32, c/H0 = 4453.2 Mpc
+  chi(z=1090) on this background without radiation = 13945.5 Mpc = 3.1315 c/H0
+  chi(z = 3e5) = 3.2329 c/H0
+  Omega_b = 0.04939 (PBF omega_b / h^2), the dark mass Omega_d = Om - Omega_b = 0.26580
+  Geometry check: PBF field with Om*delta_tot in the model geometry / PBF:  L=40: 1.0064  L=200: 1.0114  L=600: 1.0138
+  Shear S8-equivalent of the PBF field with Om (model geometry, templates of the twin): 0.8306 (l<300: 0.8303, l>=300: 0.8306); PBF S8 = 0.8331
+
+==============================================================================
+3. A smooth dark mass, no boost
+==============================================================================
+  [L(L+1)]^2 C_L^pp/2pi:     L     PBF (CAMB)      model       ratio
+                             20   1.3080e-07   3.2267e-09   0.02467
+                             60   1.2801e-07   3.1738e-09   0.02479
+                            100   1.0156e-07   2.5250e-09   0.02486
+                            200   5.7489e-08   1.4337e-09   0.02494
+                            400   2.6319e-08   6.5766e-10   0.02499
+                            700   1.1833e-08   2.9600e-10   0.02501
+                           1500   3.5680e-09   8.9229e-11   0.02501
+  (Omega_b/Omega_m,PBF)^2 = 0.02445
+
+  CMB lensing deficit:
+    Planck 2018 PR3 MV 8-400 (CMB-marginalized cov.)           A_model = 0.0249 (PBF units), A_model/A_meas = 0.0246,
+                                                               (A_meas-A_model)/sigma = 37.5, chi2 model = 1415.8 vs 9.0 -> sqrt(dchi2) = 37.5
+    ACT DR6 baseline 40-763 (CMB-marginalized cov., lens-only) A_model = 0.0249 (PBF units), A_model/A_meas = 0.0245,
+                                                               (A_meas-A_model)/sigma = 38.6, chi2 model = 1501.8 vs 13.7 -> sqrt(dchi2) = 38.6
+    ACT DR6 + Planck PR4 baseline (CMB-marginalized cov.)      A_model = 0.0249 (PBF units), A_model/A_meas = 0.0247,
+                                                               (A_meas-A_model)/sigma = 47.8, chi2 model = 2300.1 vs 19.7 -> sqrt(dchi2) = 47.8
+    published Planck 2018 MV, 8-400, CMB-marg. (Planck VIII Eq. 23) A = 1.011 +- 0.028 -> deficit 35.2 sigma
+    published ACT DR6 baseline (Qu et al. 2024)                A = 1.013 +- 0.023 -> deficit 43.0 sigma
+
+  Cosmic shear (source mean z = 0.8, l = 30-2000): S8-equivalent = 0.1810
+     l < 300: 0.1472, l >= 300: 0.2224; z_mean 0.6: 0.1800, 1.0: 0.1811
+     shear power relative to the PBF field (same geometry): 0.0247
+    KiDS-1000 COSEBIs (Asgari+2021)          S8 = 0.759 +0.024 -0.021 -> formal deficit 27.5 sigma
+    DES Y3 fiducial (Secco/Amon+2022)        S8 = 0.759 +0.025 -0.023 -> formal deficit 25.1 sigma
+    DES Y3 LCDM-optimized (Amon+2022)        S8 = 0.772 +0.018 -0.017 -> formal deficit 34.8 sigma
+    HSC Y3 real space (Li+2023)              S8 = 0.769 +0.031 -0.034 -> formal deficit 17.3 sigma
+    HSC Y3 Fourier (Dalal+2023)              S8 = 0.776 +0.032 -0.033 -> formal deficit 18.0 sigma
+    KiDS-Legacy (Wright+2025)                S8 = 0.815 +0.016 -0.021 -> formal deficit 30.2 sigma
+    DES Y6 NLA (DES Collab. 2026)            S8 = 0.798 +0.014 -0.015 -> formal deficit 41.1 sigma
+    DES Y6 TATT (DES Collab. 2026)           S8 = 0.783 +0.019 -0.015 -> formal deficit 40.1 sigma
+    (DES Y6 measures the shear at signal-to-noise 83, which bounds any meaningful sigma.)
+
+==============================================================================
+4a. The lensing window, constant nu: the boost required by each measurement
+==============================================================================
+  Planck 2018 PR3 MV 8-400 (CMB-marginalized cov.)               nu = 6.372 +- 0.083  (nu^2 = 40.60 +- 1.06)
+  ACT DR6 baseline 40-763 (CMB-marginalized cov., lens-only)     nu = 6.386 +- 0.081  (nu^2 = 40.79 +- 1.03)
+  ACT DR6 + Planck PR4 baseline (CMB-marginalized cov.)          nu = 6.364 +- 0.065  (nu^2 = 40.50 +- 0.83)
+  from published Planck 2018 MV, 8-400, CMB-marg. (Planck VIII Eq. 23) nu = 6.375 +- 0.088
+  from published ACT DR6 baseline (Qu et al. 2024)               nu = 6.378 +- 0.072
+  For reference Omega_m,PBF/Omega_b = 6.395 and Om_model/Omega_b = 6.382
+
+  Cosmic shear (constant nu that gives each measured S8, source mean z = 0.8):
+    KiDS-1000 COSEBIs (Asgari+2021)          nu = 5.627 +0.247 -0.214
+    DES Y3 fiducial (Secco/Amon+2022)        nu = 5.627 +0.257 -0.235
+    DES Y3 LCDM-optimized (Amon+2022)        nu = 5.760 +0.185 -0.174
+    HSC Y3 real space (Li+2023)              nu = 5.729 +0.320 -0.347
+    HSC Y3 Fourier (Dalal+2023)              nu = 5.801 +0.330 -0.338
+    KiDS-Legacy (Wright+2025)                nu = 6.204 +0.166 -0.217
+    DES Y6 NLA (DES Collab. 2026)            nu = 6.028 +0.145 -0.155
+    DES Y6 TATT (DES Collab. 2026)           nu = 5.873 +0.196 -0.154
+  S8-equivalent at constant nu: nu=5.0: 0.6971, nu=5.5: 0.7466, nu=6.0: 0.7953, nu=6.2: 0.8146, nu=6.4: 0.8338, nu=6.6: 0.8530, nu=7.0: 0.8913
+  dependence on the source mean redshift, nu for S8 = 0.776: z 0.6: 5.806, 0.8: 5.801, 1.0: 5.798
+  dependence on scales, nu for S8 = 0.776: l < 300: 5.876, l >= 300: 5.782
+
+  One nu for both? Joint fits of CMB lensing (ACT DR6 + Planck PR4 bandpowers) with each shear S8:
+    with KiDS-1000 COSEBIs (Asgari+2021)          nu = 6.316, chi2 = 8.27 (1 dof), p = 0.004, 2.9 sigma; nu_CMB - nu_shear = 0.737
+    with DES Y3 fiducial (Secco/Amon+2022)        nu = 6.320, chi2 = 7.66 (1 dof), p = 0.006, 2.8 sigma; nu_CMB - nu_shear = 0.737
+    with DES Y3 LCDM-optimized (Amon+2022)        nu = 6.297, chi2 = 9.36 (1 dof), p = 0.002, 3.1 sigma; nu_CMB - nu_shear = 0.604
+    with HSC Y3 real space (Li+2023)              nu = 6.339, chi2 = 3.76 (1 dof), p = 0.052, 1.9 sigma; nu_CMB - nu_shear = 0.634
+    with HSC Y3 Fourier (Dalal+2023)              nu = 6.343, chi2 = 2.78 (1 dof), p = 0.096, 1.7 sigma; nu_CMB - nu_shear = 0.562
+    with KiDS-Legacy (Wright+2025)                nu = 6.343, chi2 = 0.80 (1 dof), p = 0.372, 0.9 sigma; nu_CMB - nu_shear = 0.159
+    with DES Y6 NLA (DES Collab. 2026)            nu = 6.307, chi2 = 4.44 (1 dof), p = 0.035, 2.1 sigma; nu_CMB - nu_shear = 0.336
+    with DES Y6 TATT (DES Collab. 2026)           nu = 6.315, chi2 = 5.60 (1 dof), p = 0.018, 2.4 sigma; nu_CMB - nu_shear = 0.490
+  At the CMB-lensing nu = 6.364 the shear S8-equivalent is 0.8303 (all l), 0.8300 (l<300), 0.8304 (l>=300)
+  and its shear power relative to the S8 = 0.776 template is 1.202
+
+==============================================================================
+4b. The lensing window, MOND-motivated nu(k, z) from the linear field of the baryons
+==============================================================================
+  Newtonian peculiar acceleration of the linear baryon field, units of a0 = 1.2e-10 m/s^2:
+     z     per ln k at k = 0.01, 0.03, 0.1, 0.3, 1 /Mpc            3D rms (unsmoothed, R=1, 2, 4 Mpc)
+    0.0   5.75e-04 7.47e-04 6.63e-04 4.07e-04 1.93e-04     1.37e-03 1.36e-03 1.35e-03 1.32e-03
+    0.5   9.95e-04 1.29e-03 1.15e-03 7.04e-04 3.33e-04     2.37e-03 2.35e-03 2.33e-03 2.29e-03
+    1.0   1.40e-03 1.81e-03 1.61e-03 9.89e-04 4.68e-04     3.32e-03 3.30e-03 3.28e-03 3.21e-03
+    2.0   2.16e-03 2.81e-03 2.50e-03 1.53e-03 7.24e-04     5.15e-03 5.12e-03 5.07e-03 4.98e-03
+    4.9   4.34e-03 5.64e-03 5.01e-03 3.07e-03 1.45e-03     1.03e-02 1.03e-02 1.02e-02 9.99e-03
+
+  Effective nu at sample points (k in 1/Mpc):
+  variant                                                        k=0.03,z=0.5  k=0.3,z=0.5  k=0.03,z=2  k=0.3,z=2
+  per-scale field, simple nu                                          28.33       38.18       19.38       26.06
+  per-scale field, standard nu                                        27.83       37.69       18.89       25.57
+  external field (rms, R=2 Mpc), simple nu, QUMOND response           18.02       18.02       12.39       12.39
+  external field (rms, R=2 Mpc), standard nu, QUMOND response         17.53       17.53       11.91       11.91
+  external field (rms, R=2 Mpc), simple nu, isotropic                 21.20       21.20       14.55       14.55
+
+  Predictions (CMB amplitude relative to PBF from the bandpower fit; shear S8-equivalent):
+  variant                                                         A_Planck     A_ACT  A_ACT+Pl   S8eq all S8eq l>300
+  per-scale field, simple nu                                        11.936    11.179    11.606     3.075+     3.075+   shear power / S8=0.776: 98.83
+  per-scale field, standard nu                                      11.433    10.695    11.111     3.075+     3.075+   shear power / S8=0.776: 97.24
+  external field (rms, R=2 Mpc), simple nu, QUMOND response          4.327     4.103     4.231     2.304      2.515    shear power / S8=0.776: 11.65
+  external field (rms, R=2 Mpc), standard nu, QUMOND response        4.030     3.815     3.938     2.244      2.410    shear power / S8=0.776: 11.09
+  external field (rms, R=2 Mpc), simple nu, isotropic                5.975     5.665     5.842     2.686      3.075+   shear power / S8=0.776: 16.15
+  (+ marks an S8-equivalent at the edge of the template range, sigma8 = 3.0, so a lower bound.)
+  Measured: A = 1.010 +- 0.026 (Planck), 1.016 +- 0.026 (ACT), 1.008 +- 0.021 (ACT+Planck PR4).
+  simple nu equals the required 6.36 at g_N = 0.0293 a0 (total field e = 0.186 a0); r_M/e for 1e11 Msun = 10.8 kpc / 0.186 = 58 kpc
+  standard nu equals the required 6.36 at g_N = 0.0250 a0 (total field e = 0.159 a0); r_M/e for 1e11 Msun = 10.8 kpc / 0.159 = 68 kpc
+
+==============================================================================
+5. The ambient ceiling and the factor 3.5-4
+==============================================================================
+  3D rms Newtonian peculiar acceleration at z = 0 of a linear component clustered like the PBF field,
+  boosted by the simple function in the total field, against the ambient ceilings (units of a0 = 1.2e-10 m/s^2):
+  component (top-hat R = 2 Mpc)                     g_N       nu    g_tot    /0.024    /0.011    /0.038
+  the dark mass clustered like CDM (Omega = 0.266)  0.00726    12.25   0.0889      3.71      8.08      2.34
+  all matter clustered (Omega = 0.3152)         0.00861    11.29   0.0972      4.05      8.84      2.56
+  PBF matter (Omega = 0.3158)                   0.00863    11.28   0.0973      4.05      8.85      2.56
+  baryons alone (Omega = 0.0494)                0.00135    27.73   0.0374      1.56      3.40      0.98
+  baryons + the dark mass at 5% contrast        0.00171    24.67   0.0422      1.76      3.84      1.11
+  the dark mass at 5% contrast alone            0.00036    52.98   0.0192      0.80      1.75      0.51
+  the dark mass clustered like CDM, R = 1 Mpc: g_N = 0.00732, g_tot = 0.0893, /0.024 = 3.72
+  the dark mass clustered like CDM, R = 4 Mpc: g_N = 0.00712, g_tot = 0.0880, /0.024 = 3.67
+  the lensing window, constant nu = 6.36 on the baryons: g_tot = 0.0086 a0, /0.024 = 0.36, /0.011 = 0.78
+  the lensing window with a 5% correlated pattern boosted alike: nu = 5.01, g_tot = 0.0086 a0 (the lensing pins the total field)
+  the dark mass clustered like CDM under the standard function: g_tot = 0.0854 a0, /0.024 = 3.56
+  The boost itself at that field: simple 12.25, standard 11.76
+  baryons alone at z = 0.5: g_N = 0.00233 a0, simple nu = 21.20, MOND g_tot = 0.0495 a0, the lensing window g_tot = 0.0149 a0
+  baryons alone at z = 1.0: g_N = 0.00328 a0, simple nu = 17.98, MOND g_tot = 0.0589 a0, the lensing window g_tot = 0.0209 a0
+  baryons alone at z = 2.0: g_N = 0.00507 a0, simple nu = 14.55, MOND g_tot = 0.0738 a0, the lensing window g_tot = 0.0323 a0
+  ceiling 0.024 a0: the pattern of the dark mass alone passes for contrast <= 0.077; with the baryons for <= none (baryons alone exceed it)
+  ceiling 0.011 a0: the pattern of the dark mass alone passes for contrast <= 0.016; with the baryons for <= none (baryons alone exceed it)
+
+==============================================================================
+6. Sensitivity of the required constant nu
+==============================================================================
+  nu_CMB from the ACT DR6 + Planck PR4 bandpowers; nu_shear for S8 = 0.776 (HSC Y3 Fourier, mid-set);
+  A0 is the unboosted CMB amplitude (PBF units), with its deficit against ACT+Planck;
+  A_MOND is the CMB amplitude predicted by the external-field simple-nu variant of 4b.
+  case                                                                 nu_CMB       +-   nu_shear       A0  deficit   A_MOND
+  baseline (PBF field, b = 1, eps = 0, chi* at z=1090)                  6.364    0.065      5.801   0.0249     47.8     4.23
+  Omega_b = 0.0420 (omega_b of PBF with H0 = 73.04)                     7.491    0.077      6.829   0.0180     48.1     3.57
+  Omega_b = 0.0450                                                      6.984    0.071      6.367   0.0207     48.0     3.84
+  Omega_b = 0.0530 (FRB census, 0.051/h70 at h70 = 0.962)               5.927    0.061      5.403   0.0287     47.6     4.56
+  bias b = 0.8                                                          7.955    0.081      7.252   0.0159     48.2     3.36
+  bias b = 1.2                                                          5.303    0.054      4.834   0.0358     47.2     5.11
+  bias b = 1.5                                                          4.242    0.043      3.867   0.0560     46.2     6.45
+  bias b = 2.0                                                          3.182    0.032      2.901   0.0996     44.1     8.73
+  feedback-suppressed baryon field, HMcode-2020 logT_AGN = 7.8          6.366    0.065      5.972   0.0249     47.8     4.22
+  feedback-suppressed baryon field, HMcode-2020 logT_AGN = 8.3          6.371    0.065      6.236   0.0248     47.8     4.21
+  dark-mass pattern eps = 0.05, correlated, boosted with the baryons    5.014    0.051      4.571   0.0401     47.0     5.42
+  Faint pattern of the dark mass, delta_d = eps * delta_matter:
+    eps = 0.01, correlated, boosted with the baryons     nu_CMB = 6.039 +- 0.062, nu_shear = 5.505
+    eps = 0.01, correlated, not boosted                  nu_CMB = 6.310,          nu_shear = 5.747
+    eps = 0.01, uncorrelated, boosted                    nu_CMB = 6.355 +- 0.065, nu_shear = 5.793
+    eps = 0.02, correlated, boosted with the baryons     nu_CMB = 5.745 +- 0.059, nu_shear = 5.237
+    eps = 0.02, correlated, not boosted                  nu_CMB = 6.256,          nu_shear = 5.694
+    eps = 0.02, uncorrelated, boosted                    nu_CMB = 6.327 +- 0.065, nu_shear = 5.768
+    eps = 0.05, correlated, boosted with the baryons     nu_CMB = 5.014 +- 0.051, nu_shear = 4.571
+    eps = 0.05, correlated, not boosted                  nu_CMB = 6.095,          nu_shear = 5.532
+    eps = 0.05, uncorrelated, boosted                    nu_CMB = 6.145 +- 0.063, nu_shear = 5.602
+  No boost with a 5% correlated pattern: A_model = 0.0401 (PBF units), deficit 47.0 sigma (ACT+Planck)
+  Field and geometry:
+  field of the twin at PBF A_s (sigma8 = 0.8106)                        6.363    0.065      5.812
+  field of the twin at sigma8 = 0.812 (HMcode-2020)                     6.351    0.065      5.901
+  PBF field with HMcode-2020 instead of Takahashi halofit               6.361    0.065      5.902
+  source plane at 3.114 c/H0 (the LCDM chi*)                            6.397    0.065      5.801
+  Halo-scale toy: nu = nu_req on linear scales, nu_req/f above k = 1 h/Mpc (cluster shortfall f):
+    f = 1.5: shear S8-equivalent at nu_CMB = 6.364: 0.745 (all l), 0.727 (l >= 300)
+    f = 2.0: shear S8-equivalent at nu_CMB = 6.364: 0.711 (all l), 0.683 (l >= 300)
+
+Total run time 41.1 s

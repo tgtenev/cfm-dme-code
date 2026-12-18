@@ -1,9 +1,9 @@
-"""The full AQUAL solution of every galaxy of the SPARC sample of Paper I, Sect. 4.1, on a grid of the scale a0 and of
+"""The full AQUAL solution of every galaxy of the SPARC sample of Paper I §5.1, on a grid of the scale a0 and of
 the law's free volume, with the disk solver and galaxy models of aqual-disk-solver.py: the departure tables that the
 refits read (aqual-refit-fit.py, constrained_fit.py, coarse_grained_fit.py).
 
 RESULTS SUPPORTED
-  Paper I, Sect. 4.2 and Paper II, Sect. 6.1: every fit of the full AQUAL solution in the disks (through
+  Paper I §5.1: every fit of the full AQUAL solution in the disks (through
   aqual-refit-fit.py and constrained_fit.py). Part kuzmin validates the solver with the law and the scale as
   parameters.
 

@@ -1,8 +1,8 @@
-"""The counting-factor menu on the rotation curves (Paper I §4.2 and Table 2, Paper II §6.1): the scale relation
+"""The counting-factor menu on the rotation curves (Paper I §5.1 and Table 3): the scale relation
 a0 = c H_dS ln(1 + delta) / kappa of Paper I, Eq. (10), at kappa = 1/3, 2/3, 1 and 2, in the four setups of
 constrained_fit.py, at both Hubble constants.
 
-The menu is that of Paper I §3.2. kappa = 1 compares the contrast across one catchment length with the per-axis share
+The menu is that of Paper I §3.1. kappa = 1 compares the contrast across one catchment length with the per-axis share
 of the set point; 1/3 compares it with the whole set point; 2 takes the contrast across a window that reaches one
 catchment length to each side, two catchment lengths long; 2/3 does both. Along each constrained curve every galaxy's
 mass-to-light ratios, distance and inclination are refitted at every node, as in constrained_fit.py part main, and the
@@ -16,7 +16,7 @@ between its nodes 0.03 and 0.3 and is extrapolated beyond 0.3, as on the constra
 0.45, so the full-field numbers at kappa = 2 carry that extrapolation.
 
 At each minimum the script also gives the onset of the hardening, X = xi*/ln(1 + delta) with e^xi* - 1 = sqrt(2) xi*,
-and the dilute slope s = ln(1 + delta)/delta (Paper I §3.5).
+and the dilute slope s = ln(1 + delta)/delta (Paper I §3.2).
 
 Inputs: those of constrained_fit.py. Run from the repository root, after constrained_solve.py parts gamma and upsvar:
     python rotation-curves/counting_factor_menu.py [--setups sparc-relation,model-relation,sparc-full,model-full]

@@ -1,0 +1,163 @@
+The groups and the clusters with the boost on the field of gathered mass (proportion_by_system.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; cosmic proportion with the neutrinos counted 5.39; ambient field 0.01 of 1.2e-10 m/s^2 in the drive on the whole field
+
+Known answers for the groups: the baryons under the law 135.3; the law off, the shape continued 63.5 at 6.59; the law on with that shape 120.5 at 1.69; the law on at the cosmic proportion, the shape cut 184.8
+
+1. The six group stacks, 72 points. Each cell: the best common proportion of the dark mass and its chi2; chi2 at the cosmic
+   proportion; and the model over the data at the best proportion in the bands 0.1 to 0.3, 0.3 to 1 and 1 to 3 Mpc.
+   the dark mass in the shape: halo
+      the law off                                           6.74   107.2   cosmic   134.7   bands 1.18, 1.07, 0.65
+      the drive on the whole field, no loss                 2.21   110.9   cosmic   184.8   bands 0.82, 1.09, 1.34
+      the drive on the whole field, a uniform loss inside 4 r200c  2.23   134.1   cosmic   207.4   bands 0.83, 1.10, 1.39
+      the drive on the whole field, a uniform loss inside 2.6 r200c  3.19   182.4   cosmic   222.8   bands 0.93, 1.19, 1.22
+      the drive on the whole field, a uniform loss inside 2 r200c  3.71   181.1   cosmic   206.4   bands 0.99, 1.25, 0.94
+      the drive on the whole field, a uniform loss inside 1.5 r200c  4.50   212.3   cosmic   220.2   bands 1.09, 1.32, 0.41
+      the rule's drive, no loss                             1.16   115.5   cosmic   387.6   bands 0.79, 1.07, 1.34
+      the rule's drive, a uniform loss inside 4 r200c       1.07   149.8   cosmic   433.6   bands 0.78, 1.07, 1.42
+      the rule's drive, a uniform loss inside 2.6 r200c     1.61   206.4   cosmic   423.4   bands 0.86, 1.16, 1.28
+      the rule's drive, a uniform loss inside 2 r200c       1.95   217.6   cosmic   397.2   bands 0.91, 1.22, 1.05
+      the rule's drive, a uniform loss inside 1.5 r200c     2.56   271.8   cosmic   393.8   bands 1.01, 1.32, 0.27
+   the dark mass in the shape: halo, continued
+      the law off                                           6.59    63.5   cosmic    87.5   bands 1.15, 1.02, 0.90
+      the drive on the whole field, no loss                 1.69   120.5   cosmic   225.4   bands 0.77, 1.04, 1.36
+      the drive on the whole field, a uniform loss inside 4 r200c  1.88   140.0   cosmic   236.8   bands 0.79, 1.07, 1.41
+      the drive on the whole field, a uniform loss inside 2.6 r200c  3.40   156.6   cosmic   195.9   bands 0.96, 1.20, 1.23
+      the drive on the whole field, a uniform loss inside 2 r200c  4.00   136.6   cosmic   157.5   bands 1.03, 1.27, 0.95
+      the drive on the whole field, a uniform loss inside 1.5 r200c  4.75   148.7   cosmic   153.5   bands 1.12, 1.31, 0.62
+      the rule's drive, no loss                             0.83   124.3   cosmic   476.4   bands 0.74, 1.03, 1.35
+      the rule's drive, a uniform loss inside 4 r200c       0.73   158.1   cosmic   525.0   bands 0.73, 1.02, 1.43
+      the rule's drive, a uniform loss inside 2.6 r200c     1.73   195.3   cosmic   422.2   bands 0.88, 1.17, 1.30
+      the rule's drive, a uniform loss inside 2 r200c       2.24   190.7   cosmic   358.6   bands 0.96, 1.25, 1.06
+      the rule's drive, a uniform loss inside 1.5 r200c     2.96   223.0   cosmic   323.1   bands 1.07, 1.36, 0.42
+   the dark mass in the shape: sphere
+      the law off                                          18.70   626.8   cosmic   712.8   bands 0.13, 0.17, 1.01
+      the drive on the whole field, no loss                 0.00   135.3   cosmic   157.9   bands 0.61, 0.92, 1.26
+      the drive on the whole field, a uniform loss inside 4 r200c  0.00   159.2   cosmic   174.5   bands 0.61, 0.93, 1.32
+      the drive on the whole field, a uniform loss inside 2.6 r200c 15.83   131.7   cosmic   181.2   bands 0.61, 0.96, 1.17
+      the drive on the whole field, a uniform loss inside 2 r200c 17.73   121.5   cosmic   195.5   bands 0.62, 0.97, 1.01
+      the drive on the whole field, a uniform loss inside 1.5 r200c 18.85   197.6   cosmic   285.9   bands 0.62, 0.95, 0.99
+      the rule's drive, no loss                             0.00   135.9   cosmic   184.1   bands 0.61, 0.92, 1.26
+      the rule's drive, a uniform loss inside 4 r200c       0.00   167.2   cosmic   219.7   bands 0.61, 0.93, 1.35
+      the rule's drive, a uniform loss inside 2.6 r200c    12.90   165.0   cosmic   192.4   bands 0.61, 0.97, 1.27
+      the rule's drive, a uniform loss inside 2 r200c      16.98   135.6   cosmic   200.8   bands 0.62, 1.00, 1.10
+      the rule's drive, a uniform loss inside 1.5 r200c    18.84   198.6   cosmic   286.5   bands 0.62, 1.02, 0.99
+   with no dark mass: the baryons under the law alone
+      the drive on the whole field, no loss                  135.3   bands 0.61, 0.92, 1.26
+      the drive on the whole field, a uniform loss inside 4 r200c   159.2   bands 0.61, 0.93, 1.32
+      the drive on the whole field, a uniform loss inside 2.6 r200c   245.2   bands 0.61, 0.95, 1.19
+      the drive on the whole field, a uniform loss inside 2 r200c   274.9   bands 0.62, 0.97, 0.99
+      the drive on the whole field, a uniform loss inside 1.5 r200c   371.0   bands 0.62, 0.99, 0.10
+      the rule's drive, no loss                              135.9   bands 0.61, 0.92, 1.26
+      the rule's drive, a uniform loss inside 4 r200c        167.2   bands 0.61, 0.93, 1.35
+      the rule's drive, a uniform loss inside 2.6 r200c      245.9   bands 0.61, 0.95, 1.20
+      the rule's drive, a uniform loss inside 2 r200c        275.7   bands 0.62, 0.97, 1.00
+      the rule's drive, a uniform loss inside 1.5 r200c      371.2   bands 0.62, 0.99, 0.10
+
+2. The seven clusters: the median rms of log10(predicted over hydrostatic mass) at 0.05 to 1 r500, in dex, and the predicted over
+   the hydrostatic mass at 0.1, 0.3, 0.5 and 1 r500. The profiles end at r500, where a uniform loss inside 1.5 r200c or more
+   removes under a tenth of the baryons, so it is left out.
+      the law off                  best proportion  6.57 at 0.050 dex (0.95, 0.95, 0.93, 1.01); at the cosmic proportion 0.110 dex (0.80, 0.80, 0.79, 0.85)
+      the drive on the whole field best proportion  6.36 at 0.058 dex (0.95, 0.98, 1.00, 1.16); at the cosmic proportion 0.066 dex (0.83, 0.87, 0.90, 1.06)
+      the rule's drive             best proportion  4.61 at 0.062 dex (0.84, 0.90, 0.96, 1.16); at the cosmic proportion 0.073 dex (0.93, 1.00, 1.06, 1.26)
+      the dark mass as the uniform sphere of 2.6 r200c, the drive on the whole field: at the cosmic proportion 0.485 dex (0.24, 0.29, 0.38, 0.56)
+      the dark mass as the uniform sphere of 2.6 r200c, the rule's drive: at the cosmic proportion 0.484 dex (0.24, 0.29, 0.38, 0.56)
+Known answers returned for the clusters: the law on at the cosmic proportion 0.066 dex, the law off 0.050 dex at its best proportion.
+
+3. The members alone as bodies: their stars boosted as one smooth source, the hot gas and the dark mass not boosted
+   the stars over the baryons within r200c of the groups: 0.33, 0.25, 0.26, 0.26, 0.23, 0.25; within r500 of the clusters: 0.23, 0.17, 0.13, 0.15, 0.14, 0.16, 0.13
+   groups, the dark mass in the shape halo, the drive on the whole field: best proportion 5.09 at chi2 56.7 (bands 1.06, 1.03, 0.91); at the cosmic proportion 57.6 (bands 1.10, 1.07, 0.93); with no dark mass 265.9
+   groups, the dark mass in the shape halo, the rule's drive: best proportion 3.45 at chi2 55.9 (bands 1.02, 1.04, 0.96); at the cosmic proportion 113.3 (bands 1.32, 1.31, 1.10); with no dark mass 236.6
+   groups, the dark mass in the shape halo, continued, the drive on the whole field: best proportion 4.92 at chi2 54.9 (bands 1.04, 1.00, 1.05); at the cosmic proportion 57.4 (bands 1.10, 1.05, 1.09); with no dark mass 265.9
+   groups, the dark mass in the shape halo, continued, the rule's drive: best proportion 3.25 at chi2 58.3 (bands 0.99, 1.00, 1.08); at the cosmic proportion 136.0 (bands 1.32, 1.29, 1.32); with no dark mass 236.6
+   groups, the shape continued, the drive on the whole field: the proportion free in each stack 3.9, 4.9, 3.8, 6.0, 5.4, 5.2 at a summed chi2 of 49.5; chi2 of each stack at the cosmic proportion 10.1, 4.0, 14.5, 8.0, 11.9, 8.9
+   clusters, the drive on the whole field: the proportion free in each cluster 6.0, 6.1, 6.3, 6.6, 6.8, 6.9, 7.9, median rms 0.047 dex
+   groups, the shape continued, the rule's drive: the proportion free in each stack 2.3, 3.1, 2.4, 4.1, 3.8, 3.6 at a summed chi2 of 51.4; chi2 of each stack at the cosmic proportion 22.9, 12.7, 41.5, 9.3, 21.7, 27.8
+   clusters, the rule's drive: the proportion free in each cluster 5.2, 5.3, 5.6, 5.8, 6.0, 6.1, 6.7, median rms 0.050 dex
+   for comparison, with the law off: groups at the cosmic proportion 87.5 and at the fitted 6.59 63.5; clusters at the cosmic proportion 0.110 dex
+   clusters, the drive on the whole field: best proportion 6.38 at 0.050 dex (0.94, 0.94, 0.93, 1.01); at the cosmic proportion 0.098 dex (0.81, 0.82, 0.81, 0.88); with no dark mass 0.675 dex (0.18, 0.18, 0.21, 0.25)
+   clusters, the rule's drive: best proportion 6.02 at 0.059 dex (0.99, 0.99, 1.00, 1.10); at the cosmic proportion 0.054 dex (0.92, 0.91, 0.92, 1.02); with no dark mass 0.621 dex (0.20, 0.21, 0.25, 0.30)
+
+4. Further checks. Unless stated the hot gas and the dark mass are not boosted, the members are, and the groups take the shape continued.
+   a. the bins outside the validated range, 12 points each: chi2 with the law on the baryons and no dark mass; with the law off at 6.6 and
+      at the cosmic proportion; with the members alone at the cosmic proportion under either drive; and the proportion that the bin asks for
+      M1 (M500c 5.27e+12 Msun, stars over baryons 0.48): law, no dark mass 14.4; law off at 6.6 8.6, at the cosmic 9.2, asks for 6.7 at 8.5; members, whole field 12.7 (shape cut 11.5), asks for 1.2 at 9.6; members, rule's drive 19.9, asks for 0.4 at 9.9
+      L1 (M500c 7.58e+12 Msun, stars over baryons 0.34): law, no dark mass 14.7; law off at 6.6 4.5, at the cosmic 9.0, asks for 7.6 at 3.3; members, whole field 4.1 (shape cut 2.9), asks for 3.8 at 2.5; members, rule's drive 16.1, asks for 2.0 at 3.2
+      L5 (M500c 1.00e+14 Msun, stars over baryons 0.19): law, no dark mass 64.0; law off at 6.6 16.6, at the cosmic 22.5, asks for 6.5 at 16.5; members, whole field 17.7 (shape cut 21.8), asks for 5.8 at 16.9; members, rule's drive 23.7, asks for 4.4 at 18.9
+      M5 (M500c 1.10e+14 Msun, stars over baryons 0.24): law, no dark mass 65.9; law off at 6.6 26.7, at the cosmic 29.5, asks for 6.2 at 26.0; members, whole field 25.8 (shape cut 32.5), asks for 5.5 at 25.8; members, rule's drive 37.1, asks for 4.0 at 27.5
+      L6 (M500c 1.77e+14 Msun, stars over baryons 0.24): law, no dark mass 23.2; law off at 6.6 22.4, at the cosmic 14.7, asks for 5.1 at 14.5; members, whole field 15.0 (shape cut 21.6), asks for 4.4 at 12.2; members, rule's drive 28.1, asks for 3.3 at 11.5
+      the two light bins together, 24 points: law off at 6.6 13.1, at the cosmic 18.3; members at the cosmic, whole field 16.8, rule's drive 35.9; law on the baryons, no dark mass 29.1
+      the three heavy bins together, 36 points: law off at 6.6 65.7, at the cosmic 66.7; members at the cosmic, whole field 58.5, rule's drive 89.0; law on the baryons, no dark mass 153.1
+   b. the dark mass boosted with the baryons under the whole field, as it would be if it had crossed the material and were gathered
+      groups, the shape halo: best proportion 0.04 at chi2 134.8; at the cosmic proportion 2898.3
+      groups, the shape halo, continued: best proportion 0.00 at chi2 135.3; at the cosmic proportion 3995.9
+      clusters: best proportion 4.15 at 0.091 dex (0.87, 0.98, 1.12, 1.46); at the cosmic proportion 0.125 dex (1.04, 1.15, 1.30, 1.68)
+   c. the mass that the members' boost adds at the cosmic proportion, over the stars and over the baryons, within r200c (groups) and r500 (clusters)
+      the drive on the whole field: groups 6.8 to 10.4 times the stars, 1.68 to 3.49 times the baryons; clusters 1.8 to 3.1 times the stars, 0.23 to 0.72 times the baryons
+      the rule's drive: groups 14.6 to 18.7 times the stars, 3.58 to 5.74 times the baryons; clusters 8.9 to 9.5 times the stars, 1.20 to 2.16 times the baryons
+   d. the fields that a member's drive would hold, in units of the law's scale 9.760e-11 m/s^2, as medians
+      groups at 0.3 r200c: the whole field 0.338; the members' own field unboosted 0.0159 and under the rule's drive 0.139
+      groups at r200c: the whole field 0.123; the members' own field unboosted 0.0037 and under the rule's drive 0.065
+      clusters at 0.1 r500: the hydrostatic field 3.347; the members' own field unboosted 0.1467 and under the rule's drive 0.472
+      clusters at 0.3 r500: the hydrostatic field 1.868; the members' own field unboosted 0.0430 and under the rule's drive 0.237
+      clusters at 0.5 r500: the hydrostatic field 1.173; the members' own field unboosted 0.0250 and under the rule's drive 0.177
+      clusters at r500: the hydrostatic field 0.580; the members' own field unboosted 0.0112 and under the rule's drive 0.116
+   e. the clusters' cores: the predicted over the hydrostatic mass at 0.05 and 0.1 r500, as medians
+      the law off at 6.57: 1.26, 0.95
+      the law off at the cosmic proportion: 1.06, 0.80
+      the members at the cosmic proportion, the drive on the whole field: 1.08, 0.81
+      the members at the cosmic proportion, the rule's drive: 1.18, 0.92
+   f. the groups' common proportion with its intervals at a rise of 1 and of 4 in chi2
+      the law off, the shape continued: 6.59, 6.34 to 6.83 and 6.10 to 7.07; the cosmic proportion lies 24.1 above the minimum
+      the members, the drive on the whole field, the shape continued: 4.92, 4.63 to 5.22 and 4.33 to 5.51; the cosmic proportion lies 2.6 above the minimum
+      the members, the drive on the whole field, the shape cut: 5.09, 4.79 to 5.40 and 4.48 to 5.70; the cosmic proportion lies 1.0 above the minimum
+      the members, the rule's drive, the shape continued: 3.25, 3.01 to 3.49 and 2.76 to 3.73; the cosmic proportion lies 77.7 above the minimum
+   g. the members under a drive that holds the baryons' fields, their own and the gas's, and not the dark mass's
+      groups: best proportion 3.49 at chi2 58.3; at the cosmic proportion 119.3
+      clusters: best proportion 6.36 at 0.061 dex; at the cosmic proportion 0.066 dex (0.90, 0.88, 0.89, 0.97)
+   h. the radius within which the proportion is counted
+      groups: a proportion counted within r200c is this many times larger within r500, by the gas profile of the stacks: 1.10, 1.12, 1.12, 1.12, 1.13, 1.13; the cosmic proportion within r200c is 5.96, 6.07, 6.05, 6.05, 6.09, 6.08 within r500
+      clusters: the baryons' mass rises as the radius to the power 1.16, 1.08, 1.01, 1.18, 1.10, 1.02, 1.11 between 0.7 and 1 r500; r200c is 1.51, 1.48, 1.47, 1.48, 1.48, 1.49, 1.48 r500
+      and the fitted halo holds 1.38, 1.32, 1.34, 1.35, 1.37, 1.35, 1.33 times more within r200c than within r500. If the baryons kept that slope to r200c, which is an
+      extrapolation beyond the data, a proportion counted within r500 would be this many times its value within r200c: 1.17, 1.16, 1.10, 1.18, 1.12, 1.11, 1.16
+      the law off: the proportion that each cluster asks for within r500 8.2, 6.2, 6.9, 6.2, 6.8, 7.1, 6.4; extrapolated to r200c 7.1, 5.4, 6.3, 5.3, 6.0, 6.4, 5.5, median 6.04
+      the members, the drive on the whole field: the proportion that each cluster asks for within r500 7.9, 6.0, 6.8, 6.1, 6.6, 6.9, 6.3; extrapolated to r200c 6.8, 5.2, 6.2, 5.2, 5.9, 6.2, 5.4, median 5.93
+      the members, the rule's drive: the proportion that each cluster asks for within r500 6.7, 5.2, 6.1, 5.3, 5.8, 6.0, 5.6; extrapolated to r200c 5.7, 4.5, 5.5, 4.5, 5.2, 5.4, 4.8, median 5.20
+   i. a share of the groups' hot gas in the boosted source, the drive on the whole field, at the cosmic proportion and at the best proportion
+      share 0: at the cosmic proportion 57.4; best proportion 4.92 at 54.9
+      share 0.1: at the cosmic proportion 64.4; best proportion 4.59 at 57.1
+      share 0.25: at the cosmic proportion 80.8; best proportion 4.10 at 63.3
+      share 0.5: at the cosmic proportion 119.8; best proportion 3.31 at 78.9
+      share 1: at the cosmic proportion 225.4; best proportion 1.69 at 120.5
+   j. the stars taken lighter or heavier, the gas kept, at the cosmic proportion of the baryons so changed
+      stars times 0.5: groups, whole field 72.5, rule's drive 56.2; clusters, with the baryons' total kept, whole field 0.104 dex, rule's drive 0.066 dex
+      stars times 1: groups, whole field 57.4, rule's drive 136.0; clusters, with the baryons' total kept, whole field 0.098 dex, rule's drive 0.054 dex
+      stars times 1.5: groups, whole field 106.9, rule's drive 296.0; clusters, with the baryons' total kept, whole field 0.092 dex, rule's drive 0.052 dex
+      stars times 2: groups, whole field 205.0, rule's drive 517.4; clusters, with the baryons' total kept, whole field 0.087 dex, rule's drive 0.054 dex
+      the groups' hot gas times 0.5, the stars kept, the drive on the whole field: 90.7
+      the groups' hot gas times 1.5, the stars kept, the drive on the whole field: 148.6
+      the scale of the stars that the six stacks select at the cosmic proportion, the drive on the whole field: 0.84 of the adopted, 0.76 to 0.93 at a rise of 1, at chi2 54.0
+      the scale of the hot gas that the six stacks select at the cosmic proportion, the drive on the whole field: 0.90 of the adopted, 0.84 to 0.96 at a rise of 1, at chi2 55.0
+      the scale of the stars that the six stacks select at the cosmic proportion with the law off: 1.69 of the adopted, 1.54 to 1.83 at a rise of 1, at chi2 64.3
+      the scale of the hot gas that the six stacks select at the cosmic proportion with the law off: 1.26 of the adopted, 1.21 to 1.32 at a rise of 1, at chi2 63.5
+   k. the dark mass as the uniform sphere of 2.6 r200c under the members' account, at the cosmic proportion
+      the drive on the whole field: groups 251.4, best proportion 9.2 at 248.0; clusters 0.672 dex (0.18, 0.18, 0.21, 0.26)
+      the rule's drive: groups 221.2, best proportion 5.6 at 221.2; clusters 0.617 dex (0.20, 0.21, 0.25, 0.31)
+   l. a uniform loss inside a system's own Lagrangian radius, 200^(1/3) r200m, the counterpart of the radius that serves the lenses
+      the radius in Mpc: 4.64, 5.37, 5.75, 5.67, 6.57, 7.00; in units of r200c: 8.65, 8.49, 8.49, 8.32, 8.17, 8.29
+      the system as one body, the drive on the whole field: best proportion 1.63 at 126.1; at the cosmic proportion 233.8
+      the members alone, their gathered mass less a uniform loss, the drive on the whole field: best proportion 4.91 at 55.2; at the cosmic proportion 58.0; the eleven bins at the cosmic proportion 133.4
+      the system as one body, the rule's drive: best proportion 0.78 at 130.7; at the cosmic proportion 490.1
+      the members alone, their gathered mass less a uniform loss, the rule's drive: best proportion 3.22 at 59.2; at the cosmic proportion 138.7; the eleven bins at the cosmic proportion 265.4
+      the members' gathered mass less a uniform loss inside a multiple of r200c, the drive on the whole field: chi2 of the six stacks at the cosmic proportion with
+      the shape continued and cut, the best proportion with the shape continued, and the eleven bins at the cosmic proportion
+      over 1 r200c: continued 93.8, cut 144.8; best proportion 6.17 at 84.8; eleven bins 181.2
+      over 1.5 r200c: continued 78.5, cut 130.9; best proportion 5.77 at 76.5; eleven bins 168.7
+      over 2 r200c: continued 67.2, cut 111.0; best proportion 5.53 at 67.0; eleven bins 157.9
+      over 2.6 r200c: continued 68.8, cut 102.7; best proportion 5.35 at 68.7; eleven bins 147.4
+      over 4 r200c: continued 60.3, cut 65.3; best proportion 4.97 at 58.2; eleven bins 137.4
+   m. all eleven bins of the stack together, 132 points
+      the law on the baryons with no dark mass 317.5; the law off at 6.6 142.2 and at the cosmic proportion 172.5; the members at the cosmic proportion, the drive on the whole field 132.8, the rule's drive 260.9
+      the law off: best common proportion 6.39 at 140.8, 6.21 to 6.56 at a rise of 1
+      the members, the drive on the whole field: best common proportion 5.05 at 129.9, 4.84 to 5.25 at a rise of 1
+      the members, the rule's drive: best common proportion 3.47 at 142.2, 3.30 to 3.65 at a rise of 1

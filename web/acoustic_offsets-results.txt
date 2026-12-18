@@ -1,0 +1,63 @@
+The share of the field that the law adds in the acoustic era, under the two drives (acoustic_offsets.py)
+setup: CAMB 2.0.5, Planck 2018 template, H0 67.34 km/s/Mpc; last scattering at z = 1089.9, the drag epoch at 1059.9, equality at 3403; law: free volume 0.19, scale 9.76e-11 m/s^2
+densities today over the critical density: dark mass 0.26463, baryons 0.04933, photons 5.454e-05, massless neutrinos 2.513e-05, massive neutrinos 1.422e-03
+known answer: the stretch at a field of a0 is 2.000
+known answer: the transfer functions return CAMB's linear power of the baryons and the dark mass, the median ratio 1.0009 at z = 0, 1.0012 at z = 1090
+the field of the Weyl potential over the Poisson field of all species, 0.1 to 1 per Mpc (the potential normalized at z = 0):
+   z =   3000: median 1.004, from 0.997 to 1.028
+   z =   2000: median 1.002, from 0.999 to 1.020
+   z =   1500: median 1.001, from 0.999 to 1.009
+   z =   1200: median 1.000, from 0.999 to 1.007
+   z =   1090: median 1.000, from 0.999 to 1.007
+   z =   1000: median 1.000, from 0.999 to 1.006
+   z =    800: median 1.000, from 1.000 to 1.002
+   z =      0: median 1.000, from 1.000 to 1.000
+
+1. The fields: the rms magnitude summed over every mode, in units of a0, and the stretch each drive gives (the mean over
+   the Maxwell distribution of a place's field), with the gathered source the baryons' offset and then with the light as well
+        z     whole    offset    +light  l-1, whole  l-1, gathered    +light
+     3000     63.60     8.575    63.712      0.0012         0.0834    0.0011
+     2000     37.64     5.507    29.219      0.0051         0.1481    0.0086
+     1500     26.37     4.012    17.012      0.0121         0.2116    0.0270
+     1200     20.15     3.131    11.276      0.0218         0.2728    0.0553
+     1090     17.97     2.810     9.468      0.0276         0.3031    0.0723
+     1000     16.24     2.545     8.105      0.0337         0.3328    0.0903
+      800     12.54     1.936     5.429      0.0544         0.4257    0.1507
+
+2. The share of the whole field that the law adds, S(k) = <l - 1> g_g(k) / g(k), at the wavenumbers in 1/Mpc, the gathered
+   source the baryons' offset; and the largest share over 0.01 to 0.3 per Mpc
+        z          drive   k 0.01   k 0.02   k 0.05    k 0.1    k 0.2    k 0.3   largest
+     3000    whole field   0.0000   0.0000   0.0001   0.0003   0.0002   0.0002    0.0003
+     3000  gathered mass   0.0003   0.0011   0.0096   0.0184   0.0155   0.0142    0.0232
+     2000    whole field   0.0000   0.0002   0.0011   0.0008   0.0011   0.0009    0.0013
+     2000  gathered mass   0.0010   0.0045   0.0321   0.0224   0.0309   0.0255    0.0368
+     1500    whole field   0.0001   0.0006   0.0028   0.0025   0.0022   0.0022    0.0028
+     1500  gathered mass   0.0025   0.0109   0.0493   0.0440   0.0393   0.0382    0.0493
+     1200    whole field   0.0004   0.0016   0.0044   0.0041   0.0040   0.0040    0.0049
+     1200  gathered mass   0.0046   0.0199   0.0556   0.0518   0.0495   0.0501    0.0609
+     1090    whole field   0.0005   0.0023   0.0052   0.0049   0.0050   0.0051    0.0061
+     1090  gathered mass   0.0059   0.0253   0.0571   0.0534   0.0550   0.0564    0.0665
+     1000    whole field   0.0007   0.0031   0.0059   0.0058   0.0062   0.0062    0.0073
+     1000  gathered mass   0.0073   0.0308   0.0586   0.0568   0.0613   0.0616    0.0719
+      800    whole field   0.0015   0.0060   0.0085   0.0091   0.0099   0.0098    0.0113
+      800  gathered mass   0.0115   0.0473   0.0662   0.0709   0.0773   0.0763    0.0881
+
+3. The same with the light gathered as well: the source is the offsets of the baryons, the photons and the massless
+   neutrinos, and the drive on gathered mass holds their boosted field
+        z          drive   k 0.01   k 0.02   k 0.05    k 0.1    k 0.2    k 0.3   largest
+     3000    whole field   0.0000   0.0001   0.0011   0.0020   0.0017   0.0016    0.0025
+     3000  gathered mass   0.0000   0.0001   0.0010   0.0018   0.0016   0.0015    0.0023
+     2000    whole field   0.0002   0.0010   0.0057   0.0042   0.0055   0.0047    0.0064
+     2000  gathered mass   0.0004   0.0016   0.0096   0.0071   0.0093   0.0080    0.0109
+     1500    whole field   0.0007   0.0030   0.0115   0.0105   0.0095   0.0093    0.0115
+     1500  gathered mass   0.0017   0.0067   0.0258   0.0234   0.0213   0.0208    0.0258
+     1200    whole field   0.0016   0.0064   0.0157   0.0148   0.0143   0.0144    0.0170
+     1200  gathered mass   0.0041   0.0162   0.0399   0.0375   0.0362   0.0366    0.0430
+     1090    whole field   0.0022   0.0086   0.0173   0.0164   0.0170   0.0172    0.0197
+     1090  gathered mass   0.0059   0.0225   0.0455   0.0431   0.0445   0.0451    0.0517
+     1000    whole field   0.0029   0.0109   0.0189   0.0187   0.0198   0.0198    0.0224
+     1000  gathered mass   0.0078   0.0293   0.0506   0.0500   0.0529   0.0529    0.0600
+      800    whole field   0.0055   0.0188   0.0248   0.0262   0.0273   0.0271    0.0299
+      800  gathered mass   0.0153   0.0521   0.0688   0.0727   0.0756   0.0751    0.0827
+
+At last scattering the largest share on the acoustic scales is 0.0061 under the drive on the whole field and 0.0665 under the drive on gathered mass, beside the 0.008 to which Planck 2018 measures the physical matter density.

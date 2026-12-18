@@ -1,4 +1,4 @@
-"""Paper I §4.1: the points of the SPARC sample that lie inside 1 kpc and 0.5 kpc of a galaxy's centre, the galaxies
+"""Paper I §5.1: the points of the SPARC sample that lie inside 1 kpc and 0.5 kpc of a galaxy's centre, the galaxies
 that hold them, and how far the field averaged over a window one catchment length long departs there from the local
 field.
 
@@ -14,7 +14,7 @@ It parses the files independently (fixed-width Table 1, its own rotmod reader) a
 
 It then counts the points inside 1 kpc and 0.5 kpc, and gives at every point the departure |<g>/g - 1| of the field
 averaged over a window one catchment length long (200 pc, centred on the point, along the radius) from its local
-value, on the observed curve and on a smooth model field. Paper I §3.2 takes the contrast over such a window.
+value, on the observed curve and on a smooth model field. Paper I §3.1 takes the contrast over such a window.
 
 Run from the repository root (a few seconds):
     python rotation-curves/inner_points.py data/sparc > rotation-curves/inner_points-results.txt
@@ -106,7 +106,7 @@ for cut in (1.0, 0.5):
 
 
 # --------------------------------------------------------------- the window departure on each galaxy's own field
-A0 = 0.97e-10                                  # m/s^2, the scale of the constrained fit (Paper I, Eq. (16))
+A0 = 0.97e-10                                  # m/s^2, the scale of the constrained fit (Paper I, Eq. (20))
 ELL = 0.2                                      # kpc, the catchment length
 
 

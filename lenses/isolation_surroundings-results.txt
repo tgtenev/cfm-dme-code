@@ -1,0 +1,6 @@
+The share of the mean surroundings that isolated lenses keep on two boxes of the web (isolation_surroundings.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; the box's ratios from isolation-z0.2-L96-N384-s1.npz, isolation-z0.2-L96-N384-s2.npz
+   photometric: the dark sessile mass's ratio at 1 and 3 Mpc by bin 0.07, 0.05; 0.62, 0.55; 0.70, 0.62; 0.92, 0.91 | the baryons' 0.08, 0.05; 0.63, 0.55; 0.75, 0.64; 0.93, 0.91
+   photometric, neighbours above 10^10: the dark sessile mass's ratio at 1 and 3 Mpc by bin 0.68, 0.65; 0.71, 0.69; 0.76, 0.71; 1.01, 0.98 | the baryons' 0.70, 0.65; 0.72, 0.69; 0.79, 0.72; 1.02, 0.97
+   true: the dark sessile mass's ratio at 1 and 3 Mpc by bin -0.09, -0.16; -0.02, -0.14; 0.03, -0.07; 0.10, 0.03 | the baryons' -0.06, -0.15; 0.03, -0.15; 0.07, -0.08; 0.15, 0.01

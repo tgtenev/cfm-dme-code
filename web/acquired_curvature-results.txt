@@ -1,0 +1,32 @@
+The curvature that matter adds to a slice of the material: the part present since the formation against the acquired part (acquired_curvature.py)
+
+1. The constraints at first order, in the frame of the material, for a perturbation that varies along x
+   the slice's scalar curvature:  R = -4 lap(zeta) / a^2   (checked; the displacement E adds none)
+   the constraint of energy:      -2 lap(zeta) / a^2 + 2 H (3 dzeta/dt + lap(dE/dt)) = 8 pi G rho delta   (checked)
+   known answers: the background gives G_tt = 3 H^2, and with dzeta/dt = 0 and a plane wave the constraint is
+   k^2 (zeta / a^2 - H dE/dt) = 4 pi G rho delta, that of curvature_constraints.py
+   the constraint of momentum:    G_tx = -2 d_x(dzeta/dt) = 8 pi G T_tx, with T_tx = -rho_b a v for baryons of velocity v
+   through the material, so       d_x(dzeta/dt) = 4 pi G rho_b a v   (checked)
+
+2. The conservation of a pressureless component with the velocity v through the material
+   d delta / dt = -div(v) / a - (3 dzeta/dt + lap(dE/dt))   (checked; the background gives rho a^3 constant)
+   matter at rest in the material, v = 0, thins at the local rate of growth alone, so
+   d (delta_b - delta_c) / dt = -div(v) / a
+
+3. The two together: the slice's curvature changes only as matter moves through the material
+   d (a^2 R) / dt = 16 pi G a^2 rho_b d (delta_b - delta_c) / dt   (checked)
+   With the scale factor held fixed, R = 16 pi G rho_b (delta_b - delta_c) = 2 kappa c^2 times the density gathered.
+   While matter is at rest in the material the curvature stays as it was formed: the unevenness of the growth takes up the contrast
+   that such matter gains. A body that holds its size against the growth is the other limit: the fabric grows through it,
+   its matter moves through the material, and its whole excess density is balanced by curvature, as in the static field.
+
+4. The source of a body's bend if the bend holds the added curvature, for a uniform loss inside R_h
+   enclosed source over the body: 1 - (r / R_h)^3 inside R_h and zero beyond it
+   r = 0.1 R_h: 0.999, r = 0.25 R_h: 0.984, r = 0.5 R_h: 0.875, r = 0.75 R_h: 0.578, r = 0.9 R_h: 0.271, r = 1 R_h: 0.000
+   radii at redshift 0.2 on the Planck 2018 background, physical Mpc: R_bar holds the baryons at the mean baryon density,
+   and R_lag holds a halo of ten and of thirty times the baryons at the mean matter density
+   10^10 solar masses of baryons: R_bar 0.61; R_lag at 10 times the baryons 0.70; R_lag at 30 times the baryons 1.01
+   10^10.5 solar masses of baryons: R_bar 0.89; R_lag at 10 times the baryons 1.03; R_lag at 30 times the baryons 1.49
+   10^11 solar masses of baryons: R_bar 1.31; R_lag at 10 times the baryons 1.52; R_lag at 30 times the baryons 2.19
+   The binding criterion for a point mass, 2 G M / r^3 > H^2, is r < (3 M / (4 pi rho_crit))^(1/3), the radius of the sphere that
+   holds the mass at the critical density, so the binding radius and these radii scale alike, as the cube root of the mass.

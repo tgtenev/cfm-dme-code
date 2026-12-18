@@ -1,0 +1,13 @@
+Derived quantities of the law as written and of the run base, from the deposited outputs (law_as_written.py)
+
+1. The web under the run base (common/halo_model.py, section 5, the pattern at A = 1): model over data = 1 / alpha
+  the law below 1e13 ended at the binding radius: Planck 1.001, ACT 0.995, shear 1.675 (chi2 418.1); the law on every body, held beyond the binding radius: Planck 2.389, shear 7.80; ended there: Planck 1.157, ACT 1.210, shear 8.20; the law below 1e13, held: shear 2.171; standard model: Planck 0.998, shear 1.470
+
+2. The law applied to the baryons' field of structure (common/structure-figdata.json): model over data, power and amplitude
+  Planck power 3.85 to 10.92, amplitude 1.96 to 3.30; shear power 12.8 to 219.1
+
+3. The law on the six validated GAMA group bins (groups-clusters/group_stack-figdata.json): the median over L2 to L4 and M2 to M4, and the binding radius of each bin
+  bins L2, L3, L4, M2, M3, M4: 0.1-0.3 Mpc 0.576; 0.3-1 Mpc 0.912; 1-3 Mpc 1.209; binding radius 6.7 to 9.6 Mpc over these bins (L1 5.4, L2 7.6, L3 8.4, L4 9.6, L5 9.4, L6 10.8, M1 5.1, M2 6.7, M3 8.3, M4 8.4, M5 9.8)
+
+4. MOND over the law as written (the accounts by class): the isolated lenses of KiDS and the web
+  KiDS lenses beyond 0.3 Mpc: MOND 0.904 over the law as written 0.805 = 1.123; web 1.126 to 1.129

@@ -6,7 +6,7 @@ within their catalog priors; converged per-galaxy fits; a0 by a ladder in log10 
 The algebraic relation predicts g = nu(g_b/a0) g_b; the full AQUAL solution g = nu(g_b/a0) g_b 10^Gamma, Gamma from the
 disk solver (aqual-disk-solver.py) for the model at the current a0 (and delta), carried to the fitted ratios by
 Gamma(s rho, a0) = Gamma(rho, a0/s) plus, point by point, its remaining error against direct solutions at other disk and bulge ratios (mode 'corrected'). Both models see the same points.
-VARIANT: mass-to-light priors of 0.25 dex for disks and bulges (a treatment of Paper I, Sect. 4.1).
+VARIANT: mass-to-light priors of 0.25 dex for disks and bulges (a treatment of Paper I, Appendix B.1).
 Points where the model's field or Gamma is undefined (excluded from both models): 0
 
 INPUT 1: THE MODEL'S OWN NEWTONIAN FIELD WITH THICKNESS FOR BOTH MODELS (model mismatch cancels)

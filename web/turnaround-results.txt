@@ -1,0 +1,4 @@
+The turnaround of a spherical region at redshift 0.2 (turnaround.py)
+Omega_m 1.0, Omega_L 0.0: mean density at turnaround 5.552 x background, Omega_m(z=0.2) 1.000, excess 4.552 x critical, G M_excess/r^3 = 2.276 H^2, linear contrast 1.063
+Omega_m 0.3152, Omega_L 0.6848: mean density at turnaround 9.279 x background, Omega_m(z=0.2) 0.443, excess 3.668 x critical, G M_excess/r^3 = 1.834 H^2, linear contrast 1.219
+Known answer: with Omega_L = 0 the mean density at turnaround is (3 pi/4)^2 = 5.55 times the background and the linear contrast 1.062.

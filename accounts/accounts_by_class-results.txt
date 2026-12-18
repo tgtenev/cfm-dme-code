@@ -1,0 +1,82 @@
+The three accounts by class: the values that Paper II's Figure 6 draws, from the deposited outputs (accounts_by_class.py)
+model over data; marker, thick bar (range) and thin bar (one standard deviation) of each account, with the output and the line or key it comes from
+
+ 1. Small systems: Globular clusters, 133 with rich kinematics: mass-to-light ratio
+    this model, marker 1.0120: globular-clusters/gc_dynamical-figdata.tsv line 347: the model's ratio rich_Y0 at 58.254 pc, 1.9026, over the median ratio Y of the 133 rows 'rich' at 58.254 pc, 1.88
+    this model, thin bar +- 0.0591: globular-clusters/gc_dynamical-figdata.tsv: the error of that median, 1.2533 times the standard deviation of Y over the square root of 133, carried to the ratio
+    the label's numbers: globular-clusters/gc_dynamical-results.txt line 265
+    the standard model: not drawn
+    MOND: not drawn
+ 2. Galaxies: Rotation curves, SPARC: below g_bar = 10^-11 m/s^2
+    this model, marker 0.9980: rotation-curves/constrained_fit-results.txt line 137: the law over the data, 10^-(mean residual)
+    this model, thin bar: no deposited output holds the error of this value
+    the standard model: not drawn
+    MOND: not drawn
+ 3. Galaxies: Isolated lenses, KiDS-1000: 0.3 to 2.6 Mpc
+    this model, marker 0.9620: lenses/lens_stacks-brouwer-results.txt line 15: the column 0.18 of the satellites kept
+    this model, thick bar 0.7400 to 1.0280: lenses/lens_stacks-brouwer-results.txt line 15: the columns none and 0.25
+    the standard model, marker 0.8292: accounts/mond_lenses_groups_clusters-figdata.json: galaxies > stats > standard model > model_over_data (printed: accounts/mond_lenses_groups_clusters-results.txt line 43)
+    the standard model, thin bar +- 0.0317: accounts/mond_lenses_groups_clusters-figdata.json: galaxies > stats > standard model > model_over_data_err (printed: accounts/mond_lenses_groups_clusters-results.txt line 43)
+    MOND, marker 0.9043: accounts/mond_lenses_groups_clusters-figdata.json: galaxies > stats > MOND, its own external field, neighbours boosted > model_over_data (printed: accounts/mond_lenses_groups_clusters-results.txt line 46)
+    MOND, thin bar +- 0.0360: accounts/mond_lenses_groups_clusters-figdata.json: galaxies > stats > MOND, its own external field, neighbours boosted > model_over_data_err (printed: accounts/mond_lenses_groups_clusters-results.txt line 46)
+ 4. Galaxies: Isolated lenses, GAMA, spectroscopic isolation: beyond 0.3 Mpc
+    this model, marker 1.0880: lenses/lens_stacks-gama-results.txt line 12: the column none, every lens a central
+    this model, thin bar +- 0.2127: lenses/lens_stacks-gama-results.txt line 42: the data over the model, 0.92 +- 0.18, its error over its square
+    the standard model, marker 0.4619 (hollow): accounts/mond_lenses_groups_clusters-figdata.json: galaxies > rar > GAMA > models > standard model > bands[0], the band of log g_bar from -15 to -13, the inverse of the data over the model (printed: accounts/mond_lenses_groups_clusters-results.txt line 78); the row's other markers take the lenses beyond 0.3 Mpc, and the band 0.3 to 2 Mpc gives 0.435 (band_03_2, printed on the same line)
+    MOND, marker 0.7558: accounts/mond_lenses_groups_clusters-figdata.json: galaxies > rar > GAMA > models > MOND, its own external field, neighbours boosted > band_03_2, the band 0.3 to 2 Mpc, the inverse of the data over the model (printed: accounts/mond_lenses_groups_clusters-results.txt line 81)
+    MOND, thin bar +- 0.1536: accounts/mond_lenses_groups_clusters-figdata.json: galaxies > rar > GAMA > models > MOND, its own external field, neighbours boosted > band_03_2, its error over its square (printed: accounts/mond_lenses_groups_clusters-results.txt line 81)
+ 5. Groups and clusters: GAMA groups, 1.3 to 5.5 x 10^13 solar masses, KiDS-1000 shear: 0.1 to 0.3 Mpc
+    this model, marker 1.0942: groups-clusters/dark_mass_proportion-figdata.json: groups > (the six validated bins) > bands > 0.1-0.3, the median (printed: groups-clusters/dark_mass_proportion-results.txt line 58)
+    this model, thick bar 0.8807 to 1.6785: the same, the least and the greatest of the six bins (printed: groups-clusters/dark_mass_proportion-results.txt line 58)
+    the label's numbers: groups-clusters/dark_mass_proportion-results.txt line 5
+    the standard model, marker 0.8578 (hollow): accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > standard (group_stack.py) > 0.1-0.3 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 162)
+    MOND, marker 0.6141: accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 0.1-0.3 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)
+    MOND, thick bar 0.4410 to 1.1536: accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 0.1-0.3, the least of lo and gas_lo and the greatest of hi and gas_hi: the bins and the gas fractions from half to twice (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)
+ 6. Groups and clusters: the same groups: 0.3 to 1 Mpc
+    this model, marker 1.0240: groups-clusters/dark_mass_proportion-figdata.json: groups > (the six validated bins) > bands > 0.3-1, the median (printed: groups-clusters/dark_mass_proportion-results.txt line 58)
+    this model, thick bar 0.9271 to 1.0814: the same, the least and the greatest of the six bins (printed: groups-clusters/dark_mass_proportion-results.txt line 58)
+    the standard model, marker 1.0189 (hollow): accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > standard (group_stack.py) > 0.3-1 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 162)
+    MOND, marker 0.9812: accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 0.3-1 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)
+    MOND, thick bar 0.6667 to 1.5738: accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 0.3-1, the least of lo and gas_lo and the greatest of hi and gas_hi: the bins and the gas fractions from half to twice (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)
+ 7. Groups and clusters: the same groups: 1 to 3 Mpc
+    this model, marker 0.8628: groups-clusters/dark_mass_proportion-figdata.json: groups > (the six validated bins) > bands > 1-3, the median (printed: groups-clusters/dark_mass_proportion-results.txt line 58)
+    this model, thick bar 0.6998 to 0.9905: the same, the least and the greatest of the six bins (printed: groups-clusters/dark_mass_proportion-results.txt line 58)
+    the standard model, marker 0.9863 (hollow): accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > standard (group_stack.py) > 1-3 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 162)
+    MOND, marker 1.1750: accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 1-3 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)
+    MOND, thick bar 0.7243 to 1.7971: accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 1-3, the least of lo and gas_lo and the greatest of hi and gas_hi: the bins and the gas fractions from half to twice (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)
+ 8. Groups and clusters: Cluster cores, 7 Chandra clusters: at 0.1 r500
+    this model, marker 0.9573: groups-clusters/dark_mass_proportion-figdata.json: clusters > ratio, each cluster at 0.1 r500 (logarithmic interpolation in clusters > x), the median of the 7 (printed: groups-clusters/dark_mass_proportion-results.txt line 53)
+    this model, thick bar 0.8743 to 1.0542: the same, the least and the greatest of the 7 (printed: groups-clusters/dark_mass_proportion-results.txt line 53)
+    the standard model, marker 1.0000 (hollow): 1 by construction: the standard model takes the hydrostatic mass as the cluster's mass
+    MOND, marker 0.2525: accounts/mond_lenses_groups_clusters-figdata.json: clusters > median > mond_efe at 0.1 r500, a point of clusters > xs (printed: accounts/mond_lenses_groups_clusters-results.txt line 29)
+ 9. Groups and clusters: Cluster outskirts: at r500
+    this model, marker 1.0113: groups-clusters/dark_mass_proportion-figdata.json: clusters > ratio, each cluster at 1 r500 (logarithmic interpolation in clusters > x), the median of the 7 (printed: groups-clusters/dark_mass_proportion-results.txt line 53)
+    this model, thick bar 0.8527 to 1.1142: the same, the least and the greatest of the 7 (printed: groups-clusters/dark_mass_proportion-results.txt line 53)
+    the standard model, marker 1.0000 (hollow): 1 by construction: the standard model takes the hydrostatic mass as the cluster's mass
+    MOND, marker 0.5866: accounts/mond_lenses_groups_clusters-figdata.json: clusters > median > mond_efe at 1 r500, a point of clusters > xs (printed: accounts/mond_lenses_groups_clusters-results.txt line 29)
+10. Large-scale structure: Lensing of the microwave background, Planck 2018
+    this model, marker 1.0006: web/web_model-figdata.json: curves > point-wise > stats > pl_alpha, its inverse (printed: web/web_model-results.txt line 16)
+    this model, thin bar +- 0.0260: runs/base/halos/checkpoints/stage5.json: fixed > gal13:point-wise|0.5 > pl_err over the square of pl_alpha
+    the standard model, marker 0.9982: accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > standard > pl_alpha, its inverse (printed: accounts/mond_lenses_groups_clusters-results.txt line 182)
+    the standard model, thin bar +- 0.0260: accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > standard > pl_err over the square of pl_alpha (printed: accounts/mond_lenses_groups_clusters-results.txt line 182)
+    MOND, marker 7.3136: the geometric mean of the range
+    MOND, thick bar 4.3433 to 12.3151: accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > MOND, rms field and MOND, per scale > pl_alpha, their inverses (printed: accounts/mond_lenses_groups_clusters-results.txt line 185, accounts/mond_lenses_groups_clusters-results.txt line 186)
+    MOND, thin bar +- 0.2199: accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > MOND, rms field and MOND, per scale: the mean of pl_err over the square of pl_alpha
+11. Large-scale structure: Lensing of the microwave background, ACT DR6
+    this model, marker 0.9949: web/web_model-figdata.json: curves > point-wise > stats > act_alpha, its inverse (printed: web/web_model-results.txt line 16)
+    this model, thin bar +- 0.0252: runs/base/halos/checkpoints/stage5.json: fixed > gal13:point-wise|0.5 > act_err over the square of act_alpha
+    the standard model, marker 0.9921: accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > standard > act_alpha, its inverse (printed: accounts/mond_lenses_groups_clusters-results.txt line 182)
+    the standard model, thin bar +- 0.0251: accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > standard > act_err over the square of act_alpha (printed: accounts/mond_lenses_groups_clusters-results.txt line 182)
+    MOND, marker 6.7136: the geometric mean of the range
+    MOND, thick bar 4.0674 to 11.0815: accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > MOND, rms field and MOND, per scale > act_alpha, their inverses (printed: accounts/mond_lenses_groups_clusters-results.txt line 185, accounts/mond_lenses_groups_clusters-results.txt line 186)
+    MOND, thin bar +- 0.1922: accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > MOND, rms field and MOND, per scale: the mean of act_err over the square of act_alpha
+12. Large-scale structure: Cosmic shear, KiDS-1000
+    this model, marker 1.6828: web/web_model-figdata.json: curves > point-wise > stats > sh_alpha, its inverse (printed: web/web_model-results.txt line 16)
+    this model, thin bar +- 0.0947: accounts/mond_lenses_groups_clusters-results.txt line 196: the relative error of the shear amplitude of the reference of halo_model.py, 0.05655, times the shear of the halo model's fit, 1.6748 (runs/base/halos/checkpoints/stage5.json: fixed > gal13:point-wise|0.5 > sh_alpha, its inverse)
+    the standard model, marker 1.4696: accounts/mond_lenses_groups_clusters-figdata.json: lss > shear > standard > alpha, its inverse (printed: accounts/mond_lenses_groups_clusters-results.txt line 191)
+    the standard model, thin bar +- 0.0833: accounts/mond_lenses_groups_clusters-results.txt line 196: the error of the standard template's amplitude over its square
+    MOND, marker 59.6153: the geometric mean of the range
+    MOND, thick bar 14.4045 to 246.7267: accounts/mond_lenses_groups_clusters-figdata.json: lss > shear > MOND, rms field and MOND, per scale > alpha, their inverses (printed: accounts/mond_lenses_groups_clusters-results.txt line 194, accounts/mond_lenses_groups_clusters-results.txt line 195)
+    MOND, thin bar +- 3.3771: accounts/mond_lenses_groups_clusters-results.txt line 196: the standard template's relative error of the shear amplitude, 0.05665, times the geometric mean of the range
+
+figure data: accounts_by_class-figdata.json

@@ -1,0 +1,59 @@
+The shear machinery of the web's tests at KiDS-1000's own best fit (shear_calibration.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; the stages read from runs/base/halos/checkpoints
+
+1. The checks against the run base (intrinsic alignment off; the amplitude of the pattern 1); the 225 points alone give d C^-1 d = 588.1
+  case                                                                                         model/data  chi2 at 1   chi2, amplitude free
+  the standard model, HMcode-2020 without feedback, Planck 2018 parameters                      1.470      342.4      276.5
+  the run base: the law below 10^13 Msun ended at the binding radius                            1.675      418.1      282.8
+  the capped pattern with standard halos on every body                                          1.429      330.6      275.6
+  the model with the threshold at 10^12.5 Msun                                                  1.548      369.2      279.6
+  the capped pattern alone, no bodies                                                           1.289      433.9      418.6
+  the model with the ambient fields spread (Maxwell)                                            1.817      483.6      287.0
+  the model in the ratio to the standard halo model's power                                     1.593      385.1      279.8
+  standard halos on every body in the ratio to the standard halo model's power                  1.376      317.2      275.2
+  the model in the direct construction at 200 times the mean density                            1.443      335.4      277.6
+  standard halos on every body in the direct construction                                       1.301      301.6      275.5
+
+2. The machinery at KiDS-1000's best fit for the correlation functions (S_8 = 0.764; KiDS-1000 reports chi2 = 260.3 there)
+  the table's rounded parameters give sigma_8 = 0.8871 at A_s = 4.300e-09; A_s is rescaled to 4.299e-09 for sigma_8 = 0.887
+  the run: sigma_8 = 0.8870, Omega_m = 0.2224, S_8 = 0.7637
+  case                                                                                         model/data  chi2 at 1   chi2, amplitude free
+  KiDS best fit: feedback A_bary = 2.816, alignment A_IA = 0.387                                1.071      268.0      267.3
+  the same with the alignment off                                                               1.093      269.7      268.3
+  the same as the first row with the redshift distributions moved by +dz                        1.044      260.2      260.1
+  the same as the first row with the redshift distributions moved by -dz                        1.107      279.5      277.3
+  KiDS cosmology without feedback (A_bary = 3.13), alignment on                                 1.103      270.1      267.8
+  KiDS cosmology with HMcode-2020 without feedback, alignment on                                1.084      269.0      267.7
+  KiDS cosmology with HMcode-2020 without feedback, alignment off                               1.107      270.9      268.8
+
+3. The standard model at the Planck 2018 parameters with the nuisance terms of KiDS-1000, on the distances of the run
+  case                                                                                         model/data  chi2 at 1   chi2, amplitude free
+  HMcode-2020 without feedback, alignment off (the run)                                         1.470      342.4      276.5
+  HMcode-2020 without feedback, alignment A_IA = 0.387                                          1.427      328.9      273.6
+  HMcode-2016 with feedback A_bary = 2.816, alignment off                                       1.446      334.8      275.2
+  HMcode-2016 with feedback A_bary = 2.816, alignment A_IA = 0.387                              1.404      322.0      272.3
+  HMcode-2016 without feedback (A_bary = 3.13), alignment off                                   1.492      349.6      277.2
+  HMcode-2020 without feedback, alignment A_IA = 1                                              1.400      324.3      275.4
+
+4. The readings of the run base with the alignment on (A_IA = 0.387, the alignment's power the reading's own)
+  case                                                                                         model/data  chi2 at 1   chi2, amplitude free
+  the standard model, HMcode-2020 without feedback (from section 3)                             1.427      328.9      273.6
+  the run base: the law below 10^13 Msun ended at the binding radius                            1.625      397.0      279.5
+  the capped pattern with standard halos on every body                                          1.388      318.4      272.7
+  the model with the threshold at 10^12.5 Msun                                                  1.502      352.6      276.5
+  the capped pattern alone, no bodies                                                           1.253      429.6      417.2
+  the model with the ambient fields spread (Maxwell)                                            1.762      457.0      283.8
+  the model in the ratio to the standard halo model's power                                     1.546      367.0      276.7
+  standard halos on every body in the ratio to the standard halo model's power                  1.337      306.8      272.5
+  the model in the direct construction at 200 times the mean density                            1.400      321.8      274.0
+  standard halos on every body in the direct construction                                       1.263      292.3      272.1
+
+  With the alignment on, the run base's model below the threshold lies +68.1 in chi2 from the standard model at unit amplitude and +6.0 with the amplitude free.
+
+  As a bracket for the feedback, each power times the ratio of HMcode-2016 with and without feedback at the Planck 2018 parameters:
+  case                                                                                         model/data  chi2 at 1   chi2, amplitude free
+  the standard model (HMcode-2020) times the ratio, alignment on                                1.385      317.0      272.0
+  the run base: the law below 10^13 Msun ended at the binding radius, times the ratio           1.566      373.6      276.5
+  the capped pattern with standard halos on every body, times the ratio                         1.350      308.7      271.7
+  the model with the threshold at 10^12.5 Msun, times the ratio                                 1.452      335.8      274.0

@@ -1,0 +1,97 @@
+Bends of the fabric under the constraints of the open-system model (curvature_constraints.py)
+1. The scalar curvature of a bent hypersurface
+   the curvature of the induced metric delta_ij + d_i h d_j h equals (lap h)^2 - h_ij h_ij to second order: True
+   that expression equals the divergence of h_i lap h - h_j h_ij: True
+   so the bend's curvature integrates to zero over any region outside which the bend vanishes, and its mean over the shell is zero.
+   On the round shell of radius R a bend of fractional amplitude Xi adds the linear term 4 (k^2 - 3/R^2) Xi (the open-system paper,
+   Appendix B), whose mean over the shell also vanishes for every harmonic.
+   at a wavelength of 10 Mpc on a shell of 31.6 Hubble radii the quadratic term exceeds the linear one above Xi = 5.1e-10
+   at a wavelength of 100 Mpc on a shell of 31.6 Hubble radii the quadratic term exceeds the linear one above Xi = 5.1e-08
+   at a wavelength of 1000 Mpc on a shell of 31.6 Hubble radii the quadratic term exceeds the linear one above Xi = 5.1e-06
+
+2. The energy of motion of an irrotational displacement
+   for a rate of strain d_i d_j p, the term (K_kk)^2 - K_ij K_ij beyond the uniform part is a divergence: True
+   so the mean of the Hamiltonian constraint over the shell holds the mean matter, the floor and the shell's own curvature,
+   and on a flat stretch no term from bends at first or second order. Part 6 gives the remainder on a closed shell.
+
+3. The two potentials of a bend
+   matter era, all the matter gathering: Psi / zeta = -3/5, Phi / zeta = -3/5 (known answer -3/5 for both)
+   uniform matter: Psi = 0; Phi / zeta = q1*(f - 1), with q1 = 1 + q and f the share that dilutes at the local rate
+   so a bend over uniform matter leaves the slice flat in the frame without the displacement. If every part of the matter
+   dilutes at the local rate, f = 1, the lapse is uniform too, and light is not deflected until contrast has gathered.
+
+4. The potential that bends sustain, on the history with a matter share of 0.3152 and a constant floor
+   Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc
+   y = delta H0^2 / (k^2 zeta) obeys dy/dln a = 1 / (a^2 E^2) - (3/2) Omega_cl(a) y, and Psi / zeta = -(3/2) Omega_cl(a) a^2 E^2 y.
+   Columns: the slice's potential over the bend's amplitude; the contrast of the gathering matter over the standard contrast;
+   the flow of the material over the standard flow; the lapse over the slice's potential as the constraints carry it forward.
+   all the matter gathers
+      z = 5.0: potential  -0.5989 (1.000 of the standard); contrast  1.00; flow  1.00; lapse over slice  1.00; half the sum of the two over the standard potential 1.000
+      z = 2.0: potential  -0.5915 (1.000 of the standard); contrast  1.00; flow  1.00; lapse over slice  1.00; half the sum of the two over the standard potential 1.000
+      z = 1.0: potential  -0.5736 (1.000 of the standard); contrast  1.00; flow  1.00; lapse over slice  1.00; half the sum of the two over the standard potential 1.000
+      z = 0.5: potential  -0.5452 (1.000 of the standard); contrast  1.00; flow  1.00; lapse over slice  1.00; half the sum of the two over the standard potential 1.000
+      z = 0.3: potential  -0.5241 (1.000 of the standard); contrast  1.00; flow  1.00; lapse over slice  1.00; half the sum of the two over the standard potential 1.000
+      z = 0.0: potential  -0.4728 (1.000 of the standard); contrast  1.00; flow  1.00; lapse over slice  1.00; half the sum of the two over the standard potential 1.000
+   the baryons alone gather, the rest smooth
+      z = 5.0: potential  -0.1896 (0.317 of the standard); contrast  2.02; flow  2.02; lapse over slice  6.36; half the sum of the two over the standard potential 1.164
+      z = 2.0: potential  -0.1866 (0.315 of the standard); contrast  2.02; flow  1.99; lapse over slice  6.11; half the sum of the two over the standard potential 1.121
+      z = 1.0: potential  -0.1794 (0.313 of the standard); contrast  2.00; flow  1.92; lapse over slice  5.55; half the sum of the two over the standard potential 1.025
+      z = 0.5: potential  -0.1684 (0.309 of the standard); contrast  1.97; flow  1.83; lapse over slice  4.80; half the sum of the two over the standard potential 0.896
+      z = 0.3: potential  -0.1604 (0.306 of the standard); contrast  1.96; flow  1.76; lapse over slice  4.33; half the sum of the two over the standard potential 0.816
+      z = 0.0: potential  -0.1419 (0.300 of the standard); contrast  1.92; flow  1.63; lapse over slice  3.41; half the sum of the two over the standard potential 0.662
+   the baryons are the only matter (a history with a matter share of 0.0493)
+      z = 5.0: potential  -0.5906 (0.986 of the standard); contrast  6.30; flow  1.02; lapse over slice  1.00; half the sum of the two over the standard potential 0.986
+      z = 2.0: potential  -0.5406 (0.914 of the standard); contrast  5.84; flow  1.12; lapse over slice  1.00; half the sum of the two over the standard potential 0.914
+      z = 1.0: potential  -0.4649 (0.810 of the standard); contrast  5.18; flow  1.25; lapse over slice  1.00; half the sum of the two over the standard potential 0.810
+      z = 0.5: potential  -0.3938 (0.722 of the standard); contrast  4.62; flow  1.33; lapse over slice  1.00; half the sum of the two over the standard potential 0.722
+      z = 0.3: potential  -0.3567 (0.681 of the standard); contrast  4.35; flow  1.35; lapse over slice  1.00; half the sum of the two over the standard potential 0.681
+      z = 0.0: potential  -0.2911 (0.616 of the standard); contrast  3.94; flow  1.34; lapse over slice  1.00; half the sum of the two over the standard potential 0.616
+   Check: with all the matter gathering the potential is -0.6 at early times and the lapse equals the slice's potential.
+
+5. Sizes, for a bend of fractional amplitude 1e-5
+   wavelength     10 Mpc: flow of the material today   8383.4 km/s; contrast set per Hubble time     78.20
+   wavelength    100 Mpc: flow of the material today    838.3 km/s; contrast set per Hubble time      0.78
+   wavelength   1000 Mpc: flow of the material today     83.8 km/s; contrast set per Hubble time      0.01
+
+6. The mean curvature of a bent closed shell at second order
+   A shell of revolution in flat four-dimensional space, r(chi) = R [1 + Xi Y(chi)], with Y the zonal harmonic of degree l
+   on the three-sphere, Y = sin((l + 1) chi) / ((l + 1) sin chi). Its scalar curvature, twice the second symmetric function
+   of its principal curvatures, is integrated over the shell and set against a round shell of the same volume, of radius R_A.
+   Prediction, from the mean width of the body that the shell bounds: mean curvature over 6 / R_A^2, less one, equals
+   (l - 1)(l + 3) Xi^2 <Y^2> / 3, with <Y^2> = 1 / (l + 1)^2. In terms of the wavenumber that is 2 (k^2 - 3 / R^2) Xi^2 <Y^2>.
+   l =  2: computed over predicted 1.0003 at Xi = 3e-4 and 1.0002 at Xi = 1e-4
+   l =  3: computed over predicted 1.0000 at Xi = 3e-4 and 1.0001 at Xi = 1e-4
+   l =  6: computed over predicted 1.0008 at Xi = 3e-4 and 1.0003 at Xi = 1e-4
+   l = 12: computed over predicted 1.0015 at Xi = 3e-4 and 1.0006 at Xi = 1e-4
+   Known answer: the round shell, Xi = 0, returns 12 pi^2 R for the total and 6 / R^2 for the mean (checked to rounding).
+   So a bent shell holds a mean curvature above that of a round shell of the same volume by one third of its mean squared
+   slope, in units of the round shell own curvature, with the factor 1 - 3 / (k R)^2. The remainder has the closed sign.
+   The energy of motion leaves the like remainder, (2 / R^2) <|grad p|^2> by Eq. B.2 of the open-system paper, which is
+   one third of the shell own curvature term times the mean squared speed of the flow over c^2.
+   With the curvature density of the shell at most 1e-3 in magnitude, both remainders stay below 3.3e-4 of the squared rate
+   times the mean squared slope and the mean squared speed over c^2.
+   The regime of the linear relation, for a curvature of the amplitude of the seed, 4.6e-5, on a shell of 31.6 Hubble radii:
+      wavelength     10 Mpc: the linear relation asks a height of 6.5 Mpc and a slope of   4.065; the quadratic term is then   89798.5 of the linear one; a slope near 2 sqrt(zeta) = 0.0136 gives that curvature by the quadratic term, at a height near 0.022 Mpc
+      wavelength    100 Mpc: the linear relation asks a height of 6.5 Mpc and a slope of   0.406; the quadratic term is then     898.0 of the linear one; a slope near 2 sqrt(zeta) = 0.0136 gives that curvature by the quadratic term, at a height near 0.216 Mpc
+      wavelength   1000 Mpc: the linear relation asks a height of 6.5 Mpc and a slope of   0.041; the quadratic term is then       9.0 of the linear one; a slope near 2 sqrt(zeta) = 0.0136 gives that curvature by the quadratic term, at a height near 2.159 Mpc
+      wavelength   3000 Mpc: the linear relation asks a height of 6.5 Mpc and a slope of   0.014; the quadratic term is then       1.0 of the linear one; a slope near 2 sqrt(zeta) = 0.0136 gives that curvature by the quadratic term, at a height near 6.477 Mpc
+
+7. The time that the growth of the pattern takes, on the history with a matter share of 0.3152 and a constant floor
+   The pattern is the contrast y = delta H0^2 / (k^2 zeta) of Part 4 with all the matter gathering. Times take 67.36 km/s/Mpc,
+   a Hubble time of 14.52 Gyr. The conformal time counts each proper interval times 1 + z, with the unit of today.
+   Known answers: the growing mode is (2/5) a / Omega_m at early times, and the age of the history is 13.80 Gyr (closed form 13.80).
+   Today's amplitude is 0.788 of the matter-era value, and the growth rate d ln y / d ln a today is 0.527.
+   (a) The growing mode: when the pattern stood at a share of the amplitude of today, and the time since
+      0.01 of today: redshift  125.92; proper time since  13.79 Gyr; conformal time since  42.43 Gyr
+      0.10 of today: redshift   11.69; proper time since  13.42 Gyr; conformal time since  32.51 Gyr
+      0.25 of today: redshift    4.06; proper time since  12.29 Gyr; conformal time since  24.06 Gyr
+      0.50 of today: redshift    1.48; proper time since   9.48 Gyr; conformal time since  14.48 Gyr
+      0.75 of today: redshift    0.55; proper time since   5.56 Gyr; conformal time since   6.90 Gyr
+      0.90 of today: redshift    0.20; proper time since   2.50 Gyr; conformal time since   2.74 Gyr
+   (b) Matter set down uniformly over the bends at a redshift z_i: the contrast seen at a redshift z_s over the growing mode of z_s
+      seen at z_s = 0.0: 0.5 of it if set down at z_i =  0.64, a growth of the scale factor by 1.64 over  6.13 Gyr of proper time and  7.80 Gyr of conformal time; 0.9 of it if set down at z_i =  2.43, a growth of the scale factor by 3.43 over 11.11 Gyr of proper time and 19.21 Gyr of conformal time
+      seen at z_s = 1.0: 0.5 of it if set down at z_i =  1.74, a growth of the scale factor by 1.37 over  2.12 Gyr of proper time and  4.93 Gyr of conformal time; 0.9 of it if set down at z_i =  4.35, a growth of the scale factor by 2.67 over  4.46 Gyr of proper time and 13.58 Gyr of conformal time
+      seen at z_s = 2.0: 0.5 of it if set down at z_i =  3.01, a growth of the scale factor by 1.34 over  1.14 Gyr of proper time and  3.92 Gyr of conformal time; 0.9 of it if set down at z_i =  6.69, a growth of the scale factor by 2.56 over  2.47 Gyr of proper time and 11.04 Gyr of conformal time
+   (c) The contrast that balances a bend with no unevenness of the rate of growth, y = a / (1.5 Omega_m), over the growing mode
+       z = 5: 1.670; z = 2: 1.691; z = 1: 1.743; z = 0.5: 1.834; z = 0.3: 1.908; z = 0: 2.115
+       In a matter era the ratio is 5/3. A contrast set so would rise as the scale factor, where the growing mode slows under the floor.

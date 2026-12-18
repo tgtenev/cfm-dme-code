@@ -1,0 +1,43 @@
+THE AMBIENT FIELD OF THE FIELD OF STRUCTURE AT GALAXIES AND ITS SCALES
+
+1. THE AMBIENT FIELD OF LINEAR THEORY (Planck 2018 template, Omega_m = 0.3152 in the Poisson factor)
+   z = 0.00, Gaussian smoothing R = 0 Mpc/h: rms 3D 0.0087 a_MOND; |g| median 0.0077 a_MOND (16-84%: 0.0046-0.0114)
+   z = 0.00, Gaussian smoothing R = 1 Mpc/h: rms 3D 0.0085 a_MOND; |g| median 0.0075 a_MOND (16-84%: 0.0045-0.0111)
+   z = 0.00, Gaussian smoothing R = 2 Mpc/h: rms 3D 0.0082 a_MOND; |g| median 0.0073 a_MOND (16-84%: 0.0043-0.0108)
+   z = 0.00, Gaussian smoothing R = 4 Mpc/h: rms 3D 0.0077 a_MOND; |g| median 0.0069 a_MOND (16-84%: 0.0041-0.0101)
+   z = 0.25, Gaussian smoothing R = 0 Mpc/h: rms 3D 0.0119 a_MOND; |g| median 0.0106 a_MOND (16-84%: 0.0063-0.0156)
+   z = 0.25, Gaussian smoothing R = 1 Mpc/h: rms 3D 0.0116 a_MOND; |g| median 0.0103 a_MOND (16-84%: 0.0061-0.0152)
+   z = 0.25, Gaussian smoothing R = 2 Mpc/h: rms 3D 0.0112 a_MOND; |g| median 0.0100 a_MOND (16-84%: 0.0059-0.0148)
+   z = 0.25, Gaussian smoothing R = 4 Mpc/h: rms 3D 0.0106 a_MOND; |g| median 0.0094 a_MOND (16-84%: 0.0056-0.0139)
+   nonlinear HMcode-2020 power, z = 0.25, R = 2 Mpc/h: rms 3D 0.0115 a_MOND
+   The local check: in linear theory v = (2 f / 3 Omega_m H0) g with f = Omega_m^0.55, so the
+   Local Group's 600 km/s corresponds to a Newtonian field of 0.0097 a_MOND at H0 = 67.36
+
+2. THE SCALES THAT SET THE AMBIENT FIELD: cumulative share of the variance <g^2> from k < k'
+   10% of <g^2> from k < 0.0120 h/Mpc (wavelength 2 pi/k > 524 Mpc/h)
+   25% of <g^2> from k < 0.0233 h/Mpc (wavelength 2 pi/k > 269 Mpc/h)
+   50% of <g^2> from k < 0.0504 h/Mpc (wavelength 2 pi/k > 125 Mpc/h)
+   75% of <g^2> from k < 0.1056 h/Mpc (wavelength 2 pi/k > 60 Mpc/h)
+   90% of <g^2> from k < 0.1971 h/Mpc (wavelength 2 pi/k > 32 Mpc/h)
+   99% of <g^2> from k < 0.4662 h/Mpc (wavelength 2 pi/k > 13 Mpc/h)
+   share of <g^2> below k_c = 0.01 h/Mpc: 0.075
+   share of <g^2> below k_c = 0.02 h/Mpc: 0.207
+   share of <g^2> below k_c = 0.05 h/Mpc: 0.497
+   share of <g^2> below k_c = 0.10 h/Mpc: 0.735
+   share of <g^2> below k_c = 0.20 h/Mpc: 0.903
+   share of <g^2> below k_c = 0.50 h/Mpc: 0.992
+   share of <g^2> below k_c = 1.00 h/Mpc: 1.000
+
+3. PATTERNS OF A DARK MASS: THE AMBIENT FIELD WITH AND WITHOUT THE BOOST (z = 0.25, R = 2 Mpc/h, median |g|)
+   case B: MOND's simple function boosts the field of large-scale structure, e the total field;
+   case N: the field of structure beyond a few Mpc is Newtonian. Ceilings: 0.024 (300 kpc), 0.011 (1 Mpc).
+   baryons alone (A = 0)                    Newtonian 0.0016 a_MOND (case N: 0.07 x 0.024, 0.14 x 0.011); boosted 0.0403 a_MOND (case B: 1.68 x 0.024)
+   dark mass clustered as the matter, A = 1 Newtonian 0.0100 a_MOND (case N: 0.42 x 0.024, 0.91 x 0.011); boosted 0.1051 a_MOND (case B: 4.38 x 0.024)
+   A = 1.04, sharp k_c = 1 h/Mpc            Newtonian 0.0103 a_MOND (case N: 0.43 x 0.024, 0.94 x 0.011); boosted 0.1069 a_MOND (case B: 4.45 x 0.024)
+   A = 1.04, Gaussian k_c = 1 h/Mpc         Newtonian 0.0102 a_MOND (case N: 0.42 x 0.024, 0.93 x 0.011); boosted 0.1062 a_MOND (case B: 4.43 x 0.024)
+   A = 1.01, sharp k_c = 3.55 h/Mpc         Newtonian 0.0101 a_MOND (case N: 0.42 x 0.024, 0.92 x 0.011); boosted 0.1055 a_MOND (case B: 4.40 x 0.024)
+   A = 1.01, Gaussian k_c = 6.31 h/Mpc      Newtonian 0.0101 a_MOND (case N: 0.42 x 0.024, 0.92 x 0.011); boosted 0.1055 a_MOND (case B: 4.40 x 0.024)
+   A = 1.04, sharp k_c = 0.3 h/Mpc          Newtonian 0.0101 a_MOND (case N: 0.42 x 0.024, 0.92 x 0.011); boosted 0.1058 a_MOND (case B: 4.41 x 0.024)
+   A = 1.04, sharp k_c = 0.1 h/Mpc          Newtonian 0.0089 a_MOND (case N: 0.37 x 0.024, 0.81 x 0.011); boosted 0.0988 a_MOND (case B: 4.12 x 0.024)
+   A = 1.04, sharp k_c = 0.03 h/Mpc         Newtonian 0.0061 a_MOND (case N: 0.25 x 0.024, 0.55 x 0.011); boosted 0.0809 a_MOND (case B: 3.37 x 0.024)
+   A = 0.05, no cutoff                      Newtonian 0.0020 a_MOND (case N: 0.08 x 0.024, 0.18 x 0.011); boosted 0.0455 a_MOND (case B: 1.90 x 0.024)

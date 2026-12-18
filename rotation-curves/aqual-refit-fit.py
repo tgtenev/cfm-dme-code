@@ -1,20 +1,20 @@
 """Does the full AQUAL solution in the disks fit the SPARC rotation curves as well as the algebraic relation, with the
-scale a0, and for the boost law its free volume, refitted for each? The fits behind Paper I, Sect. 4.2 and Paper II,
-Sect. 6.1, for the empirical function and for the two-constant fit of the boost law. The constrained fit of the boost
+scale a0, and for the boost law its free volume, refitted for each? The fits behind Paper I §5.1, for the empirical
+function and for the two-constant fit of the boost law. The constrained fit of the boost
 law (Paper I, Eq. (11)) and MOND's simple and standard functions are fitted in constrained_fit.py, which reuses this
 script's loader and fits.
 
 RESULTS SUPPORTED
-  Paper II, Sect. 6.1: the full solution degrades the fits of the empirical function and the two-constant fit by 1.6 to
+  Paper I §5.1: the full solution degrades the fits of the empirical function and the two-constant fit by 1.6 to
   2.0 SD (aqual-refit-main-T11-results.txt and aqual-refit-main-T3-results.txt, SUMMARY); the penalty disappears with
   catalog distances and inclinations (aqual-refit-main-T11-frozen-results.txt) and weakens under mass-to-light priors
   of 0.25 dex (aqual-refit-main-T11-prior0.25-results.txt); the residual-slope tests (2.4 to 2.7 SD); the rms of
   0.06 dex of the departure Gamma and its median of -0.085 dex, 18 percent, where the vertical field exceeds the radial
   one at y < 0.1 (aqual-refit-main-T11-results.txt); in the two-constant fit on the full solution the free volume
   falls to the scan's lower stop, 0.03, with chi^2 still falling at the probes down to 0.004, and with the algebraic
-  relation on the model's own field it falls to 0.03 as well (aqual-refit-main-T3-results.txt). Paper I, Sect. 4.2:
+  relation on the model's own field it falls to 0.03 as well (aqual-refit-main-T3-results.txt). Paper I §5.1:
   the penalty of the full solution narrows under wider mass-to-light priors (aqual-refit-main-T11-prior0.25-results.txt).
-  Paper II, Sect. 6.1: with the mass-to-light priors and the mocks centred 10 and 20 percent higher (--ml-centres), the
+  Paper I §5.1 and Table 3: with the mass-to-light priors and the mocks centred 10 and 20 percent higher (--ml-centres), the
   penalty falls to 1.4 and 0.9 SD on the model's own field and the slope test to 2.2 and 1.9 SD
   (aqual-refit-main-T11-ml0.55-results.txt and aqual-refit-main-T11-ml0.60-results.txt).
   Part machinery checks the numpy port of the fit machinery, refit_core.py, against two_constant_fit.pl: the second
@@ -38,9 +38,9 @@ WHAT PART MAIN COMPUTES
   for bulge galaxies, over the grid of disk ratios -0.4 to +0.8 dex by bulge ratios -0.8 to +0.8 dex (steps of 0.2),
   for T11 and for the boost law at delta 0.03 and 0.3 (interpolated linearly in delta).
   --frozen holds the catalog distances and inclinations (q = 1); --prior 0.25 widens the disk and bulge mass-to-light
-  priors to 0.25 dex. Both are treatments of Paper I, Sect. 4.1. --ml-centres D,B centres the disk and bulge priors,
+  priors to 0.25 dex. Both are treatments of Paper I, Appendix B.1. --ml-centres D,B centres the disk and bulge priors,
   and the noiseless mocks, at the ratios D and B instead of 0.5 and 0.7, a test of the stellar normalization
-  (Paper II, Sect. 6.1).
+  (Paper I, Sect. 5.1).
 
 INPUTS
   data/sparc/SPARC_Lelli2016c.mrt, data/sparc/rotmod_ltg/; rotation-curves/aqual-disk-points.csv;
@@ -428,14 +428,14 @@ def part_main():
     frozen = "--frozen" in ARGS
     if arg("--prior"):
         RC.PRIOR = float(arg("--prior"))
-        out(f"VARIANT: mass-to-light priors of {RC.PRIOR:g} dex for disks and bulges (a treatment of Paper I, Sect. 4.1).")
+        out(f"VARIANT: mass-to-light priors of {RC.PRIOR:g} dex for disks and bulges (a treatment of Paper I, Appendix B.1).")
     if arg("--ml-centres"):
         cd, cb = (float(x) for x in arg("--ml-centres").split(","))
         RC.set_ml_centres(cd, cb)
         out(f"VARIANT: mass-to-light priors, and the noiseless mocks, centred at {cd:g} for disks and {cb:g} for bulges instead of "
-            f"0.5 and 0.7, a test of the stellar normalization (Paper II, Sect. 6.1).")
+            f"0.5 and 0.7, a test of the stellar normalization (Paper I, Sect. 5.1).")
     if frozen:
-        out("REDUCTION: catalog distances and inclinations held fixed (q = 1), a treatment of Paper I, Sect. 4.1.")
+        out("REDUCTION: catalog distances and inclinations held fixed (q = 1), a treatment of Paper I, Appendix B.1.")
     ds = RC.Dataset(gals, frozen=frozen)
     if gmode == "corrected":
         ds.attach_eps(upsvar_rows())

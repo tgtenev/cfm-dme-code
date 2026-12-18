@@ -1,0 +1,25 @@
+Title: Indefinitely Flat Circular Velocities and the Baryonic 
+       Tully-Fisher Relation from Weak Lensing 
+Authors: Mistele T., McGaugh S., Lelli F., Schombert J., Li P. 
+Table: Circular Velocities from Lensing
+================================================================================
+Byte-by-byte Description of file: apjlad54b0t1_mrt.txt
+--------------------------------------------------------------------------------
+   Bytes Format Units Label        Explanations
+--------------------------------------------------------------------------------
+   1- 24 A24    ---   Sample       Lens sample
+  26- 32 F7.2   kpc   R            Radius
+  34- 39 F6.2   km/s  Vc1          ? Circular velocity for mass bin 1
+  41- 46 F6.2   km/s  errVc1-stat  ? Statistical uncertainty in Vc1
+  48- 53 F6.2   km/s  errVc1-syst  ? Systematic uncertainty in Vc1 (1)
+  55- 60 F6.2   km/s  Vc2          ? Circular velocity for mass bin 2
+  62- 67 F6.2   km/s  errVc2-stat  ? Statistical uncertainty in Vc2
+  69- 74 F6.2   km/s  errVc2-syst  ? Systematic uncertainty in Vc2 (1)
+  76- 81 F6.2   km/s  Vc3          ? Circular velocity for mass bin 3
+  83- 88 F6.2   km/s  errVc3-stat  ? Statistical uncertainty in Vc3
+  90- 95 F6.2   km/s  errVc3-syst  ? Systematic uncertainty in Vc3 (1)
+  97-102 F6.2   km/s  Vc4          ? Circular velocity for mass bin 4
+ 104-109 F6.2   km/s  errVc4-stat  ? Statistical uncertainty in Vc4 
+ 111-116 F6.2   km/s  errVc4-syst  ? Systematic uncertainty in Vc4 (1)
+--------------------------------------------------------------------------------
+Note (1): From converting ESD to gobs.

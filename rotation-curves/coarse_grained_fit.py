@@ -2,7 +2,7 @@
 coarse-grained full solution fit the SPARC rotation curves as well as the algebraic relation?
 
 RESULTS SUPPORTED
-  Paper II, Sect. 6.1: coarse-grained at catchment lengths of 100 and 200 pc, the full solution trails the algebraic
+  Paper I §5.1: coarse-grained at catchment lengths of 100 and 200 pc, the full solution trails the algebraic
   relation by 1.5 to 1.8 SD for the empirical function and for the two-constant fit (the SUMMARY of each output), and in
   the two-constant fit on the coarse-grained full solution the free volume falls to the scan's lower stop, 0.03, with
   chi^2 still falling at the probes down to 0.004 (coarse_grained_fit-B100-T3-results.txt).

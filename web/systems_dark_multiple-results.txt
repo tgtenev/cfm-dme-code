@@ -1,0 +1,15 @@
+The standard halo of the systems above the mass threshold over their baryons, in the halo model of the web (systems_dark_multiple.py)
+the stage-1 arrays of the run web-model
+
+known answer: the baryons at 10^13, 10^14 and 10^15 solar masses, redshift 0.25, equal the halo model's printed table
+redshift 0.2: log M200c from 13.0 to 15.5
+   log M200c    13.0   13.5   14.0   14.5   15.0   15.5
+   M/M_bar     10.24   9.52   8.62   7.66   6.74   6.39
+   M_200c / M_bar from 6.39 to 10.24; the dark mass over the baryons, M_200c / M_bar - 1, from 5.39 to 9.24
+redshift 0.25: log M200c from 13.0 to 15.5
+   log M200c    13.0   13.5   14.0   14.5   15.0   15.5
+   M/M_bar     10.33   9.61   8.68   7.72   6.78   6.39
+   M_200c / M_bar from 6.39 to 10.33; the dark mass over the baryons, M_200c / M_bar - 1, from 5.39 to 9.33
+
+the web's own ambient field at its fixed point, in units of 1.2e-10 m/s^2 (the run edges, the rule's drive):
+   z 0: 3.258e-05; z 0.1: 3.653e-05; z 0.2: 4.048e-05; z 0.25: 4.203e-05; z 0.3: 4.375e-05; z 0.4: 4.584e-05; z 0.5: 4.714e-05; z 0.65: 4.812e-05; z 0.8: 4.792e-05; z 1: 4.613e-05; z 1.25: 4.221e-05; z 1.5: 3.683e-05; z 1.75: 3.122e-05; z 2: 2.593e-05; z 2.5: 1.628e-05; z 3: 1.000e-05

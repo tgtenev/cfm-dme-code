@@ -1,0 +1,8 @@
+The share of satellites in the GAMA lens samples isolated with spectroscopic redshifts (gama_spectroscopic_shares.py)
+   the catalogue: 184,081 G3C galaxies in G09, G12 and G15; 176,251 (0.957) with a KiDS-bright counterpart and mass, 994 of them with a photometric redshift off by more than 0.1 (1 + z); 8,824 take the median relation of mass, r magnitude and redshift, whose scatter is 0.31 dex at z 0.1 to 0.5
+   Brouwer et al., GAMA, 3 Mpc, no edge cut, as published: 17,971 isolated of 131,037 (0.137); satellites 0.0532 +- 0.0017, in hosts of 3 or more members 0.0328 +- 0.0013
+   Brouwer et al., GAMA, 3 Mpc, edges cut: 15,309 isolated of 113,759 (0.135); satellites 0.0546 +- 0.0018, in hosts of 3 or more members 0.0338 +- 0.0015
+   Mistele et al., GAMA, 4 Mpc, no edge cut, as published: 13,810 isolated of 161,595 (0.085); satellites 0.0367 +- 0.0016, in hosts of 3 or more members 0.0194 +- 0.0012
+   Mistele et al., GAMA, 4 Mpc, edges cut: 11,347 isolated of 135,005 (0.084); satellites 0.0370 +- 0.0018, in hosts of 3 or more members 0.0204 +- 0.0013
+
+The shares that lens_stacks_drives.py imposes (no edge cut, as the samples were published): Brouwer et al., GAMA, 3 Mpc: every satellite 0.0532, hosts of 3+ 0.0328; Mistele et al., GAMA, 4 Mpc: every satellite 0.0367, hosts of 3+ 0.0194

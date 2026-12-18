@@ -1,0 +1,255 @@
+The ceilings that flat lensing profiles set on the ambient field of isolated lenses (ambient_ceiling.py)
+Python 3.12.10, numpy 2.5.4
+====================================================================================================
+SECTION 1. VALIDATION AND THE TRUNCATION LAW
+====================================================================================================
+Constants: G = 6.67430e-11, Msun = 1.98847e+30 kg, kpc = 3.085678e+19 m, a0 = 1.20e-10 m/s^2.
+
+1(a) The MOND radius r_M and the radius r_M/e at which an ambient field e truncates the phantom halo.
+  r_M = sqrt(G M / a0) for M = 1e11 Msun: 10.778 kpc
+  r_M / e at e = 0.01: 1.078 Mpc
+  r_M / e at e = 0.03: 0.359 Mpc
+  At r = r_M/e the internal Newtonian field is e^2 a0 and the deep-MOND field sqrt(a0 g_N) equals e a0:
+    e = 0.003   g_N(r_M/e) = e^2 a0 = 1.080e-15 m/s^2
+    e = 0.01    g_N(r_M/e) = e^2 a0 = 1.200e-14 m/s^2
+    e = 0.03    g_N(r_M/e) = e^2 a0 = 1.080e-13 m/s^2
+    e = 0.1     g_N(r_M/e) = e^2 a0 = 1.200e-12 m/s^2
+  The h70 convention: lensing masses scale as h^-2 and radii as h^-1, so r_M/R and g_N = GM/R^2 do not
+  depend on H0 when r_M comes from the baryonic mass. A measured velocity does not depend on h, so when
+  r_M = V_flat^2/a0 is used instead (the baseline of Section 2), the bound on e scales approximately as H0;
+  Section 2(c) computes the factor by rescaling the radii.
+
+1(b) The asymptotic external-field factors against Banik et al. 2024 Table 4.
+  Banik's field: v_c = 232.8 km/s at R0 = 8.2 kpc gives g_e = 1.7849 a0 (Banik: 1.785 a0).
+    simple     AQUAL   eta = 1.4057 (Table 4: 1.4056), alpha_grav = 0.96 (Table 4: 0.96)
+    simple     QUMOND  eta = 1.4228 (Table 4: 1.4228), alpha_grav = 1.00 (Table 4: 1.00)
+    RAR (MLS)  AQUAL   eta = 1.3508 (Table 4: 1.3508), alpha_grav = 0.84 (Table 4: 0.84)
+    RAR (MLS)  QUMOND  eta = 1.3692 (Table 4: 1.3692), alpha_grav = 0.88 (Table 4: 0.88)
+  Check of (1+L_e)(1+K_e) = 1 (Banik): simple 0.999942, RAR 0.999941
+    simple function: AQUAL 8.7862, QUMOND 9.2540 at 0.1 a0; AQUAL 1.4021, QUMOND 1.4191 at 1.8 a0
+  Deep-regime limits: eta_AQUAL -> (pi/4)/e and eta_QUMOND -> (5/6)/e, so the Keplerian asymptote
+  V^2 = eta GM/r meets V_inf^2 = sqrt(G M a0) at r_x = eta r_M = (pi/4) r_M/e (AQUAL) or (5/6) r_M/e (QUMOND).
+    e = 0.003   RAR function: e*eta_AQUAL = 0.7882, e*eta_QUMOND = 0.8361   (pi/4 = 0.7854, 5/6 = 0.8333)
+    e = 0.01    RAR function: e*eta_AQUAL = 0.7947, e*eta_QUMOND = 0.8425   (pi/4 = 0.7854, 5/6 = 0.8333)
+    e = 0.03    RAR function: e*eta_AQUAL = 0.8132, e*eta_QUMOND = 0.8608   (pi/4 = 0.7854, 5/6 = 0.8333)
+    e = 0.1     RAR function: e*eta_AQUAL = 0.8778, e*eta_QUMOND = 0.9246   (pi/4 = 0.7854, 5/6 = 0.8333)
+
+1(c) The AQUAL solver: validation.
+  (i) simple     at e = 1.785: r V_c^2 at r = 10, 30, 100 r_M = [1.4056 1.4056 1.4056]; Banik Table 4 AQUAL 1.4056; 18 iterations, 0.4 s
+  (i) RAR (MLS)  at e = 1.785: r V_c^2 at r = 10, 30, 100 r_M = [1.3507 1.3508 1.3508]; Banik Table 4 AQUAL 1.3508; 18 iterations, 0.4 s
+  (ii) isolated limit, e = 1e-4 (r_t = 1e4 r_M), V_c^2 / V_iso^2 at r = [ 0.3  1.   3.  10.  30. ] r_M: [1.000151 1.000119 1.000041 1.000015 1.000003]
+       (agreement to 1.5e-4 or better, the largest departure sitting next to the inner boundary; the
+       external-field deficit expected at these radii, second order in r/r_t, is below 2e-6)
+  (iii) grid: ds = 0.05, n_theta = 48, r_min = 0.010 r_M, r_max = 200 r_t: T(u = 0.3, 0.5, 1, 2, 5) = [0.98297 0.94782 0.7091  0.38678 0.15839]  (max change 0.0e+00)
+  (iii) grid: ds = 0.03, n_theta = 72, r_min = 0.010 r_M, r_max = 200 r_t: T(u = 0.3, 0.5, 1, 2, 5) = [0.98298 0.94786 0.70912 0.38675 0.1584 ]  (max change 4.0e-05)
+  (iii) grid: ds = 0.05, n_theta = 48, r_min = 0.003 r_M, r_max = 1000 r_t: T(u = 0.3, 0.5, 1, 2, 5) = [0.98297 0.9478  0.70911 0.38679 0.15841]  (max change 2.1e-05)
+  (iv) far field at e = 0.01: r V_c^2 at u = 20, 50 = [79.456 79.459]; eta_AQUAL (Eq. 38) = 79.467
+
+1(d) The exact angle-averaged QUMOND lensing mass: validation.
+  simple     e = 1.785: r V_c^2 at r = 30, 100 r_M = [1.4228 1.4228]; Banik Table 4 QUMOND 1.4228
+  RAR (MLS)  e = 1.785: r V_c^2 at r = 30, 100 r_M = [1.3692 1.3692]; Banik Table 4 QUMOND 1.3692
+  RAR e = 0.01: r V_c^2 at u = 20, 50 = [84.25 84.25]; eta_QUMOND (Eq. 37) = 84.250
+  Small-u expansion in the deep regime: T = 1 - (5/24) u^4 (derived here); at u = 0.2, 0.3, e = 0.003: T - 1 = [-0.000329 -0.001668], -(5/24)u^4 = [-0.000333 -0.001688]
+
+AQUAL tables solved for e = [0.002, 0.003, 0.005, 0.007, 0.01, 0.014, 0.02, 0.03, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.5] (RAR function), 6 s; worst final relative change 9.5e-10.
+
+1(e) The truncation law. u = r/(r_M/e). T = V_c^2/V_iso^2 (angle-averaged lensing velocity, RAR function).
+  e       law       T(0.1)   T(0.3)   T(0.5)     T(1)     T(2)      u_x   u at which V falls by 2%, 5%, 10%, 20%
+  0.003   AQUAL     0.9982   0.9823   0.9465   0.7052   0.3841   0.7882   0.437  0.646  0.825  1.129
+  0.003   QUMOND    1.0000   0.9983   0.9871   0.8094   0.4171   0.8361   0.664  0.836  0.999  1.292
+  0.01    AQUAL     0.9984   0.9830   0.9478   0.7090   0.3867   0.7947   0.442  0.651  0.831  1.137
+  0.01    QUMOND    1.0000   0.9984   0.9874   0.8124   0.4195   0.8425   0.667  0.840  1.004  1.299
+  0.03    AQUAL     0.9988   0.9846   0.9513   0.7196   0.3939   0.8132   0.457  0.666  0.847  1.159
+  0.03    QUMOND    1.0000   0.9985   0.9881   0.8206   0.4265   0.8608   0.676  0.850  1.016  1.318
+  0.1     AQUAL     0.9996   0.9892   0.9613   0.7539   0.4184   0.8778   0.505  0.717  0.902  1.233
+  0.1     QUMOND    1.0000   0.9988   0.9903   0.8462   0.4501   0.9246   0.707  0.888  1.060  1.382
+  For M = 1e11 Msun (r_M = 10.78 kpc), the radii (kpc) at which the lensing velocity falls by 5% and 10%:
+    e = 0.01 AQUAL   r_M/e =   1078 kpc; 5% drop at    702 kpc, 10% drop at    895 kpc
+    e = 0.01 QUMOND  r_M/e =   1078 kpc; 5% drop at    905 kpc, 10% drop at   1082 kpc
+    e = 0.03 AQUAL   r_M/e =    359 kpc; 5% drop at    239 kpc, 10% drop at    304 kpc
+    e = 0.03 QUMOND  r_M/e =    359 kpc; 5% drop at    306 kpc, 10% drop at    365 kpc
+  Onset of the deficit, e = 0.003: 1 - T = 1.82e-03 at u = 0.1 and 7.58e-03 at u = 0.2, a local power of 2.06 (AQUAL)
+  Onset of the deficit, e = 0.003: 1 - T = 2.04e-05 at u = 0.1 and 3.29e-04 at u = 0.2, a local power of 4.01 (QUMOND)
+  The AQUAL deficit begins at second order in u, the QUMOND deficit at fourth order, so the AQUAL halo
+  falls off earlier; both reach their Keplerian asymptotes beyond u of a few.
+
+1(f) One-dimensional formulas against the angle average (e = 0.01, RAR function; Brouwer Eq. 13 uses the simple function).
+  u                          0.10     0.30     0.50     1.00     2.00
+  1D (Eqs. 59 = 60), V^2   0.9100   0.7493   0.6232   0.4186   0.2390
+  3D AQUAL, V^2            0.9984   0.9830   0.9478   0.7090   0.3867
+  3D QUMOND, V^2           1.0000   0.9984   0.9874   0.8124   0.4195
+  Brouwer Eq. 13 divided by the 1D simple-function law with e the total field: [1. 1. 1. 1. 1.]
+  The 1D formula subtracts the external field linearly and overstates the suppression of the angle-averaged
+  lensing mass inside r_M/e, where the true deficit is of second (AQUAL) or fourth (QUMOND) order.
+
+====================================================================================================
+SECTION 2. THE CEILINGS FROM LENSING: MISTELE ET AL. 2024 AND BROUWER ET AL. 2021, BIN BY BIN
+====================================================================================================
+2(a) The readings of the vector figures against the printed tables.
+  Mistele Table 1 as printed (All sample, log R = 1.53 to 2.06, four bins): 60 numbers (V, stat, sys);
+  largest difference between the reading and the printed value: 0.050 km/s (print precision 0.05).
+  Mistele machine-readable Table 1 of the published version, embedded above (45 rows for the All, LTG and
+  ETG samples). The embedded copy against the machine-readable table in the data folder: 45 rows here, 45 there, identical: True.
+    Figure 1, 132 points (11 panels, to 994 kpc): largest |dV| = 0.030 km/s, |d stat| = 0.020 km/s, relative dR = 0.0012
+    Figure 2, 57 points (All sample, 4 bins): largest |dV| = 0.030 km/s, |d stat| = 0.010, |d sys| = 0.020, relative dR = 0.0012
+      (the radii read from Figure 2 are exactly the bins that carry values in the table: True)
+    In all, the 189 points read agree with the table within 0.03 km/s in V and 0.02 km/s in the errors.
+    They cover 141 distinct table entries (sample, bin, radius), since 48 of Figure 1's points repeat Figure 2's.
+    Table 2's 22 flat velocities recomputed from the machine-readable values: largest difference 0.05 km/s.
+    The table also holds LTG and ETG values beyond 1 Mpc, which Figure 1 does not show; the fits below use
+    the readings, and Section 2(c) repeats the joint fits with the machine-readable values.
+  Bin edges at H0 = 73: 28.8 to 2877 kpc. Bin centres implied by 15 log bins from 0.03 to 3 Mpc/h70 (kpc): [  33.9   46.1   62.7   85.2  115.9  157.5  214.1  291.1  395.7  537.8
+  731.1  993.9 1351.  1836.5 2496.5]
+  log10 of the first five: [1.531 1.664 1.797 1.931 2.064] (Table 1: 1.53, 1.66, 1.80, 1.93, 2.06). Sect. 3.1 prints the lower edge as 0.3 Mpc/h70.
+  Mistele Table 2, V_flat as the inverse-variance mean over 50 < R < 300 and 50 < R < 1000 kpc:
+    panel     logMb     V<300   Table2  sig_cov   Table2     V<1000   Table2  sig_cov   Table2
+    All 1     10.11     137.3    137.3    11.53     11.5      135.8    135.8     9.61      9.6   (diagonal-only errors 7.68, 6.08)
+    All 2     10.66     182.1    182.1    10.96     10.8      175.3    175.3     9.37      9.3   (diagonal-only errors 7.30, 5.91)
+    All 3     10.96     204.7    204.7     8.32      8.2      210.9    211.0     6.63      6.6   (diagonal-only errors 5.59, 4.20)
+    All 4     11.29     260.2    260.2     6.27      6.2      259.4    259.4     5.15      5.1   (diagonal-only errors 4.21, 3.26)
+    LTG 1     10.08     137.5    137.4    11.97     11.9      131.8    131.8    10.40     10.4   (diagonal-only errors 7.99, 6.57)
+    LTG 2     10.66     180.1    180.1    13.77     13.6      169.4    169.4    12.19     12.1   (diagonal-only errors 9.16, 7.67)
+    LTG 3     10.95     200.5    200.5    12.14     11.9      197.5    197.5    10.20     10.1   (diagonal-only errors 8.16, 6.43)
+    LTG 4     11.23     236.0    236.1    16.36     15.9      238.8    238.9    13.00     12.8   (diagonal-only errors 11.09, 8.33)
+    ETG 2     10.68     197.4    197.4    17.87     17.7      199.4    199.4    14.53     14.5   (diagonal-only errors 12.10, 9.27)
+    ETG 3     10.97     211.0    211.0    11.39     11.3      227.2    227.2     8.72      8.7   (diagonal-only errors 7.68, 5.55)
+    ETG 4     11.30     266.5    266.5     6.78      6.7      264.7    264.7     5.60      5.6   (diagonal-only errors 4.55, 3.55)
+  V_flat: largest difference from Table 2 0.07 km/s over the 22 entries (print precision 0.05).
+  Errors: the rebuilt covariance gives 1.000 to 1.029 times the quoted error (mean 1.009); diagonal errors alone
+  give 0.632 to 0.697 times (mean 0.658). The covariance is rebuilt from Mistele's deprojection (Eqs. B1 to B7
+  of the published version, B3 to B9 in arXiv v1) with independent DeltaSigma errors solved from the plotted
+  sigma(V). Unplotted outer bins (negative stacked acceleration, and the LTG and ETG bins beyond the 994 kpc
+  that Figure 1 shows) take the radial pattern of the All sample of bin 4.
+  Discretization of the deprojection (linear interpolation, SIS beyond the last bin): an exact SIS
+  returns g R = 1.0000 to 1.0129 instead of 1; the models below are passed through the same matrix.
+  Brouwer Figure 3: 4 bins x 15 radii (SIS and PPL). Mean log10(v_SIS/v_PPL) over the 60 pairs = 0.019 dex
+  (Brouwer Sect. 5.1: 0.017 dex). The SIS radii are the arithmetic bin centres from 0.03 to 3 Mpc/h70:
+  [0.03539, 0.04811, 0.0654, 0.0889, 0.12084, 0.16427, 0.2233, 0.30354, 0.41262, 0.5609, 0.76246, 1.0365, 1.4089, 1.9152, 2.6035]
+
+2(b) The models. Each bin is fitted with V(R) = A F(R/r_M; e), the angle-averaged lensing curve of a point
+  mass in a uniform external field e (AQUAL from the solver, QUMOND exact), projected to DeltaSigma;
+  Mistele's points are forward-modelled through their deprojection matrix, Brouwer's through the SIS
+  conversion v^2 = 4 G DeltaSigma R. The amplitude A is free, so only the shape is tested.
+  Baseline r_M = A^2/a0 (the MOND radius of the fitted flat velocity, which sets the internal field
+  V^2/r that the external field must exceed). Variant: r_M = sqrt(G M_b/a0) from the stated baryonic mass.
+  With the baseline the bound scales approximately as H0 (V does not depend on h and R scales as 1/h, but the
+  shape of the isolated curve also depends on R/r_M). Section 2(c) computes the factor by rescaling Mistele's
+  radii to H0 = 70, against the naive 70/73 = 0.9589. The variant with r_M from M_b does not depend on h.
+  Brouwer's SIS points beyond 1 Mpc/h70 (R, v in km/s):
+    10.14: 1.04 Mpc 151, 1.41 Mpc 133, 1.92 Mpc 102, 2.60 Mpc 106; from the first to the last, 30 percent lower
+    10.57: 1.04 Mpc 218, 1.41 Mpc 164, 1.92 Mpc 146, 2.60 Mpc 107; from the first to the last, 51 percent lower
+    10.78: 1.04 Mpc 228, 1.41 Mpc 203, 1.92 Mpc 228, 2.60 Mpc 163; from the first to the last, 29 percent lower
+    10.96: 1.04 Mpc 237, 1.41 Mpc 242, 1.92 Mpc 199, 2.60 Mpc 187; from the first to the last, 21 percent lower
+  Isolated model check: SIS-inferred v/V_inf at R/r_M = [  3.  10.  30. 100. 300.]: [1.1073 1.0319 1.0106 1.0032 1.0011]; 3D V_c/V_inf: [1.0844 1.0251 1.0083 1.0025 1.0008]
+
+2(c) The largest e consistent with flatness, bin by bin (Delta chi^2 = 4 above the best fit over e >= 0).
+  Mistele et al. 2024 (H0 = 73; R in kpc; flatness tested from 50 kpc to 300 kpc and to 1 Mpc):
+    panel    logMb      A     r_M | AQUAL full cov  <300 <1000 | QUMOND full cov <300 <1000 | AQUAL diag  | AQUAL Mb rM
+    All 1    10.11  135.4     5.0 | 0.041       0.011        | 0.044       0.011        | 0.035 0.009 | 0.024 0.007
+    All 2    10.66  173.4     8.1 | 0.050       0.026        | 0.055       0.029        | 0.040 0.021 | 0.035 0.019
+    All 3    10.96  206.1    11.5 | 0.030       0.014        | 0.035       0.016        | 0.032 0.011 | 0.027 0.012
+    All 4    11.29  251.6    17.1 | 0.040       0.015        | 0.049       0.018        | 0.038 0.014 | 0.034 0.013
+    LTG 1    10.08  132.0     4.7 | 0.039       0.019        | 0.042       0.019        | 0.033 0.014 | 0.022 0.012
+    LTG 2    10.66  169.0     7.7 | 0.072       0.055        | 0.076       0.060        | 0.054 0.038 | 0.046 0.036
+    LTG 3    10.95  192.4    10.0 | 0.039       0.025        | 0.044       0.027        | 0.036 0.021 | 0.034 0.021
+    LTG 4    11.23  239.7    15.5 | 0.063       0.019        | 0.069       0.022        | 0.092 0.016 | 0.052 0.016
+    ETG 2    10.68  203.3    11.2 | 0.074       0.020        | 0.079       0.022        | 0.059 0.015 | 0.041 0.012
+    ETG 3    10.97  224.2    13.6 | 0.041       0.012        | 0.046       0.015        | 0.046 0.010 | 0.032 0.009
+    ETG 4    11.30  256.1    17.7 | 0.044       0.017        | 0.055       0.020        | 0.039 0.016 | 0.037 0.014
+    Statistical plus systematic errors (diagonal; All sample only), AQUAL, <300 and <1000 kpc:
+      All 1: 0.036  0.009
+      All 2: 0.040  0.021
+      All 3: 0.035  0.012
+      All 4: 0.039  0.017
+    Best-fit e (the minimum of chi^2 over e >= 0) and chi^2 at e = 0, AQUAL full covariance, <1000 kpc:
+      All 1    e_best = 0.0047, chi^2 = 5.99 at e = 0 and 5.49 at e_best (Delta 0.49), 10 points, 1 amplitude
+      All 2    e_best = 0.0108, chi^2 = 11.93 at e = 0 and 9.57 at e_best (Delta 2.36), 10 points, 1 amplitude
+      All 3    e_best = 0.0068, chi^2 = 11.10 at e = 0 and 11.00 at e_best (Delta 0.10), 10 points, 1 amplitude
+      All 4    e_best = 0.0050, chi^2 = 10.73 at e = 0 and 10.72 at e_best (Delta 0.01), 10 points, 1 amplitude
+      LTG 1    e_best = 0.0055, chi^2 = 5.79 at e = 0 and 4.67 at e_best (Delta 1.12), 10 points, 1 amplitude
+      LTG 2    e_best = 0.0182, chi^2 = 13.18 at e = 0 and 9.24 at e_best (Delta 3.94), 10 points, 1 amplitude
+      LTG 3    e_best = 0.0140, chi^2 = 6.24 at e = 0 and 3.45 at e_best (Delta 2.79), 10 points, 1 amplitude
+      LTG 4    e_best = 0.0045, chi^2 = 12.12 at e = 0 and 12.11 at e_best (Delta 0.01), 10 points, 1 amplitude
+      ETG 2    e_best = 0.0035, chi^2 = 8.62 at e = 0 and 8.61 at e_best (Delta 0.00), 10 points, 1 amplitude
+      ETG 3    e_best = 0.0038, chi^2 = 15.49 at e = 0 and 15.46 at e_best (Delta 0.03), 10 points, 1 amplitude
+      ETG 4    e_best = 0.0088, chi^2 = 9.32 at e = 0 and 9.23 at e_best (Delta 0.09), 10 points, 1 amplitude
+    Best-fit e and the fall in chi^2 from e = 0 to e_best, AQUAL full covariance, <300 kpc:
+      All 1    e_best = 0.0075, Delta chi^2 = 0.01, 6 points
+      All 2    e_best = 0.0248, Delta chi^2 = 0.38, 6 points
+      All 3    e_best = 0.0031, Delta chi^2 = 0.00, 6 points
+      All 4    e_best = 0.0050, Delta chi^2 = 0.01, 6 points
+      LTG 1    e_best = 0.0014, Delta chi^2 = 0.00, 6 points
+      LTG 2    e_best = 0.0321, Delta chi^2 = 0.91, 6 points
+      LTG 3    e_best = 0.0030, Delta chi^2 = 0.00, 6 points
+      LTG 4    e_best = 0.0043, Delta chi^2 = 0.00, 6 points
+      ETG 2    e_best = 0.0261, Delta chi^2 = 0.03, 6 points
+      ETG 3    e_best = 0.0035, Delta chi^2 = 0.00, 6 points
+      ETG 4    e_best = 0.0052, Delta chi^2 = 0.01, 6 points
+      largest Delta chi^2 of the eleven panels inside 300 kpc: 0.91 (LTG 2)
+    Joint bound, the four independent All bins with one common e:
+      R <  300 kpc, AQUAL  full covariance: e_max = 0.0242 (best e 0.0035; chi^2 24.8 at e = 0, 24.8 at best, 24 points)
+      R <  300 kpc, QUMOND full covariance: e_max = 0.0309 (best e 0.0068; chi^2 24.8 at e = 0, 24.7 at best, 24 points)
+      R <  300 kpc, AQUAL  stat+sys diagonal: e_max = 0.0234 (best e 0.0031, Delta chi^2 at e = 0: 0.01)
+      R < 1000 kpc, AQUAL  full covariance: e_max = 0.0106 (best e 0.0058; chi^2 39.8 at e = 0, 38.4 at best, 40 points)
+      R < 1000 kpc, QUMOND full covariance: e_max = 0.0126 (best e 0.0072; chi^2 39.8 at e = 0, 38.3 at best, 40 points)
+      R < 1000 kpc, AQUAL  stat+sys diagonal: e_max = 0.0091 (best e 0.0043, Delta chi^2 at e = 0: 0.42)
+    Joint bound, other treatments of the errors, of H0 and of the data (AQUAL; best e, and the fall in chi^2
+    from e = 0 to the best fit):
+      R <  300 kpc, diagonal statistical errors:                         e_max = 0.0226 (best e 0.0031, Delta chi^2 0.01)
+      R <  300 kpc, rebuilt covariance plus systematics on the diagonal: e_max = 0.0255 (best e 0.0035, Delta chi^2 0.01)
+      R <  300 kpc, radii rescaled to H0 = 70 (times 73/70):             e_max = 0.0234 (best e 0.0033, Delta chi^2 0.01)
+      R <  300 kpc, machine-readable values in place of the readings:    e_max = 0.0242 (best e 0.0035, Delta chi^2 0.01)
+      R < 1000 kpc, diagonal statistical errors:                         e_max = 0.0088 (best e 0.0047, Delta chi^2 0.56)
+      R < 1000 kpc, rebuilt covariance plus systematics on the diagonal: e_max = 0.0108 (best e 0.0055, Delta chi^2 0.78)
+      R < 1000 kpc, radii rescaled to H0 = 70 (times 73/70):             e_max = 0.0102 (best e 0.0055, Delta chi^2 1.41)
+      R < 1000 kpc, machine-readable values in place of the readings:    e_max = 0.0106 (best e 0.0058, Delta chi^2 1.40)
+      bound at H0 = 70 over the bound at H0 = 73, R <  300 kpc: 0.9654, 3.5 percent lower (70/73 = 0.9589)
+      bound at H0 = 70 over the bound at H0 = 73, R < 1000 kpc: 0.9648, 3.5 percent lower (70/73 = 0.9589)
+  Cross-check from Table 2 alone: the ratio V_flat(<1000)/V_flat(<300) and its error from the rebuilt
+  covariance, against the AQUAL model ratio (same weights); e_max where (ratio - model)^2/sigma^2 rises by 4
+  above its minimum over e >= 0:
+    All 1    ratio 0.9892 +/- 0.0458 (model at e = 0: 0.9967, pull -0.2 sigma); e_max = 0.012
+    All 2    ratio 0.9628 +/- 0.0311 (model at e = 0: 0.9952, pull -1.0 sigma); e_max = 0.025
+    All 3    ratio 1.0307 +/- 0.0238 (model at e = 0: 0.9919, pull +1.6 sigma); e_max = 0.011
+    All 4    ratio 0.9970 +/- 0.0135 (model at e = 0: 0.9880, pull +0.7 sigma); e_max = 0.017
+    LTG 1    ratio 0.9586 +/- 0.0441 (model at e = 0: 0.9972, pull -0.9 sigma); e_max = 0.022
+    LTG 2    ratio 0.9407 +/- 0.0365 (model at e = 0: 0.9962, pull -1.5 sigma); e_max = 0.064
+    LTG 3    ratio 0.9853 +/- 0.0328 (model at e = 0: 0.9937, pull -0.3 sigma); e_max = 0.023
+    LTG 4    ratio 1.0119 +/- 0.0412 (model at e = 0: 0.9886, pull +0.6 sigma); e_max = 0.023
+    ETG 2    ratio 1.0098 +/- 0.0517 (model at e = 0: 0.9925, pull +0.3 sigma); e_max = 0.022
+    ETG 3    ratio 1.0768 +/- 0.0334 (model at e = 0: 0.9900, pull +2.6 sigma); e_max = 0.011
+    ETG 4    ratio 0.9934 +/- 0.0142 (model at e = 0: 0.9877, pull +0.4 sigma); e_max = 0.020
+
+  Brouwer et al. 2021 (H0 = 70; R in h70^-1 Mpc; SIS points from 50 kpc; diagonal errors. Their Sect. 5
+  points to a KiDS release of the profile tables behind their figures, whose README lists for Figure 3 the
+  four ESD profiles and a covariance matrix; that release is not used here. Isolation: no neighbour above
+  10% of the lens stellar mass within 3 h70^-1 Mpc, reliable to about 0.3 h70^-1 Mpc):
+    bin         A     r_M | AQUAL  R<=0.3   R<=2.6 Mpc | QUMOND R<=0.3   R<=2.6 Mpc | AQUAL Mgal rM 
+    10.14   136.2     5.0 | 0.079        0.006         | 0.078        0.007         | 0.045  0.004 
+    10.57   184.5     9.2 | 0.033        0.010         | 0.037        0.011         | 0.023  0.007 
+    10.78   203.4    11.2 | 0.034        0.007         | 0.038        0.008         | 0.027  0.005 
+    10.96   224.1    13.6 | 0.055        0.010         | 0.063        0.012         | 0.041  0.007 
+    Best-fit e and chi^2 at e = 0 (AQUAL, R <= 2.6 Mpc):
+      10.14: e_best = 0.0036, chi^2 = 15.86 at e = 0 and 12.22 at e_best (Delta 3.64), 13 points
+      10.57: e_best = 0.0072, chi^2 = 28.12 at e = 0 and 18.21 at e_best (Delta 9.91), 13 points
+      10.78: e_best = 0.0047, chi^2 = 23.04 at e = 0 and 20.76 at e_best (Delta 2.28), 13 points
+      10.96: e_best = 0.0075, chi^2 = 23.93 at e = 0 and 17.86 at e_best (Delta 6.07), 13 points
+    Best-fit e and the fall in chi^2 from e = 0 to e_best, R <= 0.3 Mpc:
+      10.14: AQUAL e_best = 0.0375, Delta chi^2 = 4.94; QUMOND e_best = 0.0395, Delta chi^2 = 5.06
+      10.57: AQUAL e_best = 0.0191, Delta chi^2 = 0.15; QUMOND e_best = 0.0248, Delta chi^2 = 1.22
+      10.78: AQUAL e_best = 0.0212, Delta chi^2 = 0.14; QUMOND e_best = 0.0261, Delta chi^2 = 1.05
+      10.96: AQUAL e_best = 0.0395, Delta chi^2 = 0.38; QUMOND e_best = 0.0462, Delta chi^2 = 1.84
+      The 10.14 bin's SIS points from 0.06 to 0.8 Mpc (R in Mpc, v in km/s): 0.065 142, 0.089 154, 0.121 147, 0.164 137, 0.223 117, 0.304 99, 0.413 104, 0.561 136, 0.762 164
+    Joint bound, the four Brouwer bins with one common e:
+      R <= 0.3 Mpc, AQUAL  r_M from A : e_max = 0.0312 (best e 0.0235; chi^2 36.8 at e = 0, 33.2 at best)
+      R <= 0.3 Mpc, AQUAL  r_M from Mb: e_max = 0.0238 (best e 0.0182; chi^2 35.8 at e = 0, 32.4 at best)
+      R <= 0.3 Mpc, QUMOND r_M from A : e_max = 0.0360 (best e 0.0290; chi^2 36.8 at e = 0, 30.6 at best)
+      R <= 2.6 Mpc, AQUAL  r_M from A : e_max = 0.0069 (best e 0.0055; chi^2 91.0 at e = 0, 78.2 at best)
+      R <= 2.6 Mpc, AQUAL  r_M from Mb: e_max = 0.0049 (best e 0.0038; chi^2 88.8 at e = 0, 75.4 at best)
+      R <= 2.6 Mpc, QUMOND r_M from A : e_max = 0.0080 (best e 0.0065; chi^2 91.0 at e = 0, 75.9 at best)
+      R <= 0.3 Mpc, AQUAL  all four bins: Delta chi^2 = 3.53 between e = 0 and the best fit (best e 0.0235)
+      R <= 0.3 Mpc, QUMOND all four bins: Delta chi^2 = 6.22 between e = 0 and the best fit (best e 0.0290)
+      R <= 0.3 Mpc, AQUAL  without the 10.14 bin: e_max = 0.0297, best e 0.0202, Delta chi^2 = 0.33 between e = 0 and the best fit
+      R <= 0.3 Mpc, QUMOND without the 10.14 bin: e_max = 0.0347, best e 0.0261, Delta chi^2 = 2.65 between e = 0 and the best fit
+
+Run time 78 s.

@@ -1,7 +1,7 @@
 """The ball average over one catchment length on the axisymmetric grid of aqual-disk-solver.py, for the full AQUAL
 solution coarse-grained at the catchment length (coarse_grained_solve.py). A library: it prints nothing.
 
-Paper I, Sect. 3.7: under scale-selective coupling the stretch acts on the field averaged over a volume one catchment
+Paper I §3.2: under scale-selective coupling the stretch acts on the field averaged over a volume one catchment
 length across, and finer structure couples to nothing. coarse_grained_solve.py computes this as form B,
     g = g_N[rho] + { AQUAL[rho_ell] - g_N[rho_ell] },     rho_ell = the ball average of rho over radius ell,
 so that the non-Newtonian part of the field comes from the smoothed source and the remainder g_N[rho] - g_N[rho_ell]

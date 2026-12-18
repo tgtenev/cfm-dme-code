@@ -1,0 +1,17 @@
+The shear of the model of record with dark sessile mass at the density of turnaround round each body (web_turnaround_halos.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; the run web-model, its reading with no boost in the systems above the threshold,
+at its stored fixed point of the ambient field (the spheres stay out of the rule's drive); spheres to 2 r_200c round every body
+below 10^13 solar masses, holding q of the region's dark mass (1 - f_b) M_200c, their mass taken out of the smooth pattern.
+Model over data is the inverse of the fitted amplitude; chi2 at the Planck amplitude, then at the best amplitude of the shear.
+
+  known answer: with no sphere the six statistics return the run's stored ones to 0.0e+00 (relative)
+  q = 0.5: the spheres hold 0.152 of the dark sessile mass at z = 0 and 0.154 at z = 1; the one-halo table without spheres returns the run's to 0.0e+00 (relative)
+  q = 1: the spheres hold 0.304 of the dark sessile mass at z = 0 and 0.308 at z = 1; the one-halo table without spheres returns the run's to 0.0e+00 (relative)
+
+  case                                                   Planck              ACT              shear  shear at the best amplitude
+  no sphere, the model of record                1.001 (   9.0)  0.995 (  13.8)  1.683 (  420.9)    279.5 (model over data 1.677)
+  spheres holding 0.5 of the region's dark mass  1.001 (   9.0)  0.995 (  13.8)  1.774 (  463.1)    284.0 (model over data 1.767)
+  spheres holding 1 of the region's dark mass   1.001 (   9.0)  0.996 (  13.8)  1.885 (  519.2)    289.7 (model over data 1.877)
+
+  the spheres' cost to the shear, half and all of the region's dark mass: +42.2, +98.4 at the Planck amplitude, +4.5, +10.1 at the best amplitude

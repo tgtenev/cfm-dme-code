@@ -1,0 +1,47 @@
+The lens sample wide-all with the gas inside the edge departing from the cosmic proportion (gas_departures.py, on lens_stacks.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; the rule's drive, the drive on the field of gathered mass, its median ambient field 4.05e-05 of 1.2e-10 m/s^2, no cap on the stretch; the catalogue of satellites z0.2-L300-N384-s1, its hosts under the same drive (satellite_hosts.py); the baryons round a lens that are not its own on the capped pattern; the loss of the region in the gathered mass alone; a share of the mass round the lens in the law's source inside the edge
+
+The mass of the wide bin from the bins inside 0.3 Mpc with the adopted edge, chi2 by log10 of the mass: 10.55: 73.7, 10.60: 61.9, 10.65: 51.0, 10.70: 41.4, 10.75: 33.2, 10.80: 26.9, 10.85: 23.0, 10.90: 22.0, 10.95: 24.5, 11.00: 31.3, 11.05: 43.4, 11.10: 61.7, 11.15: 87.5
+mass taken: 10^10.90 solar masses
+
+The lenses: baryonic mass and halo mass in solar masses; in physical Mpc at the lens redshift the sphere of the baryons,
+the Lagrangian radius and the median binding radius; and the share of the baryons of the Lagrangian sphere that the lens holds
+   10^10.90  10^12.60   baryons' sphere  1.21   Lagrangian  2.40   binding  2.20   share 0.127
+
+15 points, 8 inside 0.3 Mpc and 7 beyond it. Each cell: chi2 on every point, inside 0.3 Mpc, beyond it,
+and the model over the data beyond 0.3 Mpc with the amplitude fitted there. Columns: the share of the satellites kept.
+edge                                                                                      none                           0.125                            0.18                            0.25
+the binding radius, the adopted edge                                50.6   22.0    28.7  1.008      55.8   17.9    38.0  1.181      60.2   16.7    43.5  1.224      72.6   15.8    56.8  1.290
+0.75 binding radii                                                  48.2   21.9    26.4  0.908      34.6   17.8    16.8  1.072      35.4   16.7    18.7  1.116      41.3   15.8    25.5  1.180
+no loss, the boost ended abruptly at the binding radius             77.9   22.0    55.9  1.119      93.7   17.9    75.8  1.288     100.0   16.8    83.2  1.329     115.9   15.8   100.1  1.394
+the loss in proportion to the gas in the cosmic proportion          46.8   21.9    24.9  0.987      50.2   17.9    32.3  1.161      54.2   16.7    37.5  1.205      65.9   15.8    50.1  1.271
+a deficit of 0.003 of the gas in the cosmic proportion              51.4   21.9    29.5  1.011      56.8   17.9    38.9  1.183      61.2   16.7    44.4  1.227      73.6   15.8    57.8  1.293
+a deficit of 0.01 of the gas in the cosmic proportion               51.5   21.9    29.5  1.014      57.2   17.9    39.4  1.186      61.7   16.7    45.0  1.229      74.3   15.8    58.5  1.295
+a deficit of 0.03 of the gas in the cosmic proportion               47.8   21.9    25.9  0.892      32.4   17.9    14.6  1.057      32.8   16.7    16.1  1.102      38.1   15.8    22.3  1.166
+a deficit of 0.1 of the gas in the cosmic proportion                47.7   21.8    25.9  0.910      34.3   17.8    16.5  1.073      35.2   16.7    18.5  1.117      41.1   15.7    25.3  1.182
+a deficit of 0.3 of the gas in the cosmic proportion               154.4   21.5   132.8  0.802      85.0   17.6    67.4  0.897      73.5   16.6    56.9  0.936      59.6   15.7    44.0  0.987
+an excess of 0.003 of the gas in the cosmic proportion              50.8   22.0    28.9  1.008      56.0   17.9    38.1  1.181      60.4   16.7    43.6  1.224      72.8   15.8    57.0  1.290
+an excess of 0.01 of the gas in the cosmic proportion               52.6   22.0    30.7  1.015      58.2   17.9    40.3  1.187      62.6   16.7    45.9  1.230      75.1   15.8    59.3  1.296
+an excess of 0.03 of the gas in the cosmic proportion               61.0   22.0    39.0  1.047      68.3   17.9    50.4  1.216      73.0   16.8    56.3  1.258      86.1   15.8    70.3  1.323
+an excess of 0.1 of the gas in the cosmic proportion               100.8   22.1    78.7  1.183     114.8   18.0    96.8  1.337     120.4   16.8   103.6  1.375     135.7   15.9   119.8  1.435
+the standard halo with mean relations                              167.3  121.3    46.0  0.880
+
+A share of the mass round the lens in the law's source, with the adopted edge: the cells as above
+a share of 0.1 of those baryons in the source                       88.0   22.1    65.9  1.144     100.4   18.0    82.4  1.302     105.8   16.8    89.0  1.341     120.5   15.8   104.7  1.403
+
+The drive on the whole field, with no cap and its ambient field of 0.01 in the drive, with the adopted edge: the cells as above
+the drive on the whole field                                        32.6   21.8    10.8  0.847      20.0   17.8     2.2  1.027      21.1   16.7     4.4  1.074      27.3   15.7    11.6  1.143
+
+Dark sessile mass at the density of turnaround round each lens, unboosted, every lens a central: chi2 on every point against
+the published profiles and against those divided by 1.3 beyond 0.3 Mpc, and the model over the published data beyond 0.3 Mpc
+no sphere, the adopted edge                                         50.6      89.5   1.008
+
+the data over the model beyond 0.3 Mpc, the adopted edge, every lens a central: 0.99 +- 0.05
+
+Each lens: the median edge in physical Mpc, and inside it, over the lens's baryons, the baryons in the cosmic proportion that follow the pattern and all the baryons in the cosmic proportion
+   10^10.90   edge  2.20   pattern  18.87   all  24.87
+
+The median radius at which the gathered mass falls to zero, over the edge, by the deficit
+   lens           0.003     0.01     0.03      0.1      0.3
+   10^10.90       0.979    0.930    0.821    0.627    0.441

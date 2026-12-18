@@ -2,12 +2,12 @@
 coarse-grained solution, on the grid of aqual-refit-solve.py, for coarse_grained_fit.py.
 
 RESULTS SUPPORTED
-  Paper II, Sect. 6.1: the fits of the full solution coarse-grained at catchment lengths of 100 and 200 pc
+  Paper I §5.1: the fits of the full solution coarse-grained at catchment lengths of 100 and 200 pc
   (coarse_grained_fit.py), 1.5 to 1.8 SD worse than the algebraic relation, and the free volume of the two-constant fit
-  falling to 0.005 or below.
+  falling to the scan's lower stop of 0.03, with chi^2 still falling at probes down to 0.004.
 
 WHAT IT COMPUTES
-  The coarse graining is the scale-selective coupling of Paper I, Sect. 3.7 (form B): the stretch acts on the field
+  The coarse graining is the scale-selective coupling of Paper I §3.2 (form B): the stretch acts on the field
   averaged over a ball one catchment length ell across, and finer structure stays Newtonian,
       g = g_N[rho] + AQUAL[rho_ell] - g_N[rho_ell],    rho_ell = the ball average of rho (catchment.py),
   so the non-Newtonian part of the field is computed from the smoothed source. Codes: B100 and B200 are form B at

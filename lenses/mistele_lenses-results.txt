@@ -1,0 +1,247 @@
+The lensing circular velocities of Mistele et al. (2024) in surface density, against the lens model and the standard halo
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; the drive on the whole field, its median ambient field 0.01 of 1.2e-10 m/s^2
+
+GAMA, spectroscopic isolation, one wide bin: 15 bins from 34 to 2496 kpc
+  radius (kpc), V_c (km/s) with its statistical and systematic errors, and the surface density recovered from it (Msun/pc^2) with its error
+        33.9     169.7 +-  32.6 (syst   15.9)      44.623 +- 32.002
+        46.1     168.1 +-  31.3 (syst    1.4)      55.829 +- 22.386
+        62.7     118.5 +-  42.1 (syst    1.4)     -21.011 +- 15.535
+        85.2     228.0 +-  21.3 (syst    3.9)      44.147 +- 11.110
+       115.9     195.4 +-  24.5 (syst    0.8)      16.063 +-  8.020
+       157.5     210.3 +-  22.4 (syst    1.9)      16.996 +-  5.808
+       214.1     203.8 +-  22.8 (syst    0.7)      11.712 +-  4.207
+       291.1     198.6 +-  23.2 (syst    5.2)       7.816 +-  3.060
+       395.7     198.2 +-  23.2 (syst    3.1)       6.013 +-  2.254
+       537.9     192.4 +-  23.9 (syst    4.8)       4.327 +-  1.654
+       731.1     179.8 +-  25.7 (syst   10.0)       3.046 +-  1.219
+       993.9     160.9 +-  29.1 (syst   20.9)       1.055 +-  0.901
+      1351.0     188.6 +-  25.7 (syst   32.1)       1.221 +-  0.666
+      1836.5     203.4 +-  27.2 (syst   53.9)       1.908 +-  0.492
+      2496.5     142.9 +-  54.1 (syst  129.4)       0.476 +-  0.360
+  check: the recovered surface densities return the published accelerations to 4.4e-16; signal over error beyond 0.3 Mpc: +2.7, +2.6, +2.5, +1.2, +1.8, +3.9, +1.3
+  the mass from the 8 bins inside 0.3 Mpc with the first model: chi2 by log10 M: 10.55: 20.5, 10.60: 19.7, 10.65: 18.9, 10.70: 18.2, 10.75: 17.7, 10.80: 17.3, 10.85: 17.2, 10.90: 17.3, 10.95: 17.7, 11.00: 18.6, 11.05: 19.8, 11.10: 21.7, 11.15: 24.2
+  mass taken: 10^10.85 Msun
+  for 10^10.85 Msun: halo 2.93e+12 Msun, binding radius 1.98 Mpc
+  chi2 in surface density at that mass: inside 0.3 Mpc (8 bins), beyond it (7 bins), beyond 0.5 Mpc (6 bins), and the data over the model beyond 0.3 Mpc
+    own baryons, the binding radius                 17.2      5.3      5.0   against the first    +0.0   data over model  1.14 +- 0.19
+    standard halo with its two-halo term            19.6     10.0      9.9   against the first    +4.7   data over model  1.46 +- 0.25
+    no signal                                                41.7     34.6
+  each model at its own best mass over all bins: log10 M, chi2 on all bins, chi2 beyond the split
+    own baryons, the binding radius              10.90      22.0       4.7
+    standard halo with its two-halo term         10.85      29.6      10.0
+  in V_c (km/s), each model passed through the estimator: radius, data, statistical error, then the binding radius and the standard halo
+        33.9     169.7 +-  32.6      191.2    206.6
+        46.1     168.1 +-  31.3      188.0    211.5
+        62.7     118.5 +-  42.1      185.7    215.7
+        85.2     228.0 +-  21.3      184.1    218.2
+       115.9     195.4 +-  24.5      183.0    218.1
+       157.5     210.3 +-  22.4      182.4    215.5
+       214.1     203.8 +-  22.8      182.3    210.5
+       291.1     198.6 +-  23.2      182.6    200.8
+       395.7     198.2 +-  23.2      183.2    175.5
+       537.9     192.4 +-  23.9      183.4    156.0
+       731.1     179.8 +-  25.7      181.5    142.5
+       993.9     160.9 +-  29.1      176.8    135.3
+      1351.0     188.6 +-  25.7      170.4    134.4
+      1836.5     203.4 +-  27.2      158.5    138.3
+      2496.5     142.9 +-  54.1      138.9    143.0
+
+KiDS-bright, photometric isolation, the same wide bin: 15 bins from 34 to 2496 kpc
+  radius (kpc), V_c (km/s) with its statistical and systematic errors, and the surface density recovered from it (Msun/pc^2) with its error
+        33.9     166.3 +-   9.8 (syst    4.1)      41.736 +-  9.445
+        46.1     177.0 +-   8.6 (syst    1.8)      29.914 +-  6.508
+        62.7     197.7 +-   7.4 (syst    2.5)      35.179 +-  4.538
+        85.2     199.3 +-   7.1 (syst    2.7)      26.844 +-  3.233
+       115.9     199.3 +-   7.0 (syst    1.8)      19.111 +-  2.325
+       157.5     201.7 +-   6.8 (syst    0.6)      15.362 +-  1.688
+       214.1     198.5 +-   6.9 (syst    3.9)       9.869 +-  1.234
+       291.1     204.9 +-   6.7 (syst    1.5)       8.517 +-  0.909
+       395.7     202.6 +-   6.8 (syst    4.7)       5.700 +-  0.671
+       537.9     207.4 +-   6.7 (syst    4.1)       4.868 +-  0.497
+       731.1     200.9 +-   7.0 (syst    9.4)       3.510 +-  0.369
+       993.9     189.0 +-   7.6 (syst   15.3)       2.419 +-  0.275
+      1351.0     170.2 +-   8.8 (syst   27.4)       1.521 +-  0.205
+      1836.5     146.1 +-  11.8 (syst   49.8)       0.819 +-  0.152
+      2496.5     127.1 +-  19.0 (syst   99.7)       0.376 +-  0.113
+  check: the recovered surface densities return the published accelerations to 4.4e-16; signal over error beyond 0.3 Mpc: +8.5, +9.8, +9.5, +8.8, +7.4, +5.4, +3.3
+  the mass from the 8 bins inside 0.3 Mpc with the first model: chi2 by log10 M: 10.55: 72.5, 10.60: 61.0, 10.65: 50.3, 10.70: 40.7, 10.75: 32.7, 10.80: 26.5, 10.85: 22.7, 10.90: 21.8, 10.95: 24.4, 11.00: 31.3, 11.05: 43.5, 11.10: 61.9, 11.15: 87.8
+  mass taken: 10^10.90 Msun
+  for 10^10.90 Msun: halo 3.99e+12 Msun, binding radius 2.06 Mpc
+  chi2 in surface density at that mass: inside 0.3 Mpc (8 bins), beyond it (7 bins), beyond 0.5 Mpc (6 bins), and the data over the model beyond 0.3 Mpc
+    own baryons, the binding radius                 21.8     13.2     12.6   against the first    +0.0   data over model  1.08 +- 0.05
+    standard halo with its two-halo term           121.3     46.0     41.1   against the first   +32.7   data over model  1.14 +- 0.06
+    no signal                                               431.6    359.6
+  each model at its own best mass over all bins: log10 M, chi2 on all bins, chi2 beyond the split
+    own baryons, the binding radius              10.90      35.0      13.2
+    standard halo with its two-halo term         10.85     121.2      80.7
+  in V_c (km/s), each model passed through the estimator: radius, data, statistical error, then the binding radius and the standard halo
+        33.9     166.3 +-   9.8      197.6    220.7
+        46.1     177.0 +-   8.6      194.0    227.3
+        62.7     197.7 +-   7.4      191.5    233.6
+        85.2     199.3 +-   7.1      189.8    238.0
+       115.9     199.3 +-   7.0      188.6    239.6
+       157.5     201.7 +-   6.8      187.9    238.1
+       214.1     198.5 +-   6.9      187.7    233.6
+       291.1     204.9 +-   6.7      188.0    224.4
+       395.7     202.6 +-   6.8      188.8    202.7
+       537.9     207.4 +-   6.7      189.4    178.8
+       731.1     200.9 +-   7.0      188.2    161.4
+       993.9     189.0 +-   7.6      184.3    150.7
+      1351.0     170.2 +-   8.8      178.6    146.8
+      1836.5     146.1 +-  11.8      168.4    148.5
+      2496.5     127.1 +-  19.0      149.5    152.0
+
+KiDS-bright, photometric isolation, bin 1, 10^10.10 Msun: 13 bins from 34 to 1351 kpc
+  radius (kpc), V_c (km/s) with its statistical and systematic errors, and the surface density recovered from it (Msun/pc^2) with its error
+        33.9     117.6 +-  24.7 (syst    2.8)      24.516 +- 16.797
+        46.1     115.2 +-  23.9 (syst    1.2)      12.474 +- 11.666
+        62.7     129.5 +-  20.5 (syst    5.0)      14.106 +-  8.271
+        85.2     134.2 +-  19.3 (syst    2.2)      11.986 +-  5.904
+       115.9     137.7 +-  18.6 (syst    1.9)       6.985 +-  4.277
+       157.5     153.6 +-  16.5 (syst    3.4)      11.032 +-  3.116
+       214.1     129.2 +-  19.6 (syst    7.0)       4.182 +-  2.291
+       291.1     132.4 +-  19.2 (syst    1.8)       3.983 +-  1.689
+       395.7     121.4 +-  21.1 (syst    6.6)       1.823 +-  1.250
+       537.9     133.7 +-  19.4 (syst    2.9)       1.431 +-  0.928
+       731.1     150.1 +-  17.5 (syst    5.1)       2.344 +-  0.688
+       993.9     118.8 +-  22.6 (syst   12.1)       1.307 +-  0.519
+      1351.0      70.9 +-  39.6 (syst    9.1)       0.216 +-  0.242
+  check: the recovered surface densities return the published accelerations to 2.2e-16; signal over error beyond 0.3 Mpc: +1.5, +1.5, +3.4, +2.5, +0.9
+  for 10^10.10 Msun: halo 3.40e+11 Msun, binding radius 1.07 Mpc
+  chi2 in surface density at that mass: inside 0.3 Mpc (8 bins), beyond it (5 bins), beyond 0.5 Mpc (4 bins), and the data over the model beyond 0.3 Mpc
+    own baryons, the binding radius                  4.6      6.7      6.6   against the first    +0.0   data over model  1.47 +- 0.34
+    standard halo with its two-halo term             9.3     14.0     13.2   against the first    +7.3   data over model  2.30 +- 0.62
+    no signal                                                23.2     21.1
+  in V_c (km/s), each model passed through the estimator: radius, data, statistical error, then the binding radius and the standard halo
+        33.9     117.6 +-  24.7      119.6    112.5
+        46.1     115.2 +-  23.9      118.8    111.7
+        62.7     129.5 +-  20.5      118.2    109.7
+        85.2     134.2 +-  19.3      117.9    106.5
+       115.9     137.7 +-  18.6      117.8    102.0
+       157.5     153.6 +-  16.5      117.7     94.5
+       214.1     129.2 +-  19.6      117.3     83.3
+       291.1     132.4 +-  19.2      115.3     75.2
+       395.7     121.4 +-  21.1      110.8     70.5
+       537.9     133.7 +-  19.4      104.9     69.4
+       731.1     150.1 +-  17.5       98.8     71.7
+       993.9     118.8 +-  22.6       90.7     76.5
+      1351.0      70.9 +-  39.6       79.7     80.9
+
+KiDS-bright, photometric isolation, bin 2, 10^10.66 Msun: 14 bins from 34 to 1837 kpc
+  radius (kpc), V_c (km/s) with its statistical and systematic errors, and the surface density recovered from it (Msun/pc^2) with its error
+        33.9     114.3 +-  33.1 (syst   18.1)       7.916 +- 21.957
+        46.1     148.8 +-  23.9 (syst    0.7)      22.276 +- 15.148
+        62.7     161.4 +-  21.0 (syst    4.8)      23.978 +- 10.556
+        85.2     164.4 +-  19.9 (syst    2.7)      10.513 +-  7.481
+       115.9     196.0 +-  16.3 (syst    0.7)      21.889 +-  5.363
+       157.5     182.8 +-  17.4 (syst    5.2)       9.491 +-  3.909
+       214.1     200.6 +-  15.8 (syst    1.8)      13.926 +-  2.856
+       291.1     169.0 +-  18.7 (syst    7.8)       4.784 +-  2.101
+       395.7     180.8 +-  17.6 (syst    4.4)       5.805 +-  1.553
+       537.9     158.6 +-  20.2 (syst    8.7)       2.713 +-  1.149
+       731.1     157.9 +-  20.5 (syst    5.3)       2.259 +-  0.853
+       993.9     141.4 +-  23.4 (syst    8.7)       1.599 +-  0.634
+      1351.0     110.5 +-  31.3 (syst   14.6)       0.305 +-  0.473
+      1836.5     132.3 +-  30.1 (syst   35.8)       0.554 +-  0.252
+  check: the recovered surface densities return the published accelerations to 2.2e-16; signal over error beyond 0.3 Mpc: +3.7, +2.4, +2.6, +2.5, +0.6, +2.2
+  for 10^10.66 Msun: halo 1.21e+12 Msun, binding radius 1.70 Mpc
+  chi2 in surface density at that mass: inside 0.3 Mpc (8 bins), beyond it (6 bins), beyond 0.5 Mpc (5 bins), and the data over the model beyond 0.3 Mpc
+    own baryons, the binding radius                 13.7      4.0      2.6   against the first    +0.0   data over model  1.00 +- 0.17
+    standard halo with its two-halo term            12.6     12.4      7.4   against the first    +8.4   data over model  2.00 +- 0.34
+    no signal                                                38.2     24.2
+  in V_c (km/s), each model passed through the estimator: radius, data, statistical error, then the binding radius and the standard halo
+        33.9     114.3 +-  33.1      169.2    167.2
+        46.1     148.8 +-  23.9      167.0    168.3
+        62.7     161.4 +-  21.0      165.3    168.4
+        85.2     164.4 +-  19.9      164.2    167.0
+       115.9     196.0 +-  16.3      163.5    163.8
+       157.5     182.8 +-  17.4      163.2    159.3
+       214.1     200.6 +-  15.8      163.2    151.9
+       291.1     169.0 +-  18.7      163.6    132.8
+       395.7     180.8 +-  17.6      163.8    118.1
+       537.9     158.6 +-  20.2      162.4    108.0
+       731.1     157.9 +-  20.5      158.4    102.9
+       993.9     141.4 +-  23.4      153.0    102.7
+      1351.0     110.5 +-  31.3      146.8    106.3
+      1836.5     132.3 +-  30.1      135.7    110.5
+
+KiDS-bright, photometric isolation, bin 3, 10^10.96 Msun: 15 bins from 34 to 2496 kpc
+  radius (kpc), V_c (km/s) with its statistical and systematic errors, and the surface density recovered from it (Msun/pc^2) with its error
+        33.9     167.3 +-  19.7 (syst    5.8)      22.937 +- 19.122
+        46.1     207.9 +-  14.9 (syst    6.2)      55.268 +- 13.163
+        62.7     204.2 +-  14.4 (syst    6.9)      39.272 +-  9.134
+        85.2     202.3 +-  14.1 (syst    4.9)      25.048 +-  6.506
+       115.9     211.5 +-  13.2 (syst    0.2)      23.972 +-  4.668
+       157.5     199.4 +-  13.8 (syst    3.4)      16.513 +-  3.387
+       214.1     186.2 +-  14.7 (syst    4.5)       6.001 +-  2.469
+       291.1     218.5 +-  12.5 (syst    7.1)       9.125 +-  1.812
+       395.7     223.6 +-  12.3 (syst    5.8)       6.756 +-  1.338
+       537.9     231.3 +-  11.9 (syst    5.1)       6.451 +-  0.989
+       731.1     214.6 +-  13.0 (syst   11.6)       4.047 +-  0.734
+       993.9     201.4 +-  14.2 (syst   17.7)       2.557 +-  0.546
+      1351.0     189.4 +-  15.7 (syst   29.8)       1.989 +-  0.407
+      1836.5     155.5 +-  22.0 (syst   66.3)       0.789 +-  0.303
+      2496.5     151.7 +-  31.7 (syst  111.0)       0.536 +-  0.224
+  check: the recovered surface densities return the published accelerations to 4.4e-16; signal over error beyond 0.3 Mpc: +5.0, +6.5, +5.5, +4.7, +4.9, +2.6, +2.4
+  for 10^10.96 Msun: halo 5.96e+12 Msun, binding radius 2.15 Mpc
+  chi2 in surface density at that mass: inside 0.3 Mpc (8 bins), beyond it (7 bins), beyond 0.5 Mpc (6 bins), and the data over the model beyond 0.3 Mpc
+    own baryons, the binding radius                 12.7     11.0     10.1   against the first    +0.0   data over model  1.17 +- 0.10
+    standard halo with its two-halo term            88.2     14.9      6.7   against the first    +3.9   data over model  0.96 +- 0.08
+    no signal                                               156.7    131.2
+  in V_c (km/s), each model passed through the estimator: radius, data, statistical error, then the binding radius and the standard halo
+        33.9     167.3 +-  19.7      205.5    239.4
+        46.1     207.9 +-  14.9      201.6    248.7
+        62.7     204.2 +-  14.4      198.8    257.9
+        85.2     202.3 +-  14.1      196.8    265.4
+       115.9     211.5 +-  13.2      195.5    270.0
+       157.5     199.4 +-  13.8      194.7    270.8
+       214.1     186.2 +-  14.7      194.5    267.9
+       291.1     218.5 +-  12.5      194.8    260.7
+       395.7     223.6 +-  12.3      195.6    245.2
+       537.9     231.3 +-  11.9      196.7    214.7
+       731.1     214.6 +-  13.0      196.4    191.4
+       993.9     201.4 +-  14.2      193.6    175.5
+      1351.0     189.4 +-  15.7      189.0    167.0
+      1836.5     155.5 +-  22.0      180.9    165.2
+      2496.5     151.7 +-  31.7      163.6    166.7
+
+KiDS-bright, photometric isolation, bin 4, 10^11.29 Msun: 15 bins from 34 to 2496 kpc
+  radius (kpc), V_c (km/s) with its statistical and systematic errors, and the surface density recovered from it (Msun/pc^2) with its error
+        33.9     234.6 +-  13.7 (syst    0.6)     106.731 +- 18.760
+        46.1     219.0 +-  13.7 (syst    0.2)      33.850 +- 12.768
+        62.7     266.0 +-  10.6 (syst    2.8)      62.847 +-  8.763
+        85.2     267.8 +-  10.2 (syst    1.7)      56.742 +-  6.253
+       115.9     242.3 +-  11.0 (syst    4.5)      26.087 +-  4.479
+       157.5     254.9 +-  10.3 (syst    2.4)      23.127 +-  3.243
+       214.1     259.3 +-  10.1 (syst    5.0)      16.718 +-  2.364
+       291.1     267.8 +-   9.8 (syst    2.5)      15.354 +-  1.741
+       395.7     257.0 +-  10.2 (syst    6.7)       8.740 +-  1.281
+       537.9     267.8 +-   9.9 (syst    6.2)       8.448 +-  0.946
+       731.1     253.2 +-  10.6 (syst   16.0)       5.011 +-  0.703
+       993.9     253.4 +-  10.8 (syst   20.2)       4.010 +-  0.523
+      1351.0     242.0 +-  11.8 (syst   41.2)       2.653 +-  0.390
+      1836.5     232.9 +-  14.1 (syst   72.5)       1.770 +-  0.290
+      2496.5     227.0 +-  20.3 (syst  150.6)       1.200 +-  0.214
+  check: the recovered surface densities return the published accelerations to 2.2e-16; signal over error beyond 0.3 Mpc: +6.8, +8.9, +7.1, +7.7, +6.8, +6.1, +5.6
+  for 10^11.29 Msun: halo 6.32e+13 Msun, binding radius 2.76 Mpc
+  chi2 in surface density at that mass: inside 0.3 Mpc (8 bins), beyond it (7 bins), beyond 0.5 Mpc (6 bins), and the data over the model beyond 0.3 Mpc
+    own baryons, the binding radius                 29.4     12.4     12.1   against the first    +0.0   data over model  1.03 +- 0.06
+    standard halo with its two-halo term          2424.0   4244.7   3292.5   against the first +4232.3   data over model  0.22 +- 0.01
+    no signal                                               350.8    304.3
+  in V_c (km/s), each model passed through the estimator: radius, data, statistical error, then the binding radius and the standard halo
+        33.9     234.6 +-  13.7      257.1    362.4
+        46.1     219.0 +-  13.7      250.0    390.8
+        62.7     266.0 +-  10.6      244.9    424.3
+        85.2     267.8 +-  10.2      241.3    459.8
+       115.9     242.3 +-  11.0      238.9    494.4
+       157.5     254.9 +-  10.3      237.5    525.2
+       214.1     259.3 +-  10.1      236.9    549.8
+       291.1     267.8 +-   9.8      237.2    566.2
+       395.7     257.0 +-  10.2      238.7    573.6
+       537.9     267.8 +-   9.9      241.5    572.0
+       731.1     253.2 +-  10.6      245.8    556.8
+       993.9     253.4 +-  10.8      250.7    505.9
+      1351.0     242.0 +-  11.8      254.9    447.3
+      1836.5     232.9 +-  14.1      259.1    405.4
+      2496.5     227.0 +-  20.3      260.8    382.2

@@ -1,0 +1,101 @@
+The momentum of the dark sessile mass, read from the microwave background
+CAMB 2.0.5; template: flat, H0 = 67.36 km/s/Mpc, Omega_b h^2 = 0.02237, Omega_c h^2 = 0.1200
+matter density 0.3152 of the critical density; Hubble radius c/H0 = 4450.6 Mpc; baryons' share of the matter 0.1564
+distance to the surface of last scattering 13872.7 Mpc = 3.1170 c/H0, at redshift 1089.9
+
+1. The growth of mass at rest in the fabric under an unevenness of the inherent curvature of fractional amplitude Xi
+   d(delta)/dln a = (c k / (a H))^2 Xi - (3/2) Omega_m(a) delta, integrated from a = 0.01 at k = 0.01 / Mpc
+   z       delta/Xi      (2/5)(ck/aH)^2    ratio     standard growth D(z)/D(0), from this equation | from the template
+    99.0    2.4476e+01    2.4476e+01       1.000      0.0124 |  0.0129
+    20.0    1.1924e+02    1.1902e+02       1.002      0.0602 |  0.0608
+     5.0    4.1776e+02    4.1416e+02       1.009      0.2110 |  0.2116
+     2.0    8.2567e+02    7.7497e+02       1.065      0.4169 |  0.4175
+     1.0    1.2012e+03    9.8806e+02       1.216      0.6066 |  0.6070
+     0.5    1.5225e+03    1.0193e+03       1.494      0.7688 |  0.7690
+     0.2    1.7806e+03    9.2793e+02       1.919      0.8991 |  0.8992
+     0.0    1.9803e+03    7.9231e+02       2.499      1.0000 |  1.0000
+   In the matter era the solution is (2/5) (c k / aH)^2 Xi, the growing mode of a curvature perturbation Xi, and its
+   later course follows the template's growth to the precision of the last two columns.
+   The template's curvature amplitude, A_s = 2.10e-09, is a bend of rms 4.58e-05 per logarithmic interval of
+   wavenumber, against the bound of about 1e-5 that the open-system paper takes from the observed isotropy.
+   At z = 0 a bend of 1e-5 at a wavelength of 628 Mpc carries the mass at rest in it at 70 km/s and holds a contrast of 0.020.
+   At z = 1 a bend of 1e-5 at a wavelength of 628 Mpc carries the mass at rest in it at 63 km/s and holds a contrast of 0.012.
+
+2. Check of the projection: the lensing power of the template, this code against CAMB
+   L      [L(L+1)]^2 C_L / 2pi x 1e7: this code   CAMB    ratio
+     30     1.3854     1.3861    0.999
+     60     1.2831     1.2832    1.000
+    100     1.0167     1.0167    1.000
+    200     0.5742     0.5740    1.000
+    400     0.2618     0.2615    1.001
+    800     0.0954     0.0949    1.005
+   The Planck 2018 and ACT DR6 band powers lie within 1 percent of the standard model in the machinery of samples.Web (Paper II §4.2),
+   so the potential on the light cone is fixed by a measurement to a few percent.
+
+3. The amplitude of the temperature-galaxy cross-correlation, relative to matter with the standard momentum (mu = 1)
+   pointwise: A(z; mu) = (1 - mu f) / (1 - f)
+   z      f(z)     Omega_m(z)   A(mu = 0)   A(mu = f_b)   A(mu = 0.5)   A(mu = 0.9)
+    0.1   0.5848   0.3799        2.41        2.19        1.70        1.14
+    0.3   0.6838   0.5027        3.16        2.82        2.08        1.22
+    0.5   0.7600   0.6083        4.17        3.67        2.58        1.32
+    0.8   0.8393   0.7284        6.22        5.41        3.61        1.52
+    1.0   0.8752   0.7861        8.01        6.92        4.51        1.70
+    1.5   0.9295   0.8774       14.18       12.12        7.59        2.32
+    2.0   0.9565   0.9249       23.00       19.56       12.00        3.20
+    3.0   0.9795   0.9662       48.76       41.29       24.88        5.78
+   for redshift distributions, at multipole 20:
+   sample                                      A(mu = 0)   A(mu = f_b)   A(mu = 0.5)   A(mu = 0.9)
+   2MASS photometric, z = 0.08 +/- 0.04           2.41        2.19        1.71        1.14
+   WISE x SuperCOSMOS, z = 0.2 +/- 0.07           2.82        2.53        1.91        1.18
+   luminous red galaxies, z = 0.5 +/- 0.1         4.11        3.62        2.55        1.31
+   radio sources, broad, median near 1            5.68        4.95        3.34        1.47
+   quasars, z = 1.5 +/- 0.5                      10.36        8.89        5.68        1.94
+   The share of the standard momentum that a measured amplitude A +/- s admits, mu = [1 - A (1 - f)] / f at the
+   effective redshift, for the combined measurements in the literature:
+   A = 0.89 +/- 0.31 (Planck 2015 XXI, three catalogues) at z = 0.5: mu = 1.03 +/- 0.10; a dark mass held at rest with the baryons moving predicts A = 3.67, 9.0 standard deviations away
+   A = 1.00 +/- 0.25 (Planck 2015 XXI, with the lensing map) at z = 0.5: mu = 1.00 +/- 0.08; a dark mass held at rest with the baryons moving predicts A = 3.67, 10.7 standard deviations away
+   A = 1.38 +/- 0.32 (Giannantonio et al. 2012) at z = 0.5: mu = 0.88 +/- 0.10; a dark mass held at rest with the baryons moving predicts A = 3.67, 7.2 standard deviations away
+   A = 1.51 +/- 0.30 (Stolzner et al. 2018) at z = 0.4: mu = 0.81 +/- 0.11; a dark mass held at rest with the baryons moving predicts A = 3.22, 5.7 standard deviations away
+
+4. The temperature power of the path integral, l(l+1) C_l / 2 pi in microkelvin squared (Limber)
+   multipole                                     10         20         30         50        100
+   total power of the template                  819        907       1056       1424       2703
+   path to z =      3, mu = 1, standard            58.3       19.9        9.4        3.1        0.5
+   path to z =      3, mu = 0.9                   189.1       72.4       37.6       14.3        2.7
+   path to z =      3, mu = 0.5                  1768.7      726.8      397.2      162.7       33.8
+   path to z =      3, mu = f_b, dark mass held    4474.8     1856.4     1021.5      422.5       88.6
+   path to z =      3, mu = 0                    6119.8     2544.4     1402.3      581.3      122.2
+   path to z =     10, mu = 1, standard            59.9       20.6        9.8        3.3        0.5
+   path to z =     10, mu = 0.9                   419.8      178.3      101.3       45.2       11.8
+   path to z =     10, mu = 0.5                  6871.5     3069.3     1808.0      849.0      236.3
+   path to z =     10, mu = f_b, dark mass held   18815.3     8440.0     4986.9     2351.7      658.1
+   path to z =     10, mu = 0                   26212.7    11768.9     6958.5     3284.6      920.3
+   path to z =   1090, mu = 1, standard           366.7      172.2      108.1       57.9       21.7
+   path to z =   1090, mu = 0.9                  9969.4     4867.3     3119.2     1700.0      635.4
+   path to z =   1090, mu = 0.5                216674.1   106208.5    68317.4    37522.6    14305.9
+   path to z =   1090, mu = f_b, dark mass held  609204.2   298719.5   192218.7   105661.9    40375.4
+   path to z =   1090, mu = 0                  853716.8   418646.4   269411.1   148122.4    56629.6
+   A potential of the measured amplitude whose matter stays at rest gives, on the path to redshift 3 alone, a power
+   comparable with the whole measured power at these multipoles, and far more on a path to redshift 1090.
+
+5. The lensing power against the distance of the source surface, at a fixed pattern (ratio to the surface of the template)
+   source distance (c/H0)   redshift on the template's history   L = 60    L = 200    L = 400   amplitude a fit would return
+     1.80                         5.1                            0.413     0.296     0.256     1.763
+     2.20                        10.8                            0.585     0.469     0.424     1.425
+     2.40                        17.1                            0.674     0.569     0.528     1.302
+     2.65                        35.8                            0.787     0.707     0.675     1.176
+     2.90                       112.0                            0.901     0.858     0.841     1.074
+     3.05                       387.1                            0.969     0.955     0.950     1.022
+     3.12                         nan                            1.001     1.002     1.002     0.999
+     3.18                         nan                            1.029     1.043     1.049     0.981
+     3.25                         nan                            1.061     1.092     1.104     0.960
+   share of the lensing power at L = 200 that comes from beyond a given redshift, for the template's surface:
+   beyond z =  1.0: 0.810
+   beyond z =  2.3: 0.486
+   beyond z =  5.0: 0.225
+   beyond z = 10.0: 0.092
+
+6. Sensitivity to the matter density (Omega_b h^2 held): the pointwise amplitude for a dark mass held at rest at z = 0.5
+   matter density 0.282: f(0.5) = 0.733, A(mu = f_b) = 3.32
+   matter density 0.315: f(0.5) = 0.760, A(mu = f_b) = 3.67
+   matter density 0.348: f(0.5) = 0.784, A(mu = f_b) = 4.06

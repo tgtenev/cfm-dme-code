@@ -1,0 +1,8 @@
+The Planck 2018 high-multipole likelihood, Plik lite (peaks_likelihood.py)
+data: 613 band powers (215 TT at l 30 to 2508, 199 TE and 199 EE at l 30 to 1996), covariance 613 by 613, symmetric to 0.0e+00, smallest eigenvalue 7.467e-11
+bins: the first TT bin spans l 30 to 34, the last 2476 to 2508; the last TE and EE bin 1980 to 1996; the weights of each bin sum to 1 within 1.1e-16
+
+(d) Known answer: the release's reference spectrum (Dl_planck2015fit.dat), A_planck = 1
+   chi^2 = 582.669625, ln L = -291.33481235; the release gives ln L = -291.33481235, chi^2 = 582.669625; difference +0.00e+00
+   by spectrum (each with its own block of the covariance): TT 203.16, TE 187.25, EE 197.12
+   reproduced: yes

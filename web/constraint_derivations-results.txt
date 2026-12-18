@@ -1,0 +1,32 @@
+The division of the curvature derived: the curvature of sessile mass is held at each place, and that of gathered mass is passed across the fabric (constraint_derivations.py)
+
+1. Sessile mass at first order, in the frame of the material, for a perturbation that varies along x
+   with zeta(x) fixed in time and E = (9/10) a zeta, the components G_tx, G_xx and G_yy vanish at first order (checked),
+   so the metric solves the field equations for pressureless mass at rest in the material, in the matter era
+   the contrast of the mass:  delta = R / (10 H^2), with R = -4 lap(zeta) / a^2 the scalar curvature held in the element (checked)
+   it solves  d delta / dt = (R / 4 - 4 pi G rho delta) / H,  which holds no derivative of delta in space (checked)
+   the change of coordinates T = t - phi t, X = x + d_x E takes the Newtonian form with both potentials phi = -(3/5) zeta(x)
+   to this metric at first order (checked): the potential of sessile mass at a place is three fifths of the curvature
+   potential held at that place, and the Poisson equation that it obeys is the relation delta = R / (10 H^2) again
+
+2. Sessile mass at every order, for a spherical region of mass at rest in its material
+   G_tr vanishes identically; with M = R ((dR/dt)^2 - 2 E) / 2,  G_tt = 2 M' / (R^2 R')  and  G^r_r = -2 (dM/dt) / (R^2 dR/dt)  (checked)
+   so for mass without pressure dM/dt = 0: each shell obeys (dR/dt)^2 = 2 M(r) / R + 2 E(r), with the mass within it and its
+   curvature fixed at the formation. No field is established across the shells while no mass crosses them.
+
+3. Gathered mass
+   the constraint of momentum, d_i(dzeta/dt) = 4 pi G rho_b a v_i (acquired_curvature.py, part 1), has the divergence
+   lap(dzeta/dt) = 4 pi G rho_b a div(v): the change of the curvature at a place is the potential of the mass current everywhere.
+   In the spherical case the mass within a shell of the material changes only by the mass that crosses the shell, so the field
+   added at the shell is G [M(<shell) - M_formation(<shell)] / r^2, and it is zero beyond the outermost shell that mass has crossed.
+
+4. The law's conductivity as the Laplace operator of the material path's metric
+   normal along x, stretch l'(x, y, z): sqrt(gamma) lap_gamma(Phi) = d_x(Phi_x / l') + d_y(l' Phi_y) + d_z(l' Phi_z)  (checked)
+   radial normal: sqrt(gamma) lap_gamma(Phi) / (r^2 sin theta) = (r^2 Phi' / l')' / r^2, the flux law of Paper I's Eq. (7)  (checked)
+   the mass per unit volume of the path, times the root of the determinant, is the mass per unit volume that rulers measure
+
+5. The source of the bend in a spherical system
+   the dark sessile mass marks the material: the shell now at the radius r was formed with (1 + 1/p) M_c(<r) within it,
+   so the mass that has crossed it inward is  M_b(<r) + M_c(<r) - (1 + 1/p) M_c(<r) = M_b(<r) - M_c(<r) / p  (checked)
+   at first order the same source is rhobar_b (delta_b - delta_c) = rho_b - rho_c / p, with p = rhobar_c / rhobar_b  (checked)
+   where that mass is negative the fabric holds no bend, since the volumetric strain of a bend, |grad w|^2 / 2, is never negative

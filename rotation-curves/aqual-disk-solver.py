@@ -10,13 +10,13 @@ WHAT IT COMPUTES
   gives the departure of the full AQUAL solution from the algebraic relation g = nu(g_bar/a0) g_bar, by bins of
   y = g_bar/a0, and the same for QUMOND.
   The module also supplies the grid, the solver and the galaxy models to the refits (through aqual_law.py). The refits
-  solve the same models, with the laws and scales they fit, for the 153 galaxies and 3,168 points of Paper I, Sect. 4.1.
+  solve the same models, with the laws and scales they fit, for the 153 galaxies and 3,168 points of Paper I §5.1.
 
 RESULTS SUPPORTED
-  Paper II, Sect. 6.1 (the disk departure): the solver and the galaxy models behind its numbers, which the refits
-  compute on these models (the median departure of about 3 percent, the 0.06 dex rms, the 18 percent where the vertical
-  field exceeds the radial one, and the fits of the full solution). This script's own summary shows the departure at
-  a0 = 1.2e-10 m/s^2 and that QUMOND reproduces it. Paper I, Sect. 4.2: the fits of the full solution (Delta chi^2 =
+  Paper I §5.1 (the disk departure): the solver and the galaxy models behind its numbers, which the refits
+  compute on these models (a mean departure of 0.03 dex below the algebraic relation, an rms of 0.06 dex, a median deficit
+  of 18 percent at low-field points where the vertical field exceeds the radial one, and the fits of the full solution). This script's own summary shows the departure at
+  a0 = 1.2e-10 m/s^2 and that QUMOND reproduces it. Paper I §5.1: the fits of the full solution (Delta chi^2 =
   246 +/- 143 and 286 +/- 142, and the lead of MOND's simple function by 39.3 +/- 14.7) use the same solver and models.
 
 INPUTS

@@ -1,0 +1,11 @@
+The rotation curves of SPARC with a background field in the law's drive (ambient_in_drive.py)
+the working pair: free volume 0.19, scale 9.76e-11 m/s^2; the algebraic relation; background fields in units of the scale
+known answer: the table at e = 0 against the machinery's, largest difference in log10 nu 0.0e+00
+known answer: the two-constant minimum of Paper I, chi2 4319.22 (4319.22)
+
+chi2 over the 153 galaxies with every galaxy's nuisances refitted, its change from no background field, and the
+mean residual log10(g_obs / g_pred) over the points with g_bar below 1e-11 m/s^2 and below 3e-12 m/s^2
+  e = 0.0000  none, as Paper I fits                                          chi2  4323.67  change   +0.00   residual -0.014 dex (1070 points), -0.017 dex (207 points)
+  e = 0.0062  half the field of sessile mass                                 chi2  4323.63  change   -0.04   residual -0.014 dex (1070 points), -0.017 dex (207 points)
+  e = 0.0123  the drive on the whole field: 0.0100 of 1.2e-10 m/s^2          chi2  4323.51  change   -0.16   residual -0.014 dex (1070 points), -0.016 dex (207 points)
+  e = 0.0246  twice that                                                     chi2  4323.17  change   -0.50   residual -0.014 dex (1070 points), -0.015 dex (206 points)

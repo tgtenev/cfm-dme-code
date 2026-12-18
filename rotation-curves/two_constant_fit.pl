@@ -3,24 +3,24 @@
 # under their catalog priors, for MOND's simple and standard functions, the empirical function and the square-root
 # form, and the two-constant fit of the boost law, in which the free volume and the scale are both free.
 #
-# Papers I and II use these numbers:
-#   Paper I §4.1: the median fitted shifts of the interpolation functions, f = 0.985 to 1.002 and
+# Paper I uses these numbers:
+#   Paper I Appendix B.1: the median fitted shifts of the interpolation functions, f = 0.985 to 1.002 and
 #     Delta i = -0.15 to -0.10 degrees (section A, two_constant_fit-results.txt lines 5 to 9).
-#   Paper I §4.2 and Table 2, Paper II §2 and §7.1: the two-constant minimum, delta_fv = 0.295,
+#   Paper I §§5.1 and 6.2: the two-constant minimum, delta_fv = 0.295,
 #     a0 = 0.92e-10 m/s^2 and chi^2 = 4319.2 (section B, lines 38 and 60); the product D ln(1 + delta_fv) there,
 #     1.52 +/- 0.60 at H0 = 67.4 km/s/Mpc and 1.64 +/- 0.65 at 73 (sections H and M, see the conversion below);
 #     the fitted onset of the square-root form, X_sat = 3.30 (section E, line 115). The clustered error of X_sat
 #     (0.9) and the comparisons with the constrained fit (3.9 +/- 9.7, 5.1 +/- 10.7, 9.1 +/- 8.8) come from
 #     constrained_fit.py.
-#   Paper I Figures 5 and 6: Figures 5(a) and 6 draw the two-constant fit from section B of
+#   Paper I Figures 6 and 7: Figures 6(a) and 7 draw the two-constant fit from section B of
 #     two_constant_fit-results.txt, the node table (delta_fv, a0 with its stat error, chi^2 at the fitted a0;
 #     lines 42 to 57) and the minimum (lines 38 and 60); their constrained curves come from
-#     constrained_fit-valley.csv. Figure 5(b) uses X_sat = 3.30 from section E. The figures and their drawing
+#     constrained_fit-valley.csv. Figure 6(b) uses X_sat = 3.30 from section E. The figures and their drawing
 #     script are not in the deposit.
 # The other sections are diagnostics and checks. refit_core.py ports this machinery to numpy for constrained_fit.py
 # and the AQUAL refits; aqual-refit-fit.py --part machinery checks the port against section B of
 # two_constant_fit-results.txt and against two_constant_fit-frozen-results.txt. The sixteen treatments of
-# Paper I §4.1 are computed by constrained_fit.py.
+# Paper I, Appendix B.1, are computed by constrained_fit.py.
 #
 # Laws, by the codes used in the code and in the printed labels (y = g_bar/a0, X = g/a0):
 #   simple      MOND's simple function, nu(y) = 1/2 + sqrt(1/4 + 1/y).
@@ -29,8 +29,8 @@
 #   T11         the empirical function of McGaugh, Lelli and Schombert, nu(y) = 1/(1 - exp(-sqrt(y))).
 #   T3          the boost law of Paper I, Eq. (8), mu(X) = (e^(lambda X) - 1)/(e^(lambda X) - 1 + delta_fv) with
 #               lambda = ln(1 + delta_fv). Scanned over delta_fv with a0 refitted at each node, it is the
-#               two-constant fit of Paper I §4.2.
-#   sqrt-Xsat5  the square-root form of Paper I §4.2, mu = b/(1 + b) with b = X sqrt(1 + (X/X_sat)^2), at X_sat = 5.
+#               two-constant fit of Paper I §5.1.
+#   sqrt-Xsat5  the square-root form of Paper I §5.1, mu = b/(1 + b) with b = X sqrt(1 + (X/X_sat)^2), at X_sat = 5.
 #   sqrt-Xsat   the same form with X_sat fitted (section E).
 # Laws given by mu are tabulated as nu(y) on a grid in log10 y and interpolated.
 #
@@ -42,10 +42,10 @@
 # their clustered SDs 0.7217 and 0.7817 over the bootstrap draws (section M, lines 253 and 254) give its 0.60 and 0.65.
 # delta_fv = 0.1725, where 1/ln(1 + delta_fv) = 2 pi, is printed as a reference point of the scan.
 #
-# The fit (Paper I §4.1). Each point weighs 1/(eV^2 + (0.05 V_obs)^2). A distance factor f = D/D_cat scales
+# The fit (Paper I §5.1 and Appendix B.1). Each point weighs 1/(eV^2 + (0.05 V_obs)^2). A distance factor f = D/D_cat scales
 # luminosity as D^2 and radius as D, so g_bar = V_bar^2/R is unchanged point by point and V_pred scales as sqrt(f).
 # An inclination i scales V_obs, eV and the floor by sin(i_cat)/sin(i). Dividing each residual by that factor, both
-# nuisances enter chi^2 through one factor q (Paper I Eqs. (14) and (15)):
+# nuisances enter chi^2 through one factor q (Paper I Eqs. (B1) and (B2)):
 #   chi2_pt = (V_obs - q V_pred)^2/sigma_pt^2,   q = sqrt(f) sin(i)/sin(i_cat),
 #   P(q) = min over i of [((f - 1)/sig_f)^2 + ((i - i_cat)/sig_i)^2],   f = (q sin(i_cat)/sin(i))^2,
 # with sig_f = e_D/D (at least 0.02) and sig_i = e_Inc (at least 0.5 degrees), searched within 4 catalog sigma.
@@ -78,7 +78,7 @@
 #   F  Delta chi^2 between the laws with galaxy-clustered errors, and the clustered errors of a0, delta_fv and X_sat.
 #   G  the fitted scales and D.
 #   H  the product at the minimum and the quantities derived from delta_fv, among them the onset X_onset = xi*/lambda
-#      of Paper I §3.5 and the amplification A = 2/(Z1 delta_fv^2) of Paper II Eq. (4) at Z1 = 1.
+#      of Paper I §3.2 and the amplification A = 2/(Z1 delta_fv^2) of Paper I Eq. (19) at Z1 = 1.
 #   I  the bands 4 <= y <= 8 and y > 8 (diagnostics, not in chi^2).
 #   J  scatter, mass-to-light spreads, points used and chi^2 per degree of freedom at the best fits.
 #   K  the T3 scan at the wide mass-to-light prior (--wide), marginalized run only.
@@ -806,7 +806,7 @@ if ($SEC{H} && defined $dmin) {
     printf "    derived divisor D = 1/lambda = %.3f, +/- %.3f from the stat error (%.3f to %.3f)\n",1/$lam,$sig/((1+$dmin)*$lam*$lam),1/$lp,1/$lmn;
     printf "    the counting factor kappa = 1/3 would give D = 1/(3 lambda) = %.3f\n",1/(3*$lam);
     printf "    the scale derived at kappa = 1, a0 = cH0 lambda: %.4f e-10 (67.4), %.4f e-10 (73.0), against the fitted %.4f e-10 at the minimum\n",cH0(67.4)*$lam*1e10,cH0(73.0)*$lam*1e10,$a0min*1e10;
-    printf "    the amplification of Paper II Eq. (4), A = 2/(Z1 delta^2) at Z1 = 1: %.1f (%.1f to %.1f over delta -/+ sigma)\n",2/$dmin**2,2/($dmin+$sig)**2,2/($dmin-$sig)**2;
+    printf "    the amplification of Paper I Eq. (19), A = 2/(Z1 delta^2) at Z1 = 1: %.1f (%.1f to %.1f over delta -/+ sigma)\n",2/$dmin**2,2/($dmin+$sig)**2,2/($dmin-$sig)**2;
     { my $k67=cH0(67.4)/$a0min*$lam; my $kp=cH0(67.4)/$a0d->($dmin+$sig)*log(1+$dmin+$sig); my $km=cH0(67.4)/$a0d->($dmin-$sig)*log(1+$dmin-$sig);
       my $rel=($kp-$km)/2/$k67; printf "    1/A = delta^2/2 = %.4f, against the relative stat precision %.3f of the product at H0 = 67.4, %.1f times larger\n",$dmin**2/2,$rel,$rel/($dmin**2/2) }
     # the product under the square-root form: the lambda of T3 whose onset xi*/lambda sits at the fitted X_sat

@@ -10,7 +10,7 @@ curves cross is the ordering temperature T_c (in units of J).
 Validation. The crossing must reproduce the published three-dimensional Ising values, T_c = 4.5115 J on the simple
 cubic lattice and T_c = 9.794 J on the face-centred cubic lattice.
 
-Supports Paper II section 5.3 and Table 1: compact domains with 12 neighbours order at about 9.75 misfit energies
+Supports Paper I §4.2: compact domains with 12 neighbours order at about 9.75 misfit energies
 (job fcc0, 9.7494), and with 6 neighbours at about 4.5 (job sc0, 4.4915). field/stability_threshold_calc.py reads both.
 
 Inputs: none. Outputs: field/stability_threshold_mc-sc0.txt and field/stability_threshold_mc-fcc0.txt.

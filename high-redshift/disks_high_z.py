@@ -3,7 +3,7 @@ models of a disk with a bulge, and the readers of the four published tables.
 
 RESULTS SUPPORTED
   None by itself. frozen_scale.py, frozen_scale_below_threshold.py and fractions_and_velocities.py import it for
-  Paper I, Sect. 4.3.
+  Paper I §5.3.
 
 WHAT IT HOLDS
   The law at the working pair of Papers I and II, a free volume of 0.19 and a scale a0 = 0.976e-10 m/s^2:

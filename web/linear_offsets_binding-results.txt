@@ -1,0 +1,108 @@
+Linear offsets against the binding criterion of Paper II, Eq. (8) (linear_offsets_binding.py)
+CAMB at the Planck 2018 parameters: H0 67.36, transfer redshifts 1090, 300, 100, 30, 10, kmax 400/Mpc
+Columns: R (comoving Mpc); sigma_c, the dark sessile mass's contrast; sigma_D, the offset Delta = delta_b - delta_c;
+nu, the stretch under the drive on gathered mass at Delta = 3 sigma_D; the ratio nu Delta rho_b/rho_tot, which Eq. (8)
+needs above one; and the same ratio under the whole field, whose stretch the sphere's total field sets.
+
+z 1090: rho_b/rho_tot = 0.1230, so Eq. (8) needs nu Delta > 8.13
+   R  0.03: sigma_c 1.312e-02, sigma_D 1.307e-02, gathered field 5.200e-02 a0, nu 5.06, ratio 2.440e-02; whole field: total field 2.803e-01 a0, nu 4.8, ratio 2.317e-02
+   R  0.10: sigma_c 1.006e-02, sigma_D 1.002e-02, gathered field 1.329e-01 a0, nu 3.36, ratio 1.241e-02; whole field: total field 7.164e-01 a0, nu 2.43, ratio 8.996e-03
+   R  0.30: sigma_c 7.511e-03, sigma_D 7.480e-03, gathered field 2.976e-01 a0, nu 2.42, ratio 6.688e-03; whole field: total field 1.605e+00 a0, nu 1.59, ratio 4.391e-03
+   R  1.00: sigma_c 5.041e-03, sigma_D 5.019e-03, gathered field 6.656e-01 a0, nu 1.81, ratio 3.359e-03; whole field: total field 3.591e+00 a0, nu 1.22, ratio 2.258e-03
+   R  3.00: sigma_c 3.158e-03, sigma_D 3.140e-03, gathered field 1.249e+00 a0, nu 1.49, ratio 1.733e-03; whole field: total field 6.756e+00 a0, nu 1.08, ratio 1.258e-03
+   R 10.00: sigma_c 1.584e-03, sigma_D 1.568e-03, gathered field 2.079e+00 a0, nu 1.31, ratio 7.598e-04; whole field: total field 1.134e+01 a0, nu 1.03, ratio 5.966e-04
+   R 30.00: sigma_c 6.529e-04, sigma_D 6.347e-04, gathered field 2.525e+00 a0, nu 1.26, ratio 2.947e-04; whole field: total field 1.427e+01 a0, nu 1.02, ratio 2.384e-04
+
+z 300: rho_b/rho_tot = 0.1460, so Eq. (8) needs nu Delta > 6.85
+   R  0.03: sigma_c 3.728e-02, sigma_D 2.370e-02, gathered field 7.178e-03 a0, nu 12.8, ratio 1.328e-01; whole field: total field 6.467e-02 a0, nu 17.8, ratio 1.847e-01
+   R  0.10: sigma_c 2.861e-02, sigma_D 1.818e-02, gathered field 1.835e-02 a0, nu 8.18, ratio 6.512e-02; whole field: total field 1.654e-01 a0, nu 7.51, ratio 5.976e-02
+   R  0.30: sigma_c 2.137e-02, sigma_D 1.358e-02, gathered field 4.114e-02 a0, nu 5.63, ratio 3.346e-02; whole field: total field 3.708e-01 a0, nu 3.85, ratio 2.291e-02
+   R  1.00: sigma_c 1.438e-02, sigma_D 9.140e-03, gathered field 9.227e-02 a0, nu 3.92, ratio 1.570e-02; whole field: total field 8.314e-01 a0, nu 2.22, ratio 8.890e-03
+   R  3.00: sigma_c 9.041e-03, sigma_D 5.754e-03, gathered field 1.742e-01 a0, nu 3, ratio 7.553e-03; whole field: total field 1.569e+00 a0, nu 1.61, ratio 4.045e-03
+   R 10.00: sigma_c 4.587e-03, sigma_D 2.925e-03, gathered field 2.952e-01 a0, nu 2.43, ratio 3.112e-03; whole field: total field 2.654e+00 a0, nu 1.32, ratio 1.695e-03
+   R 30.00: sigma_c 1.958e-03, sigma_D 1.242e-03, gathered field 3.761e-01 a0, nu 2.22, ratio 1.206e-03; whole field: total field 3.406e+00 a0, nu 1.23, ratio 6.716e-04
+
+z 100: rho_b/rho_tot = 0.1532, so Eq. (8) needs nu Delta > 6.53
+   R  0.03: sigma_c 1.005e-01, sigma_D 2.938e-02, gathered field 1.002e-03 a0, nu 33.5, ratio 4.520e-01; whole field: total field 2.082e-02 a0, nu 53.4, ratio 7.207e-01
+   R  0.10: sigma_c 7.716e-02, sigma_D 2.236e-02, gathered field 2.541e-03 a0, nu 21.2, ratio 2.177e-01; whole field: total field 5.327e-02 a0, nu 21.4, ratio 2.200e-01
+   R  0.30: sigma_c 5.766e-02, sigma_D 1.670e-02, gathered field 5.695e-03 a0, nu 14.3, ratio 1.098e-01; whole field: total field 1.194e-01 a0, nu 10.1, ratio 7.715e-02
+   R  1.00: sigma_c 3.878e-02, sigma_D 1.125e-02, gathered field 1.278e-02 a0, nu 9.71, ratio 5.017e-02; whole field: total field 2.678e-01 a0, nu 4.98, ratio 2.576e-02
+   R  3.00: sigma_c 2.440e-02, sigma_D 7.091e-03, gathered field 2.418e-02 a0, nu 7.19, ratio 2.343e-02; whole field: total field 5.054e-01 a0, nu 3.07, ratio 9.996e-03
+   R 10.00: sigma_c 1.239e-02, sigma_D 3.623e-03, gathered field 4.118e-02 a0, nu 5.62, ratio 9.363e-03; whole field: total field 8.557e-01 a0, nu 2.18, ratio 3.637e-03
+   R 30.00: sigma_c 5.309e-03, sigma_D 1.559e-03, gathered field 5.317e-02 a0, nu 5.01, ratio 3.589e-03; whole field: total field 1.100e+00 a0, nu 1.9, ratio 1.362e-03
+
+z 30: rho_b/rho_tot = 0.1559, so Eq. (8) needs nu Delta > 6.41
+   R  0.03: sigma_c 3.128e-01, sigma_D 3.393e-02, gathered field 1.090e-04 a0, nu 101, ratio 1.596e+00; whole field: total field 6.287e-03 a0, nu 175, ratio 2.771e+00  (sigma_c above 0.3: not linear)
+   R  0.10: sigma_c 2.401e-01, sigma_D 2.506e-02, gathered field 2.683e-04 a0, nu 64.3, ratio 7.531e-01; whole field: total field 1.610e-02 a0, nu 68.8, ratio 8.059e-01
+   R  0.30: sigma_c 1.794e-01, sigma_D 1.867e-02, gathered field 5.996e-04 a0, nu 43.1, ratio 3.766e-01; whole field: total field 3.609e-02 a0, nu 31.2, ratio 2.721e-01
+   R  1.00: sigma_c 1.207e-01, sigma_D 1.257e-02, gathered field 1.346e-03 a0, nu 28.9, ratio 1.701e-01; whole field: total field 8.091e-02 a0, nu 14.4, ratio 8.466e-02
+   R  3.00: sigma_c 7.594e-02, sigma_D 7.930e-03, gathered field 2.547e-03 a0, nu 21.2, ratio 7.850e-02; whole field: total field 1.527e-01 a0, nu 8.06, ratio 2.988e-02
+   R 10.00: sigma_c 3.858e-02, sigma_D 4.062e-03, gathered field 4.350e-03 a0, nu 16.3, ratio 3.098e-02; whole field: total field 2.586e-01 a0, nu 5.13, ratio 9.747e-03
+   R 30.00: sigma_c 1.654e-02, sigma_D 1.759e-03, gathered field 5.652e-03 a0, nu 14.4, ratio 1.182e-02; whole field: total field 3.326e-01 a0, nu 4.19, ratio 3.448e-03
+
+z 10: rho_b/rho_tot = 0.1567, so Eq. (8) needs nu Delta > 6.38
+   R  0.03: sigma_c 8.666e-01, sigma_D 3.779e-02, gathered field 1.529e-05 a0, nu 268, ratio 4.757e+00; whole field: total field 2.216e-03 a0, nu 494, ratio 8.773e+00  (sigma_c above 0.3: not linear)
+   R  0.10: sigma_c 6.655e-01, sigma_D 2.653e-02, gathered field 3.576e-05 a0, nu 175, ratio 2.185e+00; whole field: total field 5.674e-03 a0, nu 193, ratio 2.412e+00  (sigma_c above 0.3: not linear)
+   R  0.30: sigma_c 4.973e-01, sigma_D 1.967e-02, gathered field 7.955e-05 a0, nu 118, ratio 1.088e+00; whole field: total field 1.272e-02 a0, nu 86.8, ratio 8.022e-01  (sigma_c above 0.3: not linear)
+   R  1.00: sigma_c 3.345e-01, sigma_D 1.324e-02, gathered field 1.784e-04 a0, nu 78.7, ratio 4.896e-01; whole field: total field 2.852e-02 a0, nu 39.2, ratio 2.439e-01  (sigma_c above 0.3: not linear)
+   R  3.00: sigma_c 2.105e-01, sigma_D 8.355e-03, gathered field 3.379e-04 a0, nu 57.3, ratio 2.251e-01; whole field: total field 5.384e-02 a0, nu 21.2, ratio 8.323e-02
+   R 10.00: sigma_c 1.069e-01, sigma_D 4.285e-03, gathered field 5.776e-04 a0, nu 43.9, ratio 8.850e-02; whole field: total field 9.116e-02 a0, nu 12.9, ratio 2.596e-02
+   R 30.00: sigma_c 4.584e-02, sigma_D 1.861e-03, gathered field 7.526e-04 a0, nu 38.6, ratio 3.372e-02; whole field: total field 1.173e-01 a0, nu 10.2, ratio 8.939e-03
+
+The largest ratio among the linear spheres (sigma_c up to 0.3), under the drive on gathered mass: 7.531e-01.
+Eq. (8) needs a ratio above one, so no linear offset of the baryons lies inside a binding radius at these redshifts; the largest falls short by a factor of 1.33.
+
+Part B. The criterion on the total field, as Paper II evaluates a binding radius: the boosted field of the gathered
+offset with the unboosted field of the mass around it, the dark sessile mass, the baryons in the cosmic proportion and the light.
+Over the spheres within three standard deviations of the joint Gaussian of (delta_c, Delta, w), with Delta > 0 and
+delta_c at most 0.3, the largest total ratio (rho_m delta_c/rho_tot + w + nu Delta rho_b/rho_tot); Eq. (8) needs above one.
+r is the correlation of delta_c with Delta on the sphere. At each maximum: delta_c, Delta, the stretch, and the ratio with
+the stretch set to one. The known answer, the gathered offset alone with delta_c free, should equal Part A's ratio.
+
+z 1090: rho_m/rho_tot = 0.7831, rho_b/rho_tot = 0.1230
+   R  0.03: r -1.000; gathered drive 4.793e-03 (delta_c -5.425e-03, Delta 5.910e-03, nu 12.3, unboosted -3.400e-03); whole field 1.254e-02 (delta_c -3.926e-02, Delta 3.914e-02, nu 8.99, unboosted -2.592e-02); largest unboosted 5.030e-04; known answer 2.4399e-02 against Part A 2.4405e-02
+   R  0.10: r -1.000; gathered drive 1.626e-03 (delta_c -1.377e-03, Delta 1.712e-03, nu 12.5, unboosted -7.907e-04); whole field 4.534e-03 (delta_c -3.011e-02, Delta 3.001e-02, nu 7.61, unboosted -1.988e-02); largest unboosted 3.017e-04; known answer 1.2411e-02 against Part A 1.2414e-02
+   R  0.30: r -1.000; gathered drive 7.764e-04 (delta_c -2.147e-04, Delta 5.618e-04, nu 12.6, unboosted -2.333e-05); whole field 1.668e-03 (delta_c -2.197e-02, Delta 2.196e-02, nu 6.98, unboosted -1.449e-02); largest unboosted 3.144e-04; known answer 6.6865e-03 against Part A 6.6883e-03
+   R  1.00: r -1.000; gathered drive 4.762e-04 (delta_c +1.702e-04, Delta 1.785e-04, nu 12.2, unboosted 2.296e-04); whole field 5.330e-04 (delta_c -1.113e-02, Delta 1.131e-02, nu 6.61, unboosted -7.277e-03); largest unboosted 3.358e-04; known answer 3.3581e-03 against Part A 3.3594e-03
+   R  3.00: r -0.999; gathered drive 3.897e-04 (delta_c +2.697e-04, Delta 7.703e-05, nu 10.8, unboosted 2.968e-04); whole field 3.388e-04 (delta_c +3.308e-04, Delta 1.532e-05, nu 3.9, unboosted 3.334e-04); largest unboosted 3.334e-04; known answer 1.7323e-03 against Part A 1.7330e-03
+   R 10.00: r -0.997; gathered drive 3.480e-04 (delta_c +2.968e-04, Delta 4.109e-05, nu 8.22, unboosted 3.115e-04); whole field 3.249e-04 (delta_c +3.241e-04, Delta 6.988e-06, nu 1.84, unboosted 3.242e-04); largest unboosted 3.242e-04; known answer 7.5948e-04 against Part A 7.5978e-04
+   R 30.00: r -0.989; gathered drive 3.022e-04 (delta_c +2.830e-04, Delta 1.121e-05, nu 9.04, unboosted 2.911e-04); whole field 2.914e-04 (delta_c +2.830e-04, Delta 1.121e-05, nu 1.26, unboosted 2.911e-04); largest unboosted 2.911e-04; known answer 2.9463e-04 against Part A 2.9466e-04
+
+z 300: rho_m/rho_tot = 0.9290, rho_b/rho_tot = 0.1460
+   R  0.03: r -1.000; gathered drive 4.313e-02 (delta_c -4.354e-02, Delta 2.890e-02, nu 19.8, unboosted -3.621e-02); whole field 8.922e-02 (delta_c -1.115e-01, Delta 7.100e-02, nu 18.6, unboosted -9.326e-02); largest unboosted 1.674e-03; known answer 1.3278e-01 against Part A 1.3282e-01
+   R  0.10: r -1.000; gathered drive 1.385e-02 (delta_c -1.249e-02, Delta 8.925e-03, nu 19.5, unboosted -1.029e-02); whole field 3.507e-02 (delta_c -8.559e-02, Delta 5.445e-02, nu 14.4, unboosted -7.157e-02); largest unboosted 1.270e-03; known answer 6.5103e-02 against Part A 6.5124e-02
+   R  0.30: r -1.000; gathered drive 5.592e-03 (delta_c -3.506e-03, Delta 3.229e-03, nu 18.8, unboosted -2.781e-03); whole field 1.383e-02 (delta_c -6.367e-02, Delta 4.057e-02, nu 12.3, unboosted -5.323e-02); largest unboosted 1.422e-03; known answer 3.3453e-02 against Part A 3.3464e-02
+   R  1.00: r -0.999; gathered drive 2.696e-03 (delta_c +4.431e-04, Delta 7.210e-04, nu 21.7, unboosted 5.200e-04); whole field 4.646e-03 (delta_c -4.004e-02, Delta 2.581e-02, nu 11.1, unboosted -3.343e-02); largest unboosted 1.331e-03; known answer 1.5698e-02 against Part A 1.5704e-02
+   R  3.00: r -0.998; gathered drive 1.871e-03 (delta_c +1.191e-03, Delta 2.407e-04, nu 21.7, unboosted 1.145e-03); whole field 1.679e-03 (delta_c -1.225e-02, Delta 8.670e-03, nu 10.3, unboosted -1.011e-02); largest unboosted 1.381e-03; known answer 7.5512e-03 against Part A 7.5529e-03
+   R 10.00: r -0.994; gathered drive 1.480e-03 (delta_c +1.411e-03, Delta 3.857e-05, nu 29.5, unboosted 1.320e-03); whole field 1.339e-03 (delta_c +1.411e-03, Delta 3.857e-05, nu 4.44, unboosted 1.320e-03); largest unboosted 1.320e-03; known answer 3.1115e-03 against Part A 3.1118e-03
+   R 30.00: r -0.983; gathered drive 1.036e-03 (delta_c +1.047e-03, Delta 1.338e-05, nu 28.9, unboosted 9.811e-04); whole field 9.840e-04 (delta_c +1.047e-03, Delta 1.338e-05, nu 2.51, unboosted 9.811e-04); largest unboosted 9.811e-04; known answer 1.2055e-03 against Part A 1.2058e-03
+
+z 100: rho_m/rho_tot = 0.9750, rho_b/rho_tot = 0.1532
+   R  0.03: r -0.999; gathered drive 1.802e-01 (delta_c -1.669e-01, Delta 5.105e-02, nu 43.8, unboosted -1.549e-01); whole field 3.268e-01 (delta_c -3.009e-01, Delta 8.808e-02, nu 46, unboosted -2.799e-01); largest unboosted 8.774e-03; known answer 4.5187e-01 against Part A 4.5202e-01
+   R  0.10: r -1.000; gathered drive 5.645e-02 (delta_c -4.722e-02, Delta 1.520e-02, nu 44, unboosted -4.371e-02); whole field 1.308e-01 (delta_c -2.309e-01, Delta 6.701e-02, nu 34.7, unboosted -2.149e-01); largest unboosted 5.086e-03; known answer 2.1768e-01 against Part A 2.1774e-01
+   R  0.30: r -1.000; gathered drive 2.225e-02 (delta_c -1.209e-02, Delta 5.032e-03, nu 44.2, unboosted -1.101e-02); whole field 5.277e-02 (delta_c -1.718e-01, Delta 4.993e-02, nu 28.8, unboosted -1.599e-01); largest unboosted 5.006e-03; known answer 1.0980e-01 against Part A 1.0983e-01
+   R  1.00: r -0.999; gathered drive 1.029e-02 (delta_c +3.815e-04, Delta 1.426e-03, nu 45.4, unboosted 5.910e-04); whole field 1.811e-02 (delta_c -1.096e-01, Delta 3.225e-02, nu 25.3, unboosted -1.019e-01); largest unboosted 4.702e-03; known answer 5.0164e-02 against Part A 5.0174e-02
+   R  3.00: r -0.997; gathered drive 6.825e-03 (delta_c +3.646e-03, Delta 4.645e-04, nu 45.9, unboosted 3.627e-03); whole field 6.624e-03 (delta_c -4.233e-02, Delta 1.352e-02, nu 23.1, unboosted -3.920e-02); largest unboosted 4.777e-03; known answer 2.3428e-02 against Part A 2.3429e-02
+   R 10.00: r -0.991; gathered drive 5.269e-03 (delta_c +4.071e-03, Delta 2.428e-04, nu 34.9, unboosted 4.008e-03); whole field 4.670e-03 (delta_c +4.702e-03, Delta 5.402e-05, nu 10.4, unboosted 4.593e-03); largest unboosted 4.593e-03; known answer 9.3620e-03 against Part A 9.3631e-03
+   R 30.00: r -0.977; gathered drive 3.506e-03 (delta_c +3.260e-03, Delta 4.642e-05, nu 46, unboosted 3.187e-03); whole field 3.219e-03 (delta_c +3.260e-03, Delta 4.642e-05, nu 5.48, unboosted 3.187e-03); largest unboosted 3.187e-03; known answer 3.5884e-03 against Part A 3.5889e-03
+
+z 30: rho_m/rho_tot = 0.9922, rho_b/rho_tot = 0.1559
+   R  0.03: r -0.996; gathered drive 7.487e-01 (delta_c -5.461e-01, Delta 6.668e-02, nu 124, unboosted -5.314e-01); whole field 1.198e+00 (delta_c -9.264e-01, Delta 1.015e-01, nu 134, unboosted -9.033e-01); largest unboosted 8.368e-02; known answer 1.5955e+00 against Part A 1.5958e+00  (sigma_c above 0.3: not linear)
+   R  0.10: r -1.000; gathered drive 2.162e-01 (delta_c -1.801e-01, Delta 2.080e-02, nu 122, unboosted -1.754e-01); whole field 4.746e-01 (delta_c -7.188e-01, Delta 7.512e-02, nu 101, unboosted -7.015e-01); largest unboosted 1.969e-02; known answer 7.5284e-01 against Part A 7.5309e-01
+   R  0.30: r -0.999; gathered drive 8.347e-02 (delta_c -4.785e-02, Delta 6.865e-03, nu 122, unboosted -4.641e-02); whole field 1.933e-01 (delta_c -5.350e-01, Delta 5.582e-02, nu 83.2, unboosted -5.221e-01); largest unboosted 1.688e-02; known answer 3.7645e-01 against Part A 3.7657e-01
+   R  1.00: r -0.999; gathered drive 3.764e-02 (delta_c +1.041e-04, Delta 1.881e-03, nu 128, unboosted 3.966e-04); whole field 6.706e-02 (delta_c -3.413e-01, Delta 3.612e-02, nu 72, unboosted -3.330e-01); largest unboosted 1.612e-02; known answer 1.7012e-01 against Part A 1.7014e-01
+   R  3.00: r -0.997; gathered drive 2.438e-02 (delta_c +1.267e-02, Delta 5.587e-04, nu 136, unboosted 1.266e-02); whole field 2.468e-02 (delta_c -1.428e-01, Delta 1.633e-02, nu 65.3, unboosted -1.391e-01); largest unboosted 1.644e-02; known answer 7.8490e-02 against Part A 7.8497e-02
+   R 10.00: r -0.990; gathered drive 1.854e-02 (delta_c +1.485e-02, Delta 1.940e-04, nu 126, unboosted 1.476e-02); whole field 1.610e-02 (delta_c +1.606e-02, Delta 3.451e-05, nu 30.5, unboosted 1.594e-02); largest unboosted 1.594e-02; known answer 3.0977e-02 against Part A 3.0980e-02
+   R 30.00: r -0.973; gathered drive 1.208e-02 (delta_c +1.083e-02, Delta 7.132e-05, nu 120, unboosted 1.075e-02); whole field 1.127e-02 (delta_c +1.135e-02, Delta 3.636e-06, nu 15, unboosted 1.126e-02); largest unboosted 1.126e-02; known answer 1.1817e-02 against Part A 1.1818e-02
+
+z 10: rho_m/rho_tot = 0.9972, rho_b/rho_tot = 0.1567
+   R  0.03: r -0.983; gathered drive 2.539e+00 (delta_c -1.327e+00, Delta 7.481e-02, nu 330, unboosted -1.312e+00); whole field 3.660e+00 (delta_c -2.495e+00, Delta 1.128e-01, nu 348, unboosted -2.470e+00); largest unboosted 2.994e-01; known answer 4.7560e+00 against Part A 4.7569e+00  (sigma_c above 0.3: not linear)
+   R  0.10: r -0.999; gathered drive 6.665e-01 (delta_c -5.205e-01, Delta 2.349e-02, nu 322, unboosted -5.153e-01); whole field 1.404e+00 (delta_c -1.992e+00, Delta 7.954e-02, nu 272, unboosted -1.974e+00); largest unboosted 6.732e-02; known answer 2.1843e+00 against Part A 2.1848e+00  (sigma_c above 0.3: not linear)
+   R  0.30: r -0.999; gathered drive 2.498e-01 (delta_c -1.331e-01, Delta 7.337e-03, nu 333, unboosted -1.316e-01); whole field 5.728e-01 (delta_c -1.483e+00, Delta 5.883e-02, nu 223, unboosted -1.469e+00); largest unboosted 5.030e-02; known answer 1.0872e+00 against Part A 1.0875e+00  (sigma_c above 0.3: not linear)
+   R  1.00: r -0.999; gathered drive 1.113e-01 (delta_c -1.692e-04, Delta 2.076e-03, nu 343, unboosted 1.566e-04); whole field 1.997e-01 (delta_c -9.632e-01, Delta 3.864e-02, nu 192, unboosted -9.544e-01); largest unboosted 4.838e-02; known answer 4.8956e-01 against Part A 4.8960e-01  (sigma_c above 0.3: not linear)
+   R  3.00: r -0.997; gathered drive 7.146e-02 (delta_c +3.465e-02, Delta 6.830e-04, nu 345, unboosted 3.466e-02); whole field 7.370e-02 (delta_c -4.133e-01, Delta 1.791e-02, nu 173, unboosted -4.094e-01); largest unboosted 4.935e-02; known answer 2.2504e-01 against Part A 2.2506e-01
+   R 10.00: r -0.989; gathered drive 5.380e-02 (delta_c +4.073e-02, Delta 2.904e-04, nu 290, unboosted 4.066e-02); whole field 4.700e-02 (delta_c +4.618e-02, Delta 7.367e-05, nu 81.9, unboosted 4.606e-02); largest unboosted 4.606e-02; known answer 8.8492e-02 against Part A 8.8496e-02
+   R 30.00: r -0.971; gathered drive 3.468e-02 (delta_c +2.972e-02, Delta 1.272e-04, nu 253, unboosted 2.966e-02); whole field 3.213e-02 (delta_c +3.206e-02, Delta 2.567e-05, nu 40.4, unboosted 3.197e-02); largest unboosted 3.197e-02; known answer 3.3713e-02 against Part A 3.3721e-02
+
+The largest total ratio among the linear spheres (sigma_c up to 0.3): under the drive on gathered mass 2.162e-01 at z 30, R 0.1 Mpc; under the whole field 4.746e-01 at z 30, R 0.1 Mpc.
+Eq. (8) needs a ratio above one, so with the mass around counted no linear offset lies inside a binding radius; the largest falls short by a factor of 2.11.

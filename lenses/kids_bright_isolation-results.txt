@@ -1,0 +1,96 @@
+The isolation criteria applied to the KiDS-bright catalogue, and the share of satellites among the isolated lenses in the GAMA regions (kids_bright_isolation.py)
+   1,239,422 KiDS-bright galaxies, 1,000,207 in the default selection with a mass; lenses at 0.1 <= z < 0.5: 900,778; median log M* of those 10.57
+   [4 s] isolation done: frame da, neighbours from the whole catalogue
+   [7 s] isolation done: frame da, neighbours from the default selection
+   [13 s] isolation done: frame proper, neighbours from the whole catalogue
+   [18 s] isolation done: frame proper, neighbours from the default selection
+   [23 s] isolation done: frame comoving, neighbours from the whole catalogue
+   [28 s] isolation done: frame comoving, neighbours from the default selection
+
+Known answers of Brouwer et al. (2021): 259,383 isolated lenses; 32.0 and 36.8 percent isolated brighter and fainter than r = 17.5; log <M*> = 10.61 and log <M_gal> = 10.69 for the isolated sample
+   frame da      , neighbours from the whole catalogue  :  264,734 isolated of 747,289 (0.354), 1.021 of the published count; isolated share 0.283 brighter and 0.356 fainter than r = 17.5; log <M*> 10.61, log <M_gal> 10.68
+   frame da      , neighbours from the default selection:  307,236 isolated of 747,289 (0.411), 1.184 of the published count; isolated share 0.352 brighter and 0.412 fainter than r = 17.5; log <M*> 10.60, log <M_gal> 10.67
+   frame proper  , neighbours from the whole catalogue  :  315,712 isolated of 747,289 (0.422), 1.217 of the published count; isolated share 0.322 brighter and 0.424 fainter than r = 17.5; log <M*> 10.60, log <M_gal> 10.68
+   frame proper  , neighbours from the default selection:  357,253 isolated of 747,289 (0.478), 1.377 of the published count; isolated share 0.393 brighter and 0.480 fainter than r = 17.5; log <M*> 10.59, log <M_gal> 10.67
+   frame comoving, neighbours from the whole catalogue  :  436,267 isolated of 747,289 (0.584), 1.682 of the published count; isolated share 0.418 brighter and 0.587 fainter than r = 17.5; log <M*> 10.59, log <M_gal> 10.67
+   frame comoving, neighbours from the default selection:  470,628 isolated of 747,289 (0.630), 1.814 of the published count; isolated share 0.487 brighter and 0.632 fainter than r = 17.5; log <M*> 10.58, log <M_gal> 10.66
+
+Known answers of Mistele et al. (2024): isolated late types 24,297, 17,183, 22,083, 11,570 and early types 1,795, 5,439, 14,220, 32,440 in the bins of log Mb 9.0, 10.5, 10.8, 11.1, 11.5; isolated shares 8, 18, 30, 42 and -, 9, 14, 22 percent; 16 percent of all lenses
+   frame da      , neighbours from the whole catalogue  , u - r shifted by +0.00: overall 0.157; late types 26,197 (0.09), 20,220 (0.18), 25,327 (0.28), 12,561 (0.40); early types 1,382 (0.05), 4,495 (0.09), 12,571 (0.14), 29,281 (0.22)
+   frame da      , neighbours from the whole catalogue  , u - r shifted by +0.06: overall 0.157; late types 25,899 (0.09), 19,589 (0.18), 24,142 (0.28), 11,676 (0.41); early types 1,573 (0.05), 4,793 (0.09), 13,285 (0.14), 30,542 (0.22)
+   frame da      , neighbours from the whole catalogue  , u - r shifted by +0.14: overall 0.157; late types 25,531 (0.09), 18,795 (0.19), 22,556 (0.29), 10,490 (0.42); early types 1,797 (0.05), 5,212 (0.09), 14,163 (0.14), 32,279 (0.22)
+   frame da      , neighbours from the default selection, u - r shifted by +0.00: overall 0.201; late types 37,227 (0.12), 25,733 (0.23), 30,235 (0.33), 14,242 (0.45); early types 2,060 (0.08), 6,332 (0.13), 16,666 (0.19), 35,972 (0.28)
+   frame da      , neighbours from the default selection, u - r shifted by +0.06: overall 0.201; late types 36,750 (0.12), 24,845 (0.23), 28,722 (0.34), 13,175 (0.46); early types 2,359 (0.08), 6,786 (0.13), 17,637 (0.19), 37,553 (0.28)
+   frame da      , neighbours from the default selection, u - r shifted by +0.14: overall 0.200; late types 36,158 (0.12), 23,728 (0.24), 26,733 (0.35), 11,787 (0.47); early types 2,734 (0.08), 7,381 (0.13), 18,831 (0.19), 39,684 (0.28)
+   frame proper  , neighbours from the whole catalogue  , u - r shifted by +0.00: overall 0.216; late types 37,596 (0.12), 28,083 (0.25), 33,344 (0.36), 15,593 (0.49); early types 2,002 (0.08), 6,670 (0.14), 18,135 (0.20), 40,128 (0.31)
+   frame proper  , neighbours from the whole catalogue  , u - r shifted by +0.06: overall 0.216; late types 37,165 (0.12), 27,170 (0.26), 31,736 (0.37), 14,448 (0.50); early types 2,282 (0.07), 7,115 (0.13), 19,138 (0.20), 41,821 (0.31)
+   frame proper  , neighbours from the whole catalogue  , u - r shifted by +0.14: overall 0.216; late types 36,628 (0.12), 26,048 (0.26), 29,538 (0.38), 12,924 (0.52); early types 2,607 (0.07), 7,710 (0.13), 20,365 (0.20), 44,178 (0.31)
+   frame proper  , neighbours from the default selection, u - r shifted by +0.00: overall 0.265; late types 50,634 (0.16), 34,099 (0.30), 38,334 (0.42), 17,172 (0.54); early types 2,899 (0.11), 8,878 (0.18), 22,827 (0.25), 47,228 (0.36)
+   frame proper  , neighbours from the default selection, u - r shifted by +0.06: overall 0.264; late types 49,996 (0.17), 32,899 (0.31), 36,372 (0.42), 15,847 (0.55); early types 3,307 (0.11), 9,500 (0.18), 24,109 (0.25), 49,266 (0.36)
+   frame proper  , neighbours from the default selection, u - r shifted by +0.14: overall 0.264; late types 49,174 (0.17), 31,423 (0.32), 33,724 (0.44), 14,113 (0.57); early types 3,821 (0.11), 10,313 (0.18), 25,691 (0.25), 52,043 (0.36)
+   frame comoving, neighbours from the whole catalogue  , u - r shifted by +0.00: overall 0.387; late types 77,677 (0.25), 50,399 (0.45), 53,364 (0.58), 22,041 (0.69); early types 4,529 (0.17), 14,047 (0.28), 34,978 (0.39), 67,646 (0.52)
+   frame comoving, neighbours from the whole catalogue  , u - r shifted by +0.06: overall 0.387; late types 76,730 (0.25), 48,570 (0.46), 50,511 (0.59), 20,268 (0.71); early types 5,144 (0.17), 15,019 (0.28), 36,890 (0.39), 70,522 (0.52)
+   frame comoving, neighbours from the whole catalogue  , u - r shifted by +0.14: overall 0.386; late types 75,536 (0.26), 46,244 (0.47), 46,643 (0.60), 17,935 (0.72); early types 5,898 (0.16), 16,243 (0.28), 39,374 (0.39), 74,471 (0.52)
+   frame comoving, neighbours from the default selection, u - r shifted by +0.00: overall 0.438; late types 94,093 (0.31), 56,225 (0.50), 57,493 (0.63), 23,194 (0.73); early types 5,752 (0.22), 16,768 (0.34), 39,867 (0.45), 73,937 (0.57)
+   frame comoving, neighbours from the default selection, u - r shifted by +0.06: overall 0.438; late types 92,855 (0.31), 54,080 (0.51), 54,295 (0.63), 21,279 (0.74); early types 6,567 (0.21), 17,942 (0.34), 42,076 (0.44), 77,133 (0.57)
+   frame comoving, neighbours from the default selection, u - r shifted by +0.14: overall 0.437; late types 91,278 (0.31), 51,355 (0.52), 49,977 (0.65), 18,775 (0.75); early types 7,594 (0.21), 19,424 (0.33), 44,937 (0.44), 81,497 (0.57)
+   the shift of the rebuilt u - r whose early-type shares of the isolated lenses come nearest the published ones (0.069, 0.240, 0.392, 0.737), frame da, neighbours from the whole catalogue: +0.14 mag, giving 0.066, 0.217, 0.386, 0.755; counts late 25,531, 18,795, 22,556, 10,490, early 1,797, 5,212, 14,163, 32,279
+
+   the KiDS-bright photometric redshifts of 127,026 galaxies with GAMA redshifts 0.1 to 0.5: (z_ph - z)/(1 + z) median -0.0016, half the 16-84 percent width 0.0174, rms 0.0221, beyond 0.06 0.0151, beyond 0.1 0.0036
+
+The share of satellites (G3C, iterative central) among the KiDS-bright lenses inside G09, G12 and G15, all and isolated; frame da, neighbours from the whole catalogue
+   criterion 3 Mpc (Brouwer et al.): 137,079 lenses inside the regions, 0.718 of them with a G3C counterpart; isolated 45,385, 0.661 of them with a counterpart
+      bins of Brouwer et al. (log M* 8.5, 10.3, 10.6, 10.8, 11):
+         8.5-10.3    : 37,473 lenses with a counterpart, satellites 0.288 +- 0.002; isolated share 0.242 +- 0.002; of the 8,358 isolated, satellites 0.212 +- 0.004, in hosts of 3 or more members 0.113 +- 0.003
+         10.3-10.6   : 21,958 lenses with a counterpart, satellites 0.305 +- 0.003; isolated share 0.337 +- 0.003; of the 6,623 isolated, satellites 0.226 +- 0.005, in hosts of 3 or more members 0.133 +- 0.004
+         10.6-10.8   : 19,402 lenses with a counterpart, satellites 0.295 +- 0.003; isolated share 0.392 +- 0.003; of the 6,951 isolated, satellites 0.229 +- 0.005, in hosts of 3 or more members 0.139 +- 0.004
+         10.8-11     : 19,598 lenses with a counterpart, satellites 0.274 +- 0.003; isolated share 0.454 +- 0.003; of the 8,077 isolated, satellites 0.207 +- 0.005, in hosts of 3 or more members 0.134 +- 0.004
+         stars 10-11 : 75,226 lenses with a counterpart, satellites 0.294 +- 0.002; isolated share 0.369 +- 0.002; of the 25,217 isolated, satellites 0.220 +- 0.003, in hosts of 3 or more members 0.134 +- 0.002
+      bins of the model catalogue (log M* 9.5, 10.3, 10.6, 10.8, 11):
+         9.5-10.3    : 29,813 lenses with a counterpart, satellites 0.291 +- 0.003; isolated share 0.262 +- 0.002; of the 7,073 isolated, satellites 0.212 +- 0.005, in hosts of 3 or more members 0.115 +- 0.004
+         10.3-10.6   : 21,958 lenses with a counterpart, satellites 0.305 +- 0.003; isolated share 0.337 +- 0.003; of the 6,623 isolated, satellites 0.226 +- 0.005, in hosts of 3 or more members 0.133 +- 0.004
+         10.6-10.8   : 19,402 lenses with a counterpart, satellites 0.295 +- 0.003; isolated share 0.392 +- 0.003; of the 6,951 isolated, satellites 0.229 +- 0.005, in hosts of 3 or more members 0.139 +- 0.004
+         10.8-11     : 19,598 lenses with a counterpart, satellites 0.274 +- 0.003; isolated share 0.454 +- 0.003; of the 8,077 isolated, satellites 0.207 +- 0.005, in hosts of 3 or more members 0.134 +- 0.004
+         stars 10-11 : 75,226 lenses with a counterpart, satellites 0.294 +- 0.002; isolated share 0.369 +- 0.002; of the 25,217 isolated, satellites 0.220 +- 0.003, in hosts of 3 or more members 0.134 +- 0.002
+   criterion 4 Mpc (Mistele et al.): 164,797 lenses inside the regions, 0.731 of them with a G3C counterpart; isolated 24,717, 0.621 of them with a counterpart
+      bins of the model catalogue (log M* 9.5, 10.39, 10.73, 11.06, 11.48):
+         9.5-10.39   : 35,546 lenses with a counterpart, satellites 0.293 +- 0.002; isolated share 0.076 +- 0.001; of the 2,214 isolated, satellites 0.180 +- 0.008, in hosts of 3 or more members 0.089 +- 0.006
+         10.39-10.73 : 28,577 lenses with a counterpart, satellites 0.302 +- 0.003; isolated share 0.131 +- 0.002; of the 2,985 isolated, satellites 0.192 +- 0.007, in hosts of 3 or more members 0.103 +- 0.006
+         10.73-11.06 : 31,521 lenses with a counterpart, satellites 0.277 +- 0.003; isolated share 0.209 +- 0.002; of the 5,355 isolated, satellites 0.184 +- 0.005, in hosts of 3 or more members 0.111 +- 0.004
+         11.06-11.48 : 16,112 lenses with a counterpart, satellites 0.222 +- 0.003; isolated share 0.306 +- 0.003; of the 4,124 isolated, satellites 0.161 +- 0.006, in hosts of 3 or more members 0.094 +- 0.005
+         stars 10-11 : 75,226 lenses with a counterpart, satellites 0.294 +- 0.002; isolated share 0.142 +- 0.001; of the 8,665 isolated, satellites 0.190 +- 0.004, in hosts of 3 or more members 0.107 +- 0.003
+      bins of Mistele et al. (log Mb of Mistele et al. 9, 10.5, 10.8, 11.1, 11.5):
+         9-10.5      : 40,729 lenses with a counterpart, satellites 0.282 +- 0.002; isolated share 0.068 +- 0.001; of the 2,330 isolated, satellites 0.181 +- 0.008, in hosts of 3 or more members 0.086 +- 0.006
+         10.5-10.8   : 21,149 lenses with a counterpart, satellites 0.289 +- 0.003; isolated share 0.132 +- 0.002; of the 2,211 isolated, satellites 0.173 +- 0.008, in hosts of 3 or more members 0.089 +- 0.006
+         10.8-11.1   : 24,379 lenses with a counterpart, satellites 0.291 +- 0.003; isolated share 0.182 +- 0.002; of the 3,638 isolated, satellites 0.183 +- 0.006, in hosts of 3 or more members 0.104 +- 0.005
+         11.1-11.5   : 24,534 lenses with a counterpart, satellites 0.282 +- 0.003; isolated share 0.223 +- 0.002; of the 4,460 isolated, satellites 0.189 +- 0.006, in hosts of 3 or more members 0.114 +- 0.005
+         stars 10-11 : 75,226 lenses with a counterpart, satellites 0.294 +- 0.002; isolated share 0.142 +- 0.001; of the 8,665 isolated, satellites 0.190 +- 0.004, in hosts of 3 or more members 0.107 +- 0.003
+
+The share of satellites (G3C, iterative central) among the KiDS-bright lenses inside G09, G12 and G15, all and isolated; frame proper, neighbours from the whole catalogue
+   criterion 3 Mpc (Brouwer et al.): 137,079 lenses inside the regions, 0.718 of them with a G3C counterpart; isolated 54,902, 0.664 of them with a counterpart
+      bins of Brouwer et al. (log M* 8.5, 10.3, 10.6, 10.8, 11):
+         8.5-10.3    : 37,473 lenses with a counterpart, satellites 0.288 +- 0.002; isolated share 0.297 +- 0.002; of the 10,245 isolated, satellites 0.220 +- 0.004, in hosts of 3 or more members 0.120 +- 0.003
+         10.3-10.6   : 21,958 lenses with a counterpart, satellites 0.305 +- 0.003; isolated share 0.411 +- 0.003; of the 8,117 isolated, satellites 0.234 +- 0.005, in hosts of 3 or more members 0.142 +- 0.004
+         10.6-10.8   : 19,402 lenses with a counterpart, satellites 0.295 +- 0.003; isolated share 0.475 +- 0.003; of the 8,437 isolated, satellites 0.238 +- 0.005, in hosts of 3 or more members 0.149 +- 0.004
+         10.8-11     : 19,598 lenses with a counterpart, satellites 0.274 +- 0.003; isolated share 0.535 +- 0.003; of the 9,637 isolated, satellites 0.217 +- 0.004, in hosts of 3 or more members 0.145 +- 0.004
+         stars 10-11 : 75,226 lenses with a counterpart, satellites 0.294 +- 0.002; isolated share 0.445 +- 0.002; of the 30,583 isolated, satellites 0.229 +- 0.002, in hosts of 3 or more members 0.143 +- 0.002
+      bins of the model catalogue (log M* 9.5, 10.3, 10.6, 10.8, 11):
+         9.5-10.3    : 29,813 lenses with a counterpart, satellites 0.291 +- 0.003; isolated share 0.322 +- 0.002; of the 8,691 isolated, satellites 0.219 +- 0.004, in hosts of 3 or more members 0.122 +- 0.004
+         10.3-10.6   : 21,958 lenses with a counterpart, satellites 0.305 +- 0.003; isolated share 0.411 +- 0.003; of the 8,117 isolated, satellites 0.234 +- 0.005, in hosts of 3 or more members 0.142 +- 0.004
+         10.6-10.8   : 19,402 lenses with a counterpart, satellites 0.295 +- 0.003; isolated share 0.475 +- 0.003; of the 8,437 isolated, satellites 0.238 +- 0.005, in hosts of 3 or more members 0.149 +- 0.004
+         10.8-11     : 19,598 lenses with a counterpart, satellites 0.274 +- 0.003; isolated share 0.535 +- 0.003; of the 9,637 isolated, satellites 0.217 +- 0.004, in hosts of 3 or more members 0.145 +- 0.004
+         stars 10-11 : 75,226 lenses with a counterpart, satellites 0.294 +- 0.002; isolated share 0.445 +- 0.002; of the 30,583 isolated, satellites 0.229 +- 0.002, in hosts of 3 or more members 0.143 +- 0.002
+   criterion 4 Mpc (Mistele et al.): 164,797 lenses inside the regions, 0.731 of them with a G3C counterpart; isolated 34,745, 0.636 of them with a counterpart
+      bins of the model catalogue (log M* 9.5, 10.39, 10.73, 11.06, 11.48):
+         9.5-10.39   : 35,546 lenses with a counterpart, satellites 0.293 +- 0.002; isolated share 0.114 +- 0.001; of the 3,372 isolated, satellites 0.191 +- 0.007, in hosts of 3 or more members 0.101 +- 0.005
+         10.39-10.73 : 28,577 lenses with a counterpart, satellites 0.302 +- 0.003; isolated share 0.194 +- 0.002; of the 4,523 isolated, satellites 0.205 +- 0.006, in hosts of 3 or more members 0.115 +- 0.005
+         10.73-11.06 : 31,521 lenses with a counterpart, satellites 0.277 +- 0.003; isolated share 0.291 +- 0.002; of the 7,693 isolated, satellites 0.198 +- 0.005, in hosts of 3 or more members 0.124 +- 0.004
+         11.06-11.48 : 16,112 lenses with a counterpart, satellites 0.222 +- 0.003; isolated share 0.401 +- 0.003; of the 5,614 isolated, satellites 0.172 +- 0.005, in hosts of 3 or more members 0.105 +- 0.004
+         stars 10-11 : 75,226 lenses with a counterpart, satellites 0.294 +- 0.002; isolated share 0.206 +- 0.001; of the 12,851 isolated, satellites 0.203 +- 0.004, in hosts of 3 or more members 0.119 +- 0.003
+      bins of Mistele et al. (log Mb of Mistele et al. 9, 10.5, 10.8, 11.1, 11.5):
+         9-10.5      : 40,729 lenses with a counterpart, satellites 0.282 +- 0.002; isolated share 0.102 +- 0.001; of the 3,540 isolated, satellites 0.188 +- 0.007, in hosts of 3 or more members 0.096 +- 0.005
+         10.5-10.8   : 21,149 lenses with a counterpart, satellites 0.289 +- 0.003; isolated share 0.194 +- 0.002; of the 3,285 isolated, satellites 0.189 +- 0.007, in hosts of 3 or more members 0.102 +- 0.005
+         10.8-11.1   : 24,379 lenses with a counterpart, satellites 0.291 +- 0.003; isolated share 0.258 +- 0.002; of the 5,301 isolated, satellites 0.196 +- 0.005, in hosts of 3 or more members 0.114 +- 0.004
+         11.1-11.5   : 24,534 lenses with a counterpart, satellites 0.282 +- 0.003; isolated share 0.308 +- 0.003; of the 6,364 isolated, satellites 0.203 +- 0.005, in hosts of 3 or more members 0.128 +- 0.004
+         stars 10-11 : 75,226 lenses with a counterpart, satellites 0.294 +- 0.002; isolated share 0.206 +- 0.001; of the 12,851 isolated, satellites 0.203 +- 0.004, in hosts of 3 or more members 0.119 +- 0.003
+[38 s]

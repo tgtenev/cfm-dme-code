@@ -1,0 +1,40 @@
+The web when each body's boost ends at its binding radius (web_edges.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; standard halos above 10^13 solar masses, the baryons outside bodies on the linear field; the rule's drive, the drive on the field of gathered mass
+this run: runs/edges/halos/checkpoints
+Model over data is the inverse of the fitted amplitude; chi2 at unit amplitude. Planck 2018 lensing (9 bins), ACT DR6 lensing (10 bins),
+KiDS-1000 shear (225 points, intrinsic alignment off), each at its own fixed point of the ambient field.
+
+  bodies below 10^13 ended at 0.75 binding radii             Planck  1.000 (    9.0)  ACT  0.994 (   13.8)  shear  1.643 (  406.9)
+                                                             ambient field at z = 0, 0.25, 0.5, 1: 0.000014, 0.000018, 0.000020, 0.000020 a_MOND; phantom mass at z = 0, the largest enclosed, 0.360 of the critical density
+  bodies below 10^13 ended at 1 binding radii                Planck  1.002 (    9.0)  ACT  0.997 (   13.8)  shear  1.835 (  493.8)
+                                                             ambient field at z = 0, 0.25, 0.5, 1: 0.000033, 0.000042, 0.000047, 0.000046 a_MOND; phantom mass at z = 0, the largest enclosed, 0.482 of the critical density
+  bodies below 10^13 ended at 1.25 binding radii             Planck  1.006 (    9.2)  ACT  1.002 (   13.9)  shear  2.079 (  631.0)
+                                                             ambient field at z = 0, 0.25, 0.5, 1: 0.000063, 0.000081, 0.000092, 0.000090 a_MOND; phantom mass at z = 0, the largest enclosed, 0.599 of the critical density
+  the same ended at one Lagrangian radius                    Planck  1.000 (    9.0)  ACT  0.995 (   13.8)  shear  1.668 (  416.7)
+  the same ended at 1.5 Lagrangian radii                     Planck  1.005 (    9.2)  ACT  1.001 (   13.9)  shear  1.999 (  582.8)
+  every system a body, ended at 0.75 binding radii           Planck  1.031 (   12.5)  ACT  1.039 (   19.5)  shear  4.058 ( 2572.9)
+  every system a body, ended at 1 binding radii              Planck  1.080 (   25.1)  ACT  1.106 (   44.0)  shear  5.891 ( 5532.8)
+  every system a body, ended at 1.25 binding radii           Planck  1.153 (   58.5)  ACT  1.204 (  105.7)  shear  7.879 ( 9875.0)
+  standard halos for every body                              Planck  0.999 (    8.9)  ACT  0.993 (   13.8)  shear  1.429 (  330.6)
+  the pattern alone, no bodies                               Planck  0.989 (    8.9)  ACT  0.980 (   14.7)  shear  1.289 (  433.9)
+
+check: the binding radius over the Lagrangian radius at redshift 0.2 and an ambient field of 0.0020 a_MOND, by log10 of the halo mass
+    11.0   binding  0.815 Mpc   Lagrangian  0.703 Mpc   ratio  1.16
+    11.5   binding  1.763 Mpc   Lagrangian  1.032 Mpc   ratio  1.71
+    12.0   binding  2.138 Mpc   Lagrangian  1.516 Mpc   ratio  1.41
+    12.5   binding  2.730 Mpc   Lagrangian  2.224 Mpc   ratio  1.23
+    12.8   binding  3.145 Mpc   Lagrangian  2.800 Mpc   ratio  1.12
+    13.0   binding  4.567 Mpc   Lagrangian  3.265 Mpc   ratio  1.40
+    13.5   binding  6.220 Mpc   Lagrangian  4.792 Mpc   ratio  1.30
+    14.0   binding  8.579 Mpc   Lagrangian  7.034 Mpc   ratio  1.22
+  the same at the field of the grid nearest the fixed point at redshift 0.2 (0.000040), 0.000038, and the change of the binding radius from 0.0020
+    11.0   binding  0.774 Mpc   Lagrangian  0.703 Mpc   ratio  1.10   change -0.041 Mpc
+    11.5   binding  1.417 Mpc   Lagrangian  1.032 Mpc   ratio  1.37   change -0.346 Mpc
+    12.0   binding  2.138 Mpc   Lagrangian  1.516 Mpc   ratio  1.41   change +0.000 Mpc
+    12.5   binding  2.730 Mpc   Lagrangian  2.224 Mpc   ratio  1.23   change +0.000 Mpc
+    12.8   binding  3.105 Mpc   Lagrangian  2.800 Mpc   ratio  1.11   change -0.040 Mpc
+    13.0   binding  4.567 Mpc   Lagrangian  3.265 Mpc   ratio  1.40   change +0.000 Mpc
+    13.5   binding  6.220 Mpc   Lagrangian  4.792 Mpc   ratio  1.30   change +0.000 Mpc
+    14.0   binding  8.579 Mpc   Lagrangian  7.034 Mpc   ratio  1.22   change +0.000 Mpc
+   the largest change between 10^11 and 10^13 solar masses: 0.429 Mpc

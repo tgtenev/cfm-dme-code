@@ -1,4 +1,4 @@
-"""The saved ladders of the catalog-distance check (Paper I section 4.2, Paper II section 6.1; the cases are defined in
+"""The saved ladders of the catalog-distance check (Paper I §5.1; the cases are defined in
 catalog_distances_common.py). For one case, the boost law of Paper I, Eq. (8) (code T3 in refit_core.py), at each
 fixed delta, a0 refitted by refit_core.Ladder,
 every galaxy's mass-to-light ratios fitted under 0.10 dex priors, and q profiled (--q fit) or held at 1 (--q 1,

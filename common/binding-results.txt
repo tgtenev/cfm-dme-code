@@ -1,0 +1,23 @@
+The capped pattern of the dark sessile mass near the isolated lenses and on the web
+data folder: data
+H0 = 67.36 km/s/Mpc: H0^2 = 4.765e-36 s^-2; the de Sitter floor: 3.263e-36 s^-2; the baryons at rest in the fabric are bound where |d g / d r| > H^2
+
+1. The field of the dark sessile mass near the lenses: the gradient of its field at 0.3, 1 and 2 Mpc over H(z)^2, and its mean density contrast
+  log M = 10.14: gradient over H^2 at 0.3, 1, 2 Mpc = 0.76, 0.37, 0.18; density contrast of the dark sessile mass within 0.3 Mpc = 4.17
+      the dark sessile mass's excess over the lens's baryons within 0.03, 0.1, 0.3 and 1 Mpc: 0.005, 0.148, 2.903, 66.514; within the binding radius of 1.11 Mpc: 86.05; gradient over H^2 at the binding radius: 0.34
+  log M = 10.57: gradient over H^2 at 0.3, 1, 2 Mpc = 0.82, 0.40, 0.19; density contrast of the dark sessile mass within 0.3 Mpc = 4.59
+      the dark sessile mass's excess over the lens's baryons within 0.03, 0.1, 0.3 and 1 Mpc: 0.002, 0.060, 1.167, 26.725; within the binding radius of 1.58 Mpc: 82.47; gradient over H^2 at the binding radius: 0.26
+  log M = 10.78: gradient over H^2 at 0.3, 1, 2 Mpc = 0.90, 0.43, 0.21; density contrast of the dark sessile mass within 0.3 Mpc = 5.09
+      the dark sessile mass's excess over the lens's baryons within 0.03, 0.1, 0.3 and 1 Mpc: 0.001, 0.040, 0.784, 17.954; within the binding radius of 1.88 Mpc: 84.67; gradient over H^2 at the binding radius: 0.23
+  log M = 10.96: gradient over H^2 at 0.3, 1, 2 Mpc = 1.05, 0.51, 0.24; density contrast of the dark sessile mass within 0.3 Mpc = 6.12
+      the dark sessile mass's excess over the lens's baryons within 0.03, 0.1, 0.3 and 1 Mpc: 0.001, 0.031, 0.605, 13.870; within the binding radius of 2.15 Mpc: 89.96; gradient over H^2 at the binding radius: 0.22
+
+2. The pattern of the dark sessile mass on the web: the share of the mass in regions whose contrast exceeds delta_c = H(z)^2 / (4 pi G rho_m(z)) (trace criterion) or 3 delta_c (largest-component criterion)
+  z      delta_c (trace)   3 delta_c   rms contrast, linear   rms, nonlinear   share of the mass, trace    largest component   (lognormal, linear rms); collapse threshold 1.69
+   0.0      2.12             6.35        2.58                  11.42           0.467                       0.247
+   0.2      1.50             4.51        2.50                  10.49           0.521                       0.306
+   0.5      1.10             3.29        2.40                   9.65           0.562                       0.358
+   1.0      0.85             2.54        2.23                   8.84           0.583                       0.390
+   2.0      0.72             2.16        1.95                   7.73           0.576                       0.385
+  the shares are those of the capped linear pattern, whose rms contrast is the column "linear"; the column "nonlinear" applies the cap's transfer to the nonlinear power and is not used
+  a region above the criterion would hold together as a body does; the web's computations count the collapsed regions, the bound systems, as bodies, so a share at or below the collapsed share is consistent with them, and a share well above it is not

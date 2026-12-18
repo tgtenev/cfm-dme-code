@@ -5,17 +5,17 @@ the external field through the angle-averaged QUMOND field. For each of the 133 
 kinematics, MOND predicts that the Newtonian-inferred dynamical mass-to-light ratio is Y_* B, with Y_* the
 stellar ratio and B the boost of the internal field at the 3D half-mass radius. The script computes B for five
 treatments of the external field, the slope of the predicted ratios against log P, and the likelihood of
-MOND's prediction against flat Newtonian ratios. P is the ambient rescaling factor of Paper II's Section 6.3,
+MOND's prediction against flat Newtonian ratios. P is the ambient rescaling factor of Paper I's §5.4,
 P = nu(Xbar(l_c))/nu_sun, at the adopted floor of the catchment length, 58 pc (58.254 pc).
 
 It supports:
-  Paper I, Table 1 (small systems) and Section 3.7: MOND predicts boosts of 1.02 to 2.13 in the globular
+  Paper I, Table 1 (small systems) and §4.1: MOND predicts boosts of 1.02 to 2.13 in the globular
       clusters (the flat-curve external field below, B from 1.016 to 2.127);
-  Paper II, Section 6.6: the boosts of 1.02 to 2.13 across the 133 rich clusters; the positive log-slope of
+  Paper I §5.4: the boosts of 1.02 to 2.13 across the 133 rich clusters; the positive log-slope of
       +0.09 to +0.27 against log P (the slope fitted to Y_* B, over the five treatments); Delta lnL = 14 for
       flat Newtonian ratios over MOND (14.17, the flat-curve external field).
-The validation lines reproduce, from the figure data of globular-clusters/gc_dynamical.py, the fit of Paper II's
-Section 6.3 and Figure 3b at 58 pc: the slope -0.20 +- 0.08, Delta lnL = 60, Y_* = 1.90 and the line 2.26 P.
+The validation lines reproduce, from the figure data of globular-clusters/gc_dynamical.py, the fit of Paper I's
+§5.4 and Figure 9(b) at 58 pc: the slope -0.20 +- 0.08, Delta lnL = 60, Y_* = 1.90 and the line 2.26 P.
 
 Inputs:
     <data>/baumgardt-gc/combined_table.txt    the globular-cluster database of Baumgardt and Hilker, not

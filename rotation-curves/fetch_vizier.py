@@ -1,6 +1,6 @@
 """Fetch, from VizieR, the heliocentric velocities that the Sesame replies lack, and a second source for the rest: the
-second of the four fetches behind the test of the direction of a new layer (layer_direction_test.py, Paper II
-section 3.1).
+second of the four fetches behind the test of the direction of a new layer (layer_direction_test.py, Paper I
+§5.2).
 
 For every SPARC galaxy, at the position of its Sesame reply (fetch_sesame.py), two cone searches are made on the
 VizieR mirror at the Harvard-Smithsonian Center for Astrophysics:
@@ -11,7 +11,7 @@ VizieR mirror at the Harvard-Smithsonian Center for Astrophysics:
 Each reply is saved as fetched under vizier/ in the data folder, two seconds apart, and vizier-manifest.tsv in the
 data folder lists every request: galaxy, catalog, address, file, bytes, SHA-256 and time of fetch. Nothing is parsed
 here beyond the position in the Sesame reply. The data folder is fetched by the reader with the four fetch scripts,
-and its SHA256SUMS checks a new fetch against the replies of 2026-11-22 that Paper II used.
+and its SHA256SUMS checks a new fetch against the replies of 2026-11-22 that Paper I uses.
 
 Run from the repository root after fetch_sesame.py (about 7 minutes, 195 requests; standard library only):
     python rotation-curves/fetch_vizier.py data/sparc-velocities-2026-11-22

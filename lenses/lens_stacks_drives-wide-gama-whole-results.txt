@@ -1,0 +1,32 @@
+The lens sample wide-gama under the rule of gathered mass (lens_stacks.py, through lens_stacks_drives.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; the drive on the whole field, its median ambient field 0.01 of 1.2e-10 m/s^2; the catalogue of satellites z0.2-L300-N384-s1, its hosts under the same drive (satellite_hosts.py); the baryons round a lens that are not its own on the capped pattern; the loss of the region in the gathered mass alone; a share of the mass round the lens in the law's source inside the edge
+lens_stacks_drives.py: the drive on the whole field; the satellites' hosts under the same drive (catalogues -whole); the catalogues' kept shares match the GAMA shares of photometrically isolated lenses
+   G3C, hosts of 3+ only: kept shares by bin 0.181, 0.334, 0.486, 1; satellite share in the spectroscopic selection: bin 1 0.014 of 55496, bin 2 0.029 of 11928, bin 3 0.062 of 2833, bin 4 0.186 of 43
+   G3C, every satellite: kept shares by bin 0.37, 0.62, 1, 1; satellite share in the spectroscopic selection: bin 1 0.020 of 53062, bin 2 0.038 of 10817, bin 3 0.085 of 1908, bin 4 0.286 of 7
+   the columns "the sample's share" set that share to the one G3C gives the sample itself (gama_spectroscopic_shares.py): hosts of 3+, the sample's share 0.0194, every satellite, sample's share 0.0367
+
+
+The mass of the wide bin from the bins inside 0.3 Mpc with the adopted edge, chi2 by log10 of the mass: 10.55: 20.5, 10.60: 19.7, 10.65: 18.9, 10.70: 18.2, 10.75: 17.7, 10.80: 17.3, 10.85: 17.2, 10.90: 17.3, 10.95: 17.7, 11.00: 18.6, 11.05: 19.8, 11.10: 21.7, 11.15: 24.2
+mass taken: 10^10.85 solar masses
+
+The lenses: baryonic mass and halo mass in solar masses; in physical Mpc at the lens redshift the sphere of the baryons,
+the Lagrangian radius and the median binding radius; and the share of the baryons of the Lagrangian sphere that the lens holds
+   10^10.85  10^12.47   baryons' sphere  1.16   Lagrangian  2.17   binding  1.96   share 0.155
+
+15 points, 8 inside 0.3 Mpc and 7 beyond it. Each cell: chi2 on every point, inside 0.3 Mpc, beyond it,
+and the model over the data beyond 0.3 Mpc with the amplitude fitted there. Columns: the share of the satellites kept.
+edge                                                                                      none                           0.125                            0.18                            0.25           G3C, hosts of 3+ only            G3C, every satellite hosts of 3+, the sample's share every satellite, sample's share
+the binding radius, the adopted edge                                25.8   17.2     8.6  0.849      24.9   17.1     7.9  0.902      25.0   17.1     7.9  0.904      24.8   17.0     7.8  0.914      25.0   17.1     8.0  0.897      24.9   17.0     7.9  0.903      25.0   17.0     8.0  0.896      24.7   16.9     7.7  0.926
+one Lagrangian radius                                               24.7   17.2     7.5  0.850      23.9   17.1     6.9  0.904      23.9   17.1     6.9  0.906      23.8   17.0     6.8  0.917      24.0   17.1     6.9  0.899      23.9   17.0     6.9  0.905      24.0   17.1     7.0  0.898      23.7   17.0     6.7  0.929
+Known answers returned: none 25.8 and 0.849; 0.125 24.9 and 0.902; 0.18 25.0 and 0.904; 0.25 24.8 and 0.914, as lens_stacks.py under DRIVE=whole gives them.
+the standard halo with mean relations                               29.6   19.6    10.0  0.685
+
+A share of the mass round the lens in the law's source, with the adopted edge: the cells as above
+
+
+Dark sessile mass at the density of turnaround round each lens, unboosted, every lens a central: chi2 on every point against
+the published profiles and against those divided by 1.3 beyond 0.3 Mpc, and the model over the published data beyond 0.3 Mpc
+no sphere, the adopted edge                                         25.8      25.4   0.849
+
+the data over the model beyond 0.3 Mpc, the adopted edge, every lens a central: 1.18 +- 0.20

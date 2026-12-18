@@ -2,14 +2,14 @@
 
 Near a body much smaller than the catchment length the axis and the coefficient are those of the ambient field, so
 the body sits in a uniform medium with the coefficient mu along the axis and 1/mu across it, mu = 1/stretch. The
-field equation, div(A grad Phi) = 4 pi G rho with A = mu n n + (1 - n n)/mu (Paper II Eq. (3)), then has the closed
+field equation, div(A grad Phi) = 4 pi G rho with A = mu n n + (1 - n n)/mu (Paper I Eq. (12)), then has the closed
 solution
     Phi = - G M / sqrt(R^2 + z^2 / mu^2),      z along the axis, R across it,
 which this script checks and reads:
   1. the flux of A grad Phi through spheres about the mass is 4 pi G M (Gauss), by quadrature;
   2. the field across the axis is Newton's, and along the axis it is mu times Newton's;
   3. the field lies atan(mu^2 tan(chi)) from the axis at a place chi from it, so it follows the axis.
-Supports Paper II Appendix A.3: where the flux crosses the stored axis at chi = 45 degrees at a stretch of 10
+Supports Paper I Appendix A.2: where the flux crosses the stored axis at chi = 45 degrees at a stretch of 10
 (mu = 0.1), the potential gradient lies 0.6 degrees from the axis (0.573 in part 3).
 
 Inputs: none. Output: kinetics/uniform_axis_point_mass-results.txt.

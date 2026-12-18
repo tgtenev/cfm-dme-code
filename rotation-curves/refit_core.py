@@ -1,14 +1,14 @@
 """Core of the AQUAL refits: the SPARC data and the fit machinery of two_constant_fit.pl in numpy, with the full AQUAL
 solution entered through the departure Gamma tabulated by aqual-refit-solve.py. A library: it prints nothing.
 
-The machinery is that of two_constant_fit.pl, the fits of Paper I, Sect. 4.1 and 4.2:
+The machinery is that of two_constant_fit.pl, the fits of Paper I §5.1 and Appendix B.1:
   - sample: SPARC galaxies with quality flag not 3, inclination at least 30 degrees and at least 3 points (153
     galaxies, 3,168 points); a point enters a galaxy's chi^2 only while its baryonic acceleration is positive;
-  - chi^2 = sum w (V_obs - q V_pred)^2, w = 1/(eV^2 + (0.05 V_obs)^2), V_pred = sqrt(g_pred R) (Paper I, Eq. (14));
+  - chi^2 = sum w (V_obs - q V_pred)^2, w = 1/(eV^2 + (0.05 V_obs)^2), V_pred = sqrt(g_pred R) (Paper I, Eq. (B1));
   - the disk ratio, and the bulge ratio of each galaxy with a bulge, free in the box 0.03 to 10, with lognormal
     priors of 0.10 dex about 0.5 and 0.7 (Li et al. 2018), centres that set_ml_centres can move;
   - q = sqrt(f) sin(i)/sin(i_c), f = D/D_cat, profiled exactly at every trial ratio under the prior of Paper I,
-    Eq. (15), P(q) = min over i of [((f-1)/sig_f)^2 + ((i-i_c)/sig_i)^2], sig_f = max(e_D/D, 0.02),
+    Eq. (B2), P(q) = min over i of [((f-1)/sig_f)^2 + ((i-i_c)/sig_i)^2], sig_f = max(e_D/D, 0.02),
     sig_i = max(e_Inc, 0.5 deg), on q bounds from f in 1 +/- 4 sig_f and i in i_c +/- 4 sig_i; P is tabulated per
     galaxy (2,001 nodes, each the golden-section minimum over i, 60 steps, as in two_constant_fit.pl);
   - every galaxy converged: a coarse grid over the whole box (51 nodes for one ratio, 21 x 21 for two, as in
@@ -50,7 +50,7 @@ LGY0, LGYB0 = math.log10(0.5), math.log10(0.7)
 PRIOR = 0.10
 # The centres of the mass-to-light priors in the objective, and the ratios of the noiseless mocks, in log10. The tables
 # of Gamma and their corrections stay referred to LGY0 and LGYB0; set_ml_centres moves only the centres, a test of the
-# stellar normalization (Paper II, Sect. 6.1).
+# stellar normalization (Paper I §5.1).
 PRIOR_CD, PRIOR_CB = LGY0, LGYB0
 
 
@@ -149,7 +149,7 @@ def read_table1(path):
 
 
 def read_rotmod(rotdir, T1):
-    """The sample of Paper I, Sect. 4.1: rotmod files of galaxies in Table 1 with Q != 3 and inclination >= 30, >= 3 points."""
+    """The sample of Paper I §5.1: rotmod files of galaxies in Table 1 with Q != 3 and inclination >= 30, >= 3 points."""
     gals = {}
     for fn in sorted(os.listdir(rotdir)):
         if not fn.endswith("_rotmod.dat"):

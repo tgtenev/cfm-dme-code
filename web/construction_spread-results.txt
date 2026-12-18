@@ -1,0 +1,24 @@
+The constructions of the halo model and the spread of the ambient fields under each drive (construction_spread.py)
+The cost of the bodies below 10^13 solar masses, ended at one binding radius, against standard halos on every body, as the
+KiDS-1000 shear's chi2 on 225 points at the Planck amplitude and at the best amplitude (computed exactly), each reading at
+its own fixed point of the ambient field, with the baryons outside bodies on the linear field.
+
+the drive on the whole field: run edges-whole-field
+   construction                                                     bodies  standard    cost     bodies  standard   cost   best amplitude of the bodies
+                                                                    at the Planck amplitude       at the best amplitude   
+   the default construction                                          383.2     330.6    52.7      278.7     273.8    4.9   0.632
+   the ratio to the standard halo model's power                      358.0     317.2    40.8      276.7     273.5    3.2   0.662
+   the direct halo model at 200 times the mean density               322.6     301.6    21.0      275.5     273.8    1.8   0.720
+   the spread of the ambient fields, added to the default            418.0     383.2    34.7      281.3     278.7    2.5
+
+the rule's drive, on the grid extended to 1e-5 a_MOND: run edges-constructions
+   construction                                                     bodies  standard    cost     bodies  standard   cost   best amplitude of the bodies
+                                                                    at the Planck amplitude       at the best amplitude   
+   the default construction                                          493.8     330.6   163.3      288.0     273.8   14.2   0.547
+   the ratio to the standard halo model's power                      446.0     317.2   128.9      284.0     273.5   10.5   0.578
+   the direct halo model at 200 times the mean density               369.7     301.6    68.1      280.0     273.8    6.3   0.650
+   the spread of the ambient fields, added to the default            493.9     493.8     0.0      288.0     288.0    0.0
+
+Paper II's Appendix A against these rows, at the precision it gives (a check of the transcription, no independent known answer):
+  the drive on the whole field: the costs 53, 41 and 21, or 4.9, 3.2 and 1.8 with the amplitude fitted; the spread adds 35, or 2.5: yes
+  the rule's drive: the costs 163, 129 and 68, between 6.3 and 14.2 with the amplitude fitted; the spread leaves the cost unchanged: yes

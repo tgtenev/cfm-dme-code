@@ -1,4 +1,4 @@
-"""The globular-cluster test of Paper II section 6.3 on dynamical data: Newton, which the scale-selective coupling
+"""The globular-cluster test of Paper I §5.4 on dynamical data: Newton, which the scale-selective coupling
 gives a cluster smaller than the catchment length, against ambient rescaling, the isotropic form of the
 ambient-stretch coupling.
 
@@ -12,7 +12,7 @@ value times
 where Xbar is the total field at the catchment length l_c from the cluster's own catalog mass and a Milky Way point
 mass of 6.5e10 solar masses, on MOND's simple function nu(X) = 1 + 1/X at a0 = 1.2e-10 m/s^2, and nu_sun is the
 same quantity at 8.2 kpc. Single values are quoted at the floor of the catchment length, l_c = 58.254 pc at
-H0 = 67.4 km/s/Mpc (Paper II section 4.1), and ranges over the window of 58.254 to 200 pc. Two more lengths inside
+H0 = 67.4 km/s/Mpc (Paper I §4.1), and ranges over the window of 58.254 to 200 pc. Two more lengths inside
 Paper I's window of 30 to 200 pc, 49 and 90 pc, are run as well. P rises with l_c for every cluster, so the floor
 is the conservative end for rescaling.
 
@@ -26,20 +26,20 @@ Parts
   B. NGC 2419, whose profile is Newtonian-shaped under both accounts, since rescaling multiplies the whole cluster
      by one factor. Its normalization is tested with a per-star Jeans fit.
   C. The clusters whose catalog masses rest on rich kinematics (N_PM > 0 or N_RV >= 50, with a nonzero quoted
-     error): the correlation of their dynamical mass-to-light ratios with P, which criterion F-II.4 of Paper II
+     error): the correlation of their dynamical mass-to-light ratios with P, which criterion F-I.9 of Paper I
      names, with errors raised to the sampling floor sqrt(2/N). NGC 2419 enters with its Jeans ratio from Part B.
      P tracks galactocentric radius almost exactly, so the sensitivity runs let the stellar ratio itself vary with
      radius (a free or bounded power law, a cubic), add population covariates, and change the definition of rich
      kinematics.
   D. The clusters that carry no dynamical evidence and are not counted.
 
-Supports Paper II section 6.3, Figure 3 and Tables 2 and 4: P varies by factors of 3.2 to 6.2 across the 133
+Supports Paper I §5.4, Figure 9 and Tables 2 and 4: P varies by factors of 3.2 to 6.2 across the 133
 clusters with rich kinematics; slope -0.20 +- 0.08 against +1; Delta lnL of 60 to 72 over the window at a fitted
 stellar value of 1.90, and 11 to 18 beyond 8 kpc; 13 to 15 with a free radial power law; the fivefold fall of the
 stellar ratio that rescaling needs; median 694 velocities and proper motions per cluster; the 21 sparse remote
 clusters, of which five show dispersions 2.0 to 3.7 times their star-count models, and their lean of 1.2 to 3.6
 toward rescaling that binaries of up to 1 km/s reverse; NGC 2419's Jeans ratio of 2.15 and the stellar ratio of
-0.5 to 1.4 that rescaling would need; and the lines of Figure 3 (2.16 for 25 inner clusters, their median P of
+0.5 to 1.4 that rescaling would need; and the lines of Figure 9 (2.16 for 25 inner clusters, their median P of
 0.69, 3.15 P, 1.8 P, 1.90 and 2.26 P). The database's dispersion table lists Sagittarius II as "Sgr 2".
 
 Inputs (fetched by the reader, not redistributed): data/baumgardt-gc/combined_table.txt and
@@ -47,7 +47,7 @@ data/baumgardt-gc/pages/ (veldis.html, rvfit/*.pdf, rv/ngc2419.txt). The figure 
 parser are imported from globular-clusters/figread.py. NGC 2419's photometry is typed in from Ibata et al. 2011,
 Table 2.
 Outputs: globular-clusters/gc_dynamical-results.txt (deposited); globular-clusters/gc_dynamical-figdata.tsv, the
-data of Paper II's Figure 3 and the input of mond-classes/mond_gc.py; and globular-clusters/gc_dynamical-rich-sample.tsv,
+data of Paper I's Figure 9 and the input of mond-classes/mond_gc.py; and globular-clusters/gc_dynamical-rich-sample.tsv,
 the input of globular-clusters/gc_radial_trends.py. The last two copy values of the database and are not deposited.
 Run from the repository root (three to six minutes; needs numpy):
     python globular-clusters/gc_dynamical.py
@@ -62,7 +62,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 TABLE = os.path.join(ROOT, "data", "baumgardt-gc", "combined_table.txt")
 INP = os.path.join(ROOT, "data", "baumgardt-gc", "pages")
-FLOOR = 58.254                     # pc, the floor of the catchment length at H0 = 67.4 km/s/Mpc (Paper II section 4.1)
+FLOOR = 58.254                     # pc, the floor of the catchment length at H0 = 67.4 km/s/Mpc (Paper I §4.1)
 OUT = os.path.join(HERE, "gc_dynamical-results.txt")
 FIGDATA = os.path.join(HERE, "gc_dynamical-figdata.tsv")
 RICH_SAMPLE = os.path.join(HERE, "gc_dynamical-rich-sample.tsv")
@@ -85,7 +85,7 @@ def out(s=""):
 # 0. Conventions
 # =============================================================================================
 # Eq. (1): the cluster's own field at the catchment length and the Milky Way's point-mass field, on MOND's simple
-# function nu = 1 + 1/X of the total field X at a0 = 1.2e-10 m/s^2 (Paper II section 6.3)
+# function nu = 1 + 1/X of the total field X at a0 = 1.2e-10 m/s^2 (Paper I §5.4)
 G = 6.674e-11
 A0 = 1.2e-10
 MSUN = 1.989e30
@@ -177,7 +177,7 @@ PBASE = {lc: float(np.median([r["P"][lc] for r in base])) for lc in LCS}
 YLC = {lc: YBASE / PBASE[lc] for lc in LCS}           # the population value under rescaling, anchored
 PBASE_A = float(np.median([r["PA"] for r in base]))
 YLC_A = YBASE / PBASE_A
-YPAPER = 1.8                                          # the stellar value of the dotted line of Paper II's Figure 3(a)
+YPAPER = 1.8                                          # the stellar value of the dotted line of Paper I's Figure 9(a)
 
 remote = sorted([r for r in good if r["gN0"] < 1 and r["xe"] < 1], key=lambda r: r["rgc"])
 remote_names = [r["name"] for r in remote]
@@ -187,7 +187,7 @@ out("=" * 108)
 out("Catalog: data/baumgardt-gc/combined_table.txt (%d rows, %d usable). Dispersions and N-body curves:" % (len(rows), len(good)))
 out("data/baumgardt-gc/pages/ (fetched 2026-10-10). Delta lnL = lnL(Newton) - lnL(ambient rescaling);")
 out("positive favors Newton, that is the scale-selective coupling. Ambient rescaling is the isotropic form of the")
-out("ambient-stretch coupling of Paper II section 6.3.")
+out("ambient-stretch coupling of Paper I, section 5.4.")
 out()
 out("0. CONVENTIONS")
 out("-" * 108)
@@ -197,7 +197,7 @@ out("Median P over the baseline: %s. The baseline's inner clusters sit at P of %
     ", ".join("%.4f at %g pc" % (PBASE[lc], lc) for lc in LCS), min(r["P"][49.0] for r in base), max(r["P"][49.0] for r in base)))
 out("their ambient field exceeds the solar one. Anchored on the baseline, the population value under rescaling")
 out("is Y_LC = Y_base / median P = %s." % ", ".join("%.3f at %g pc" % (YLC[lc], lc) for lc in LCS))
-out("A second anchoring takes the stellar value 1.8 for both accounts, as Paper II's Figure 3(a) draws it: Newton")
+out("A second anchoring takes the stellar value 1.8 for both accounts, as Paper I's Figure 9(a) draws it: Newton")
 out("flat at 1.8, rescaling 1.8 P.")
 out("Remote set (internal and Galactic fields below a0): %d clusters." % len(remote))
 hiP = [r for r in remote if r["P"][49.0] > 3.5]
@@ -209,6 +209,51 @@ for lc in LCS:
     out("    l_c %3g pc: remote %.2f to %.2f; rich %.2f to %.2f, a factor %.2f" % (
         lc, min(r["P"][lc] for r in hiP), max(r["P"][lc] for r in hiP), min(r["P"][lc] for r in richP),
         max(r["P"][lc] for r in richP), max(r["P"][lc] for r in richP) / min(r["P"][lc] for r in richP)))
+out()
+
+
+# Eq. (1) with the law's own function, Paper I's Eq. (8), at a free volume of 0.19 and a scale of 0.976e-10 m/s^2,
+# in place of MOND's simple function at 1.2e-10 m/s^2: the same Newtonian fields, the total field solving
+# X / nu(X) = y in units of the law's scale (Paper I, Sect. 5.4)
+DLAW, A0LAW = 0.19, 0.976e-10
+LLAW = math.log1p(DLAW)
+
+
+def nu_law(X):
+    return 1.0 + DLAW / math.expm1(min(LLAW * X, 700.0))
+
+
+def total_law(y):
+    lo, hi = -40.0, 12.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        X = math.exp(mid)
+        if X / nu_law(X) > y:
+            hi = mid
+        else:
+            lo = mid
+    return math.exp(0.5 * (lo + hi))
+
+
+NUSUN_LAW = nu_law(total_law(YSUN * A0 / A0LAW))
+
+
+def P_lc_law(mass, rgc, lc):
+    yamb = G * MB / ((rgc * 1e3 * PC) ** 2) / A0LAW
+    yown = G * mass * MSUN / ((lc * PC) ** 2) / A0LAW
+    return nu_law(total_law(yown + yamb)) / NUSUN_LAW
+
+
+out("The boost P with the law's own function, Eq. (8) of Paper I at a free volume of 0.19 and a scale of 0.976e-10 m/s^2,")
+out("in place of MOND's simple function (nu_sun %.4f against %.4f): the same ranges, and the largest shift of P over" % (NUSUN_LAW, NUSUN))
+out("the remote and the rich clusters, P on Eq. (8) over P on the simple function, minus one:")
+for lc in LCS:
+    pl_hi = [P_lc_law(r["mass"], r["rgc"], lc) for r in hiP]
+    pl_rich = [P_lc_law(r["mass"], r["rgc"], lc) for r in richP]
+    shift = [P_lc_law(r["mass"], r["rgc"], lc) / r["P"][lc] - 1.0 for r in hiP + richP]
+    out("    l_c %3g pc: remote %.2f to %.2f; rich %.2f to %.2f, a factor %.2f; shift %+.1f to %+.1f percent" % (
+        lc, min(pl_hi), max(pl_hi), min(pl_rich), max(pl_rich), max(pl_rich) / min(pl_rich),
+        100 * min(shift), 100 * max(shift)))
 out()
 
 # ---------------------------------------------------------------- dispersion bins and model curves
@@ -549,7 +594,7 @@ out("        anchored %+7.2f; fitted %+7.2f (rescaling Y %.2f)" % (s_fa, lN_ - l
 out()
 
 # the correlation with P within the remote clusters: log10 Y_kin = a + b log10 P, intrinsic scatter s
-out("A6. The correlation with P (criterion F-II.4) within the remote clusters with dispersions (without NGC 2419):")
+out("A6. The correlation with P (criterion F-I.9) within the remote clusters with dispersions (without NGC 2419):")
 out("    log Y_kin = a + b log P, with the intrinsic scatter s and the intercept a fitted. b = 0 is Newton and b = 1")
 out("    rescaling. Each cluster enters through its likelihood in k, smoothed by the scatter. Spearman's rho is over")
 out("    the best-fitting Y_kin.")
@@ -832,7 +877,7 @@ out()
 # =============================================================================================
 # C. Clusters whose catalog masses rest on rich kinematics: the correlation of dynamical masses with P
 # =============================================================================================
-out("C. THE CLUSTERS WITH RICH KINEMATICS: THE CORRELATION OF DYNAMICAL MASSES WITH P (CRITERION F-II.4)")
+out("C. THE CLUSTERS WITH RICH KINEMATICS: THE CORRELATION OF DYNAMICAL MASSES WITH P (CRITERION F-I.9)")
 out("-" * 108)
 out("Sample: N_PM > 0 or N_RV >= 50 ('kinematically rich'), with a nonzero quoted error (luminosity-based masses")
 out("carry none). For these clusters the database's model reproduces the measured dispersions, so the catalog ratio")

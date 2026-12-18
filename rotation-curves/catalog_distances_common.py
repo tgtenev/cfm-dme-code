@@ -1,8 +1,8 @@
-"""Common code for the catalog-distance check of the two-constant fit (Paper I section 4.2, Paper II section 6.1).
+"""Common code for the catalog-distance check of the two-constant fit (Paper I §5.1).
 
 The boost law of Paper I, Eq. (8) (code T3 in refit_core.py), is fitted at fixed free volumes delta, with the scale a0
 refitted at each by the ladder of refit_core.Ladder and every galaxy's mass-to-light ratios fitted under the 0.10 dex
-priors of the sample of Paper I section 4.1 (153 galaxies, 3,168 points). A case is one input, one model and one
+priors of the sample of Paper I §5.1 (153 galaxies, 3,168 points). A case is one input, one model and one
 treatment of the distances and inclinations, tagged <input>-<model>-q<q>:
   input  'sparc', SPARC's tabulated Newtonian field, or 'model', the model's own Newtonian field of disks with
          thickness;
@@ -38,7 +38,7 @@ UPSVAR = ([os.path.join(HERE, f"aqual-refit-upsvar-{k}.csv") for k in (0, 1)]
 
 C_LIGHT = 2.99792458e8
 MPC = 3.0856775814913673e22
-OMEGA_L = 0.6847                 # Planck 2018, the value that Paper II section 2 adopts for H_dS
+OMEGA_L = 0.6847                 # Planck 2018, the value that Paper I §3.2 adopts for H_dS
 SQ_OL = math.sqrt(OMEGA_L)
 
 
@@ -73,7 +73,7 @@ def ctx(inp, full, delta):
 
 def kappa(a0, delta, H0, dS=False):
     """(c H0/a0) ln(1 + delta); with dS, sqrt(Omega_L) times it, D ln(1 + delta) with the divisor D = c H_dS/a0. That
-    is the counting factor kappa that the pair (delta, a0) implies (Paper II Eq. (2)), which the scale relation of the
+    is the counting factor kappa that the pair (delta, a0) implies (Paper I Eq. (10)), which the scale relation of the
     constrained fit sets to 1."""
     k = C_LIGHT * H0 * 1e3 / MPC / a0 * math.log1p(delta)
     return k * SQ_OL if dS else k

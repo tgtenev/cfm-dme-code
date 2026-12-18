@@ -5,14 +5,14 @@
    stretched by l the literal analog weights the flux by 1/l^2 rather than by 1/l.
 2. The gradient-stiffness channel: the static equation of a gradient energy of the volumetric strain, written for the
    total strain and for the in-plane displacement alone, is a flux law, lap[div(chi grad e)] = 0, for that strain.
-3. The reweighted constraints at linear order, in any geometry and for moving sources: with Paper II's phantom density
+3. The reweighted constraints at linear order, in any geometry and for moving sources: with Paper I's phantom density
    in the Hamiltonian constraint the curvature potential equals the lapse potential for any conductivity, and with
    the polarization current in the momentum constraint the pair holds for any motion and any time dependence of the
    conductivity.
 
-Supports Paper II section 3.3 (part 1: the bend realizes the spatial metric about a spherical body; part 3: the
-longitudinal momentum constraint), section 7.3 (part 2: the in-plane dilatation through a gradient stiffness, open
-item 1) and Appendix A.4 (part 3: Psi = Phi on each slice, the polarization current -dP/dt).
+Supports Paper I §3.4 (part 1: the bend realizes the spatial metric about a spherical body; part 3: the
+longitudinal momentum constraint), §6.2 (part 2: the in-plane dilatation through a gradient stiffness, the third open
+derivation) and Appendix A.3 (part 3: Psi = Phi on each slice, the polarization current -dP/dt).
 
 Inputs: none. Output: field/bending_checks-results.txt. Needs sympy.
 Run from the repository root (a few seconds; the script writes its output itself):
@@ -85,7 +85,7 @@ say("    in spherical symmetry, bounded at infinity, that is r^2 chi e' = consta
 
 # 3. the reweighted constraints at linear order about flat space, Newtonian gauge, c = 1.
 #     Lapse potential Phi from Paper I's Eq. (6), d_i(C^ij d_j Phi) = 4 pi G rho_hat, with any symmetric C^ij(t, x).
-#     Paper II's Eq. (6): 4 pi G rho_ph = d_i[(delta^ij - C^ij) d_j Phi], i.e. rho_ph = div P with P = (delta - C) grad Phi/(4 pi G).
+#     Paper I's Eq. (14): 4 pi G rho_ph = d_i[(delta^ij - C^ij) d_j Phi], i.e. rho_ph = div P with P = (delta - C) grad Phi/(4 pi G).
 #     Reweighted Hamiltonian constraint: lap Psi = 4 pi G (rho_hat + rho_ph).
 #     Momentum constraint, longitudinal part: d_i dPsi/dt = -4 pi G (J + J_ph)_i, with the polarization current J_ph = -dP/dt.
 say("3. the reweighted constraints in any geometry and for moving sources, at linear order")

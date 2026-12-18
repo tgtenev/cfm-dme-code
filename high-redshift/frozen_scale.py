@@ -2,7 +2,7 @@ r"""The test of the frozen scale on the RC100 disks at redshift 0.6 to 2.5: a sc
 against the frozen one, with a common shift of the baryonic masses.
 
 RESULTS SUPPORTED
-  Paper I, Sect. 4.3 and Table 2. With RC100's decomposition and the masses as given, a scale that tracks the
+  Paper I §5.3. With RC100's decomposition and the masses as given, a scale that tracks the
   expansion rate (n = 1) gives chi2 413 against 156 for the frozen scale, and the two other decompositions disfavor it
   by 47 and 64; the cost is 252 in the 67 disks beyond z = 1.2 against 4 in the 33 below. With the masses as given the
   index is 0.03 (bootstrap -0.08 to 0.14); with both parameters free the fit takes n = -0.80 and a shift of 0.07 dex,

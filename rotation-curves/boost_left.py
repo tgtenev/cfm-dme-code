@@ -1,4 +1,4 @@
-"""The boost that a trailing arrangement of stored axes leaves at a galaxy's data radii (Paper II, section 3.1).
+"""The boost that a trailing arrangement of stored axes leaves at a galaxy's data radii (Paper I §5.2).
 
 The model is a sphere. Its baryons are laid in shells so that the Newtonian field at each data radius equals the
 galaxy's tabulated baryonic field there, M(<r) = g_bar r^2 / G, rising as r^3 inside the innermost radius and constant

@@ -2,29 +2,29 @@
 and the trail of the stored axes behind a moving galaxy.
 
 A smoothing lays its domain's layer across the field and removes its excess, and a roughening adds the free volume
-delta to the excess of a layered domain. By the identification of Paper II's section 4.1, a domain holds no lasting
+delta to the excess of a layered domain. By the identification of Paper I's §4.1, a domain holds no lasting
 excess until a smoothing has laid its layer. Averaged over the domains of a region, with p the share of domains that
 hold a layer and m the mean excess over all domains,
 
     dp/dt = G (1 - p),        dm/dt = delta U p - G m,
 
 with G = phi Gamma and U = (1 - phi) Gamma the rates of smoothing and roughening per domain, phi the guided share and
-Gamma the total renewal rate. With p = 1 this is Paper II's Eq. (8). Time is counted in renewal events of a domain,
-1/Gamma, which spans 190 to 650 yr in the tightened kinetic window of Paper II's section 4.1.
+Gamma the total renewal rate. With p = 1 this is Paper I's Eq. (16). Time is counted in renewal events of a domain,
+1/Gamma, which spans 190 to 650 yr in the tightened kinetic window of Paper I's §4.1.
 
 Part 1. The interval between two smoothings of a domain, at the crossover (boost 2) and at a boost of 28.
-        Supports Paper II section 3.1: 1,200 to 4,100 yr and 2.7e4 to 9.3e4 yr.
+        Supports Paper I §5.2: 1,200 to 4,100 yr and 2.7e4 to 9.3e4 yr.
 Part 2. The time for the stretch to rise to 50 and 90 percent of its steady value in unlayered fabric about an isolated
         galaxy of 10^10.57 solar masses, with the share p growing from zero and with every domain layered from the
-        start. Supports Paper II section 4.1: 1.0 to 3.6e4 yr at 20 kpc and 1.1 to 3.8e6 yr at 1 Mpc, and the boost
-        of 28 at 200 kpc of section 3.1.
+        start. Supports Paper I §4.1 and Table 2: 1.1 to 3.7e4 yr at 20 kpc and 1.1 to 3.8e6 yr at 1 Mpc, and the
+        boost of 28 at 190 kpc of §5.2.
 Part 3. The trail of the stored axes behind the same galaxy moving at 300 km/s when each new layer is laid across the
-        transmitted flux: Delta = 2 v T, with T the interval between smoothings (Paper II section 3.1 and Appendix
-        A.3, before the factor of 0.85 to 0.92 of kinetics/steady_dipole.py). Supports Paper II section 3.1: at most
+        transmitted flux: Delta = 2 v T, with T the interval between smoothings (Paper I §5.2 and Appendix
+        A.2, before the factor of 0.85 to 0.92 of kinetics/steady_dipole.py). Supports Paper I §5.2: at most
         0.03 percent of the radius between 100 kpc and 1 Mpc.
 
-The law is Paper II's Eq. (2) at the fiducial free volume of 0.19, with its scale a0 = c H_dS ln(1 + delta) =
-0.9426e-10 m/s^2 at H0 = 67.4 km/s/Mpc.
+The law is Paper I's Eq. (8) at the working pair, a free volume of 0.19 with a scale of 0.976e-10 m/s^2, between the
+constrained fits at the two Hubble constants.
 
 Inputs: none. Output: kinetics/stored_axis_kinetics-results.txt.
 Run from the repository root (a few seconds):
@@ -41,7 +41,7 @@ MPC = 3.0856775814913673e22
 KPC = MPC / 1.0e3
 YR = 3.15576e7
 PC_PER_YR_KMS = 977792.2           # 1 pc/yr in km/s
-A0 = 0.9426e-10                    # m/s^2, the law's scale at the fiducial free volume
+A0 = 0.976e-10                     # m/s^2, the working pair's scale
 LOGM = 10.57                       # log10 of the galaxy's baryonic mass in solar masses
 GM = G_N * 10.0 ** LOGM * MSUN
 V_LENS = 300.0                     # km/s, the galaxy's speed through the fabric in Part 3
@@ -53,7 +53,7 @@ def phi_of(x):
 
 
 def nu_law(x):
-    """The boost at the total field x, Paper II Eq. (2)."""
+    """The boost at the total field x, Paper I Eq. (8)."""
     return 1.0 + DELTA / math.expm1(LAM * x)
 
 

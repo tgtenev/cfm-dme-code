@@ -1,6 +1,6 @@
 """Direct AQUAL solutions that the constrained fit (constrained_fit.py) needs beyond those of aqual-refit-solve.py:
 MOND's simple and standard functions on the full field solution, and the exact re-solve at the optima of the
-constrained fit and of its competitors on the full field solution. They support Paper I §4.2 and Paper II §6.1.
+constrained fit and of its competitors on the full field solution. They support Paper I §5.1.
 
 The machinery is that of aqual-refit-solve.py and aqual_law.py in this folder (the disk solver of aqual-disk-solver.py
 and its galaxy models), imported unchanged. Only the two laws are new, written by the same interface (nu(y), mu(x)

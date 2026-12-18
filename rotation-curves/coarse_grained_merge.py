@@ -7,7 +7,7 @@ the same cubic to the outermost nodes of the grid. Gamma_plain is the plain AQUA
 -1.csv. Writes galaxy, R and the forty G_T3_ columns (T3: the boost law of Paper I, Eq. (8)), and prints how well the
 merged table reproduces the computed nodes.
 
-Supports Paper II, Sect. 6.1, through the two-constant fit coarse-grained at 100 pc (coarse_grained_fit.py, tag
+Supports Paper I §5.1, through the two-constant fit coarse-grained at 100 pc (coarse_grained_fit.py, tag
 B100-T3). The merged table is not deposited: it is rebuilt in seconds. Command, from the repository root:
     python rotation-curves/coarse_grained_merge.py --in rotation-curves/coarse-gamma-B100-T3r-0.csv,rotation-curves/coarse-gamma-B100-T3r-1.csv --out rotation-curves/coarse-gamma-B100-T3-merged.csv
 """

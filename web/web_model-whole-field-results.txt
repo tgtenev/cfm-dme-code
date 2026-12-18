@@ -1,0 +1,19 @@
+The web with the bodies below 10^13 solar masses ended at their binding radii and the systems above it with their dark mass (web_model.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; every body below 10^13 solar masses ended at its binding radius, as in the run edges-whole-field; the baryons outside bodies on the capped pattern of the dark sessile mass
+the unboosted mass of a system: 7.6 times the system's baryons, the proportion fitted to the groups and clusters, in the standard halo's shape
+the source of a system's boost: the baryons, hot gas included, in excess of the cosmic proportion to the system's dark mass at each radius
+the run that supplies the bodies below the threshold: runs/edges-whole-field/halos/checkpoints
+this run: runs/web-model-whole-field/halos/checkpoints
+Model over data is the inverse of the fitted amplitude; chi2 at unit amplitude. Planck 2018 lensing (9 bins), ACT DR6 lensing (10 bins),
+KiDS-1000 shear (225 points, intrinsic alignment off), each at its own fixed point of the ambient field.
+
+  the run edges-whole-field, standard halos above the threshold Planck  1.000 (    9.0)  ACT  0.994 (   13.8)  shear  1.587 (  383.2)
+  no boost in the system                                     Planck  0.998 (    8.9)  ACT  0.992 (   13.8)  shear  1.456 (  336.5)
+                                                             ambient field at z = 0.25 0.0100 a_MOND; phantom mass at z = 0, the largest enclosed, 0.255 of the critical density; shear chi2 less that of the run edges-whole-field -46.7
+  the excess boosted, the drive on the whole field           Planck  0.998 (    8.9)  ACT  0.992 (   13.8)  shear  1.456 (  336.5)
+                                                             ambient field at z = 0.25 0.0100 a_MOND; phantom mass at z = 0, the largest enclosed, 0.255 of the critical density; shear chi2 less that of the run edges-whole-field -46.7
+  the excess boosted, the rule's drive                       Planck  0.998 (    8.9)  ACT  0.992 (   13.8)  shear  1.456 (  336.5)
+                                                             ambient field at z = 0.25 0.0100 a_MOND; phantom mass at z = 0, the largest enclosed, 0.255 of the critical density; shear chi2 less that of the run edges-whole-field -46.7
+  standard halos for every body                              Planck  0.999 (    8.9)  ACT  0.993 (   13.8)  shear  1.424 (  329.0)
+  the pattern alone, no bodies                               Planck  0.989 (    8.9)  ACT  0.980 (   14.7)  shear  1.303 (  438.5)

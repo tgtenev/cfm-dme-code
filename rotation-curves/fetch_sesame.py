@@ -1,5 +1,5 @@
 """Fetch the position and the heliocentric velocity of every SPARC galaxy from the Sesame name resolver, the first of
-the four fetches behind the test of the direction of a new layer (layer_direction_test.py, Paper II section 3.1).
+the four fetches behind the test of the direction of a new layer (layer_direction_test.py, Paper I §5.2).
 
 The resolver is the one of the VizieR mirror at the Harvard-Smithsonian Center for Astrophysics, which answers from
 the SIMBAD database mirrored there and falls back to NED and VizieR. The CDS hosts in Strasbourg did not answer on
@@ -12,7 +12,7 @@ sesame-manifest.tsv in the data folder lists every request: galaxy, try, query, 
 of fetch. Nothing in the replies is parsed here; layer_direction_test.py reads them.
 
 The data folder is not redistributed; the reader fetches it with this script and the three that follow. The replies
-that Paper II used were fetched on 2026-11-22 into data/sparc-velocities-2026-11-22/, whose SHA256SUMS gives the
+that Paper I uses were fetched on 2026-11-22 into data/sparc-velocities-2026-11-22/, whose SHA256SUMS gives the
 checksum of every reply and manifest, so a new fetch into that folder can be checked with sha256sum -c SHA256SUMS run
 inside it. The resolver's answers may change with time, and the checksums show where. The fetch refuses a data folder
 whose sesame/ already holds replies.

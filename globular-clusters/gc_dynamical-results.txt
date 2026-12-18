@@ -3,7 +3,7 @@ THE GLOBULAR-CLUSTER TEST ON DYNAMICAL DATA: NEWTON AGAINST AMBIENT RESCALING
 Catalog: data/baumgardt-gc/combined_table.txt (167 rows, 167 usable). Dispersions and N-body curves:
 data/baumgardt-gc/pages/ (fetched 2026-10-10). Delta lnL = lnL(Newton) - lnL(ambient rescaling);
 positive favors Newton, that is the scale-selective coupling. Ambient rescaling is the isotropic form of the
-ambient-stretch coupling of Paper II section 6.3.
+ambient-stretch coupling of Paper I, section 5.4.
 
 0. CONVENTIONS
 ------------------------------------------------------------------------------------------------------------
@@ -12,7 +12,7 @@ Baseline of high-acceleration clusters: N = 25, Y_base = 2.158, s_base = 0.085 d
 Median P over the baseline: 0.6851 at 49 pc, 0.6852 at 58.254 pc, 0.6853 at 90 pc, 0.6853 at 100 pc, 0.6853 at 200 pc. The baseline's inner clusters sit at P of 0.64 to 0.80 (49 pc), because
 their ambient field exceeds the solar one. Anchored on the baseline, the population value under rescaling
 is Y_LC = Y_base / median P = 3.150 at 49 pc, 3.150 at 58.254 pc, 3.149 at 90 pc, 3.149 at 100 pc, 3.149 at 200 pc.
-A second anchoring takes the stellar value 1.8 for both accounts, as Paper II's Figure 3(a) draws it: Newton
+A second anchoring takes the stellar value 1.8 for both accounts, as Paper I's Figure 9(a) draws it: Newton
 flat at 1.8, rescaling 1.8 P.
 Remote set (internal and Galactic fields below a0): 27 clusters.
 Range of the boost P at each catchment length, for the 8 remote clusters with P(49 pc) > 3.5 (Laevens 3, Sagittarius II, Pal 14, Eridanus, Pal 3, Pal 4, AM 1, Crater)
@@ -22,6 +22,15 @@ and across the 133 clusters with rich kinematics (max / min):
     l_c  90 pc: remote 4.31 to 9.14; rich 0.64 to 2.40, a factor 3.74
     l_c 100 pc: remote 4.38 to 9.44; rich 0.64 to 2.47, a factor 3.84
     l_c 200 pc: remote 4.61 to 10.61; rich 0.64 to 3.96, a factor 6.17
+
+The boost P with the law's own function, Eq. (8) of Paper I at a free volume of 0.19 and a scale of 0.976e-10 m/s^2,
+in place of MOND's simple function (nu_sun 1.4544 against 1.5679): the same ranges, and the largest shift of P over
+the remote and the rich clusters, P on Eq. (8) over P on the simple function, minus one:
+    l_c  49 pc: remote 3.74 to 7.02; rich 0.69 to 1.91, a factor 2.78; shift -0.2 to +7.1 percent
+    l_c 58.254 pc: remote 3.96 to 7.73; rich 0.69 to 2.07, a factor 3.01; shift -0.2 to +7.1 percent
+    l_c  90 pc: remote 4.37 to 9.28; rich 0.69 to 2.42, a factor 3.53; shift -0.2 to +7.1 percent
+    l_c 100 pc: remote 4.43 to 9.57; rich 0.69 to 2.49, a factor 3.62; shift -0.2 to +7.1 percent
+    l_c 200 pc: remote 4.67 to 10.77; rich 0.69 to 4.01, a factor 5.83; shift -0.2 to +7.1 percent
 
 A. THE REMOTE CLUSTERS WITH TABULATED DISPERSIONS
 ------------------------------------------------------------------------------------------------------------
@@ -136,7 +145,7 @@ A5. The sums at each catchment length, 49 and 90 pc and the window's 58.254, 100
     a flat-curve field A (230 km/s, R floored at 3 kpc) in place of the point mass (58.254 pc): baseline median P 0.767, Y_LC 2.81;
         anchored  +10.61; fitted   -4.18 (rescaling Y 1.62)
 
-A6. The correlation with P (criterion F-II.4) within the remote clusters with dispersions (without NGC 2419):
+A6. The correlation with P (criterion F-I.9) within the remote clusters with dispersions (without NGC 2419):
     log Y_kin = a + b log P, with the intrinsic scatter s and the intercept a fitted. b = 0 is Newton and b = 1
     rescaling. Each cluster enters through its likelihood in k, smoothed by the scatter. Spearman's rho is over
     the best-fitting Y_kin.
@@ -185,7 +194,7 @@ the centre rescaled, the outskirts beyond 90 to 100 pc, about 8 percent of the l
 would lie outside the catchment and be unscreened. And the inner anchor of 3.15 is the
 calibration of rescaling on the inner clusters, so it inherits the radial systematic of Part C.
 
-C. THE CLUSTERS WITH RICH KINEMATICS: THE CORRELATION OF DYNAMICAL MASSES WITH P (CRITERION F-II.4)
+C. THE CLUSTERS WITH RICH KINEMATICS: THE CORRELATION OF DYNAMICAL MASSES WITH P (CRITERION F-I.9)
 ------------------------------------------------------------------------------------------------------------
 Sample: N_PM > 0 or N_RV >= 50 ('kinematically rich'), with a nonzero quoted error (luminosity-based masses
 carry none). For these clusters the database's model reproduces the measured dispersions, so the catalog ratio

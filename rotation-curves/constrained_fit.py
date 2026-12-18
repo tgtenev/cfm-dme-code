@@ -6,11 +6,11 @@ The scale relation is Paper I's Eq. (10), a0 = c H_dS ln(1 + delta) / kappa, at 
 H_dS = sqrt(Omega_Lambda) H0, Omega_Lambda = 0.6847, at H0 = 67.4 and 73 km/s/Mpc. The law then has one fitted
 constant, the free volume delta, or equivalently the scale a0. Law codes: T3, the boost law of Paper I, Eq. (8); T11,
 the empirical function of McGaugh, Lelli and Schombert, nu(y) = 1/(1 - exp(-sqrt(y))); SIM and STD, MOND's simple and
-standard functions; BCF, the sharp knee of Burton, Cabrera and Frank; T4, the square-root onset form of Paper I §4.2.
+standard functions; BCF, the sharp knee of Burton, Cabrera and Frank; T4, the square-root onset form of Paper I §5.1.
 
-It supports Paper I §4.1 (the scale of the empirical function under other objectives), §4.2 with Eq. (16) and
-Table 2, §4.3 (the weak-field normalization) and §5.3 (Verlinde's scale against the fitted scales), and Paper II §2,
-§5.2 and §6.1 (the constrained fit on the full field solution).
+It supports Paper I §5.1 with Eq. (20) (the constrained fit beside the other functions, the weak-field normalization
+and the constrained fit on the full field solution), §6.1 (Verlinde's scale against the fitted scales) and Appendix
+B.1 (the sixteen treatments and the scale of the empirical function under other objectives).
 
 Parts (all by default, in this order; --parts repro,main,treat,scales,exact selects):
   repro    the numbers of two_constant_fit.pl (two_constant_fit-results.txt) that this machinery must reproduce.
@@ -26,12 +26,12 @@ Parts (all by default, in this order; --parts repro,main,treat,scales,exact sele
            function, Verlinde's scale and the weak-field normalization. It then sets the full field solution against
            the relation. Writes constrained_fit-optimum.csv (the fitted nuisances at the optima of the full field
            solution, for constrained_solve.py part atopt) and constrained_fit-valley.csv (the constrained curves).
-  treat    the sixteen treatments of Paper I §4.1 on SPARC's field with the relation.
-  scales   the scale of the empirical function under other objectives and cuts (Paper I §4.1), and the product
-           D ln(1 + delta) and the divisor of the two-constant fit (Paper I §4.2).
+  treat    the sixteen treatments of Paper I, Appendix B.1, on SPARC's field with the relation.
+  scales   the scale of the empirical function under other objectives and cuts (Paper I, Appendix B.1), and the product
+           D ln(1 + delta) and the divisor of the two-constant fit (Paper I §5.1).
   exact    the exact re-solve at the optima of the full field solution (needs constrained_solve-atopt-*.csv).
 
-Paper I's Figures 5 and 6 are drawn from constrained_fit-valley.csv (chi^2 along the constrained curves at kappa = 1
+Paper I's Figures 6 and 7 are drawn from constrained_fit-valley.csv (chi^2 along the constrained curves at kappa = 1
 and 1/3, both Hubble constants, the four setups) and from the node table of the two-constant fit in
 two_constant_fit-results.txt (at each free-volume node, a0 with its statistical error and chi^2). The figures and the
 script that draws them are not part of this repository. In constrained_fit-optimum.csv and constrained_solve-atopt-*.csv
@@ -52,7 +52,7 @@ field solution), about 670 s for treat, about 15 s for scales and under 1 s for 
 runs the setup of the fit of record and takes about 150 s; --parts repro,exact takes about 10 s. The options
 --setups sparc-relation,model-full and --cells c01-baseline,c04-catalog restrict a run, for testing only.
 --ml-centres D,B centres the disk and bulge mass-to-light priors at the ratios D and B instead of 0.5 and 0.7, a test of
-the stellar normalization (Paper II, Sect. 6.1); with it, part main writes neither the optimum nor the valley file:
+the stellar normalization (Paper I §5.1 and Table 3); with it, part main writes neither the optimum nor the valley file:
     python rotation-curves/constrained_fit.py --parts main --ml-centres 0.55,0.77 --out rotation-curves/constrained_fit-ml0.55-results.txt
     python rotation-curves/constrained_fit.py --parts main --ml-centres 0.6,0.84 --out rotation-curves/constrained_fit-ml0.60-results.txt
 (about 1,500 s each). With the full field solution on the model's own field, MOND's simple function then leads the
@@ -284,7 +284,7 @@ def run_setup(ds, inp, full, title, W):
 def baseline_extras(ds, gals):
     """Scatter, binned residuals and the match to the empirical function at the constrained minimum, by the definitions
     of two_constant_fit.pl (scatter_dex, the bins of its section D2, the comparison of its section H); Verlinde's scale;
-    the derived quantities of Paper I §§3.5 and 4.2; and the weak-field normalization of Paper I §4.3."""
+    the derived quantities of Paper I §§3.2 and 5.1; and the weak-field normalization of Paper I §5.1."""
     R = RES[('sparc', False)]
     out('')
     out('3. THE FIT OF RECORD AT THE CONSTRAINED MINIMUM: SCATTER, BINNED RESIDUALS, THE DEEP LIMB AND THE MATCH TO THE EMPIRICAL FUNCTION')
@@ -441,7 +441,7 @@ def write_optimum():
 def part_treat(gals):
     out('')
     out('=' * 118)
-    out("THE SIXTEEN TREATMENTS OF PAPER I §4.1, SPARC'S FIELD, THE ALGEBRAIC RELATION")
+    out("THE SIXTEEN TREATMENTS OF PAPER I, APPENDIX B.1, SPARC'S FIELD, THE ALGEBRAIC RELATION")
     out('=' * 118)
     out('   M/L: standard (both ratios free under 0.10 dex priors), locked (bulge at 1.4 x disk), pinned (0.01 dex), wide (0.25 dex); distances')
     out('   and inclinations marginalized or at the catalog values (q = 1); all 153 galaxies or those inclined by 45 deg or more. The')
@@ -673,7 +673,7 @@ if __name__ == '__main__':
         f'measured at a0 = {ref:.3e} m/s^2.')
     if arg('--ml-centres'):
         out(f'VARIANT: the mass-to-light priors are centred at {arg("--ml-centres")} (disk, bulge) instead of 0.5,0.7, a test of the '
-            f'stellar normalization (Paper II, Sect. 6.1); {OPT_PATH} and {VALLEY_PATH} are not written.')
+            f'stellar normalization (Paper I, Sect. 5.1); {OPT_PATH} and {VALLEY_PATH} are not written.')
     out('On the full field solution Gamma is read between the solver\'s nodes as in aqual-refit-fit.py: a quartic through the five free-volume')
     out('nodes (0.05, 0.2, 0.4, 0.7, 1.2), a Catmull-Rom cubic in log10 a0 on the 0.2-dex nodes at a0/s, and the correction for other')
     out('mass-to-light ratios linear in delta between its nodes 0.03 and 0.3; the constrained curve needs no interpolation of chi^2 between')

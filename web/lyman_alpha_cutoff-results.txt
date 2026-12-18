@@ -1,0 +1,786 @@
+The Lyman-alpha forest's one-dimensional flux power against a pattern smooth below a comoving cutoff
+data: data/desi-dr1-p1d-qmle-2026-11-22/data_points.tar
+  SHA-256 07cd613944a7ee18af7b2e2044c08a48df5e4354a1e1ccd1e2f457ff0e89ade8 (matches the dataset's README)
+  member desi_y1_baseline_p1d_sb1subt_qmle_power_estimate_contcorr_v3.fits: 25188480 bytes, SHA-256 bbb98dc3d1865a50bb878e949a644604ce729da419db8e7db5adbb532a894857
+  member desi_y1_snr3_p1d_sb1subt_qmle_power_estimate_contcorr_v3.fits: 25188480 bytes, SHA-256 6e743f7d93acedd4f23927a586a101698f9c994a7fb52008c98dca83478753f5
+  member cov_diag_inflation.fits: 11520 bytes, SHA-256 605540d8b002be4c58dbde73b73e3f714df49f7859bea2f9a9196e66708c642f
+  member best_fit_arinyo.fits: 849600 bytes, SHA-256 7b01f5c1ea2944d7fea01a39f5046629cc499f6a8565c6f1684ffdcf5cb1d143
+  the baseline measurement: 12 redshift bins, 2.2 to 4.4; 755 points after the cuts 0.001 < k < 0.5 pi/R_z s/km; FITS keyword BLINDING = 'desi_y1' (the paper describes no transformation of the released values)
+
+0. Validation
+  the k cuts reproduce the selection of the authors' own fit (best_fit_arinyo.fits) at every redshift: True
+  the authors' fit (the 3D fitting function of Arinyo-i-Prats et al. with Planck 2018 fixed), chi2 per redshift with the covariance as published | with the diagonal inflation:
+    z 2.2: 107.1 | 28.8 (49);  z 2.4: 132.4 | 29.5 (52);  z 2.6: 125.2 | 49.9 (55);  z 2.8: 94.3 | 28.4 (58);  z 3.0: 110.9 | 36.2 (61);  z 3.2: 81.2 | 49.7 (63);  z 3.4: 69.7 | 59.0 (65);  z 3.6: 74.9 | 54.8 (67);  z 3.8: 72.3 | 61.1 (69);  z 4.0: 85.5 | 65.8 (70);  z 4.2: 65.9 | 63.5 (72);  z 4.4: 112.2 | 78.5 (74)
+    total 1131.6 | 605.2 on 755 points
+  template: CAMB 2.0.5, Planck 2018 TT,TE,EE+lowE+lensing (lensing_common.P18), sigma8 = 0.8109; background Omega_m = 0.315191849347291, f_b = 0.1564; the pattern's amplitude A = 1.00
+  conversion q(z) = 100 E(z)/(1+z), km/s per Mpc/h: 2.2: 103.7, 2.4: 106.3, 2.6: 109.0, 2.8: 111.6, 3.0: 114.2, 3.2: 116.7, 3.4: 119.3, 3.6: 121.7, 3.8: 124.2, 4.0: 126.6, 4.2: 129.0, 4.4: 131.4
+  the integral of k P over k > k_par against closed forms for P = exp(-k^2/9): max relative error 2.3e-06 (mu^0) and 5.6e-06 (mu^2)
+  the cutoff of the contrast cap (k to 50 h/Mpc): z 0.2, cap 0.8: 0.43, z 0.2, cap 1.0: 0.61, z 0.2, cap 1.2: 0.84, z 2.0, cap 0.8: 1.71, z 2.0, cap 1.0: 2.86, z 2.0, cap 1.2: 4.57 h/Mpc
+  the moving cutoff at the forest's redshifts, h/Mpc, by contrast cap 0.8 | 1.0 | 1.2, on a grid to 50 h/Mpc and (in brackets) with the contrast integral extended to 1000 h/Mpc:
+    cap 0.8: z 2.2: 1.96 (1.96), z 2.4: 2.24 (2.24), z 2.6: 2.56 (2.56), z 2.8: 2.90 (2.90), z 3.0: 3.29 (3.29), z 3.2: 3.71 (3.71), z 3.4: 4.18 (4.18), z 3.6: 4.71 (4.71), z 3.8: 5.28 (5.28), z 4.0: 5.92 (5.92), z 4.2: 6.62 (6.62), z 4.4: 7.39 (7.39)
+    cap 1.0: z 2.2: 3.34 (3.34), z 2.4: 3.88 (3.88), z 2.6: 4.50 (4.50), z 2.8: 5.19 (5.19), z 3.0: 5.98 (5.98), z 3.2: 6.87 (6.87), z 3.4: 7.88 (7.88), z 3.6: 9.01 (9.01), z 3.8: 10.28 (10.28), z 4.0: 11.71 (11.71), z 4.2: 13.32 (13.32), z 4.4: 15.12 (15.12)
+    cap 1.2: z 2.2: 5.43 (5.43), z 2.4: 6.41 (6.41), z 2.6: 7.55 (7.55), z 2.8: 8.87 (8.87), z 3.0: 10.39 (10.39), z 3.2: 12.13 (12.13), z 3.4: 14.14 (14.14), z 3.6: 16.43 (16.43), z 3.8: 19.06 (19.06), z 4.0: 22.06 (22.06), z 4.2: 25.49 (25.49), z 4.4: 29.40 (29.39)
+  B2's remnant R(z; z_i), the surviving share of a standard gas contrast set at z_i (f_b = 0.156):
+    z_i =   1100: 2.2: 0.027, 2.4: 0.028, 2.6: 0.029, 2.8: 0.030, 3.0: 0.031, 3.2: 0.032, 3.4: 0.034, 3.6: 0.035, 3.8: 0.036, 4.0: 0.037, 4.2: 0.038, 4.4: 0.039
+    z_i =     30: 2.2: 0.321, 2.4: 0.334, 2.6: 0.347, 2.8: 0.360, 3.0: 0.372, 3.2: 0.385, 3.4: 0.396, 3.6: 0.408, 3.8: 0.419, 4.0: 0.431, 4.2: 0.442, 4.4: 0.452
+    z_i =     10: 2.2: 0.619, 2.4: 0.641, 2.6: 0.662, 2.8: 0.682, 3.0: 0.702, 3.2: 0.720, 3.4: 0.738, 3.6: 0.755, 3.8: 0.772, 4.0: 0.787, 4.2: 0.803, 4.4: 0.817
+  the window at k = 1 h/Mpc: k_c 0.5: 0.018, k_c 0.61: 0.068, k_c 0.76: 0.177; B1's floor of power at k >> k_c, f_b^2 = 0.0245
+
+  124 fits in 379 s on 4 worker processes; each fits every redshift alone from 27 starting points, then all redshifts together on the full covariance
+
+1. The fits with the covariance plus the authors' diagonal term (baseline): 755 points, 6 nuisance parameters per redshift, 683 degrees of freedom
+  the standard model: chi2 = 925.3 (all redshifts fitted together on the full covariance); 926.3 with each redshift's own fit on the full covariance; 865.5 on the per-redshift blocks alone
+    z 2.2 (49 pts): chi2   88.5 (own fit, block);  b_F = -0.1591  beta_F =  0.91  k_s =   34.56 h/Mpc  sigma_th =  31.1 km/s  a_SiIII = +0.0439  a_SiII = +0.0131
+    z 2.4 (52 pts): chi2   72.6 (own fit, block);  b_F = -0.1789  beta_F =  1.35  k_s =    7.05 h/Mpc  sigma_th =  17.6 km/s  a_SiIII = +0.0397  a_SiII = +0.0160
+    z 2.6 (55 pts): chi2   98.1 (own fit, block);  b_F = -0.2175  beta_F =  1.01  k_s =   10.63 h/Mpc  sigma_th =  16.8 km/s  a_SiIII = +0.0310  a_SiII = +0.0095
+    z 2.8 (58 pts): chi2   77.5 (own fit, block);  b_F = -0.2495  beta_F =  0.88  k_s =   16.28 h/Mpc  sigma_th =  27.2 km/s  a_SiIII = +0.0371  a_SiII = +0.0113
+    z 3.0 (61 pts): chi2   49.7 (own fit, block);  b_F = -0.2854  beta_F =  1.00  k_s =   10.31 h/Mpc  sigma_th =  15.6 km/s  a_SiIII = +0.0264  a_SiII = +0.0100
+    z 3.2 (63 pts): chi2   78.0 (own fit, block);  b_F = -0.3183  beta_F =  1.13  k_s =    8.85 h/Mpc  sigma_th =  10.2 km/s  a_SiIII = +0.0210  a_SiII = +0.0075
+    z 3.4 (65 pts): chi2   76.9 (own fit, block);  b_F = -0.3719  beta_F =  1.01  k_s =    9.47 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0184  a_SiII = +0.0056
+    z 3.6 (67 pts): chi2   64.6 (own fit, block);  b_F = -0.4315  beta_F =  0.78  k_s =   16.56 h/Mpc  sigma_th =  12.0 km/s  a_SiIII = +0.0172  a_SiII = -0.0048
+    z 3.8 (69 pts): chi2   59.5 (own fit, block);  b_F = -0.4936  beta_F =  0.80  k_s =   16.32 h/Mpc  sigma_th =  13.8 km/s  a_SiIII = +0.0177  a_SiII = +0.0053
+    z 4.0 (70 pts): chi2   57.9 (own fit, block);  b_F = -0.6265  beta_F =  0.00  k_s =   61.64 h/Mpc  sigma_th =  14.0 km/s  a_SiIII = +0.0067  a_SiII = -0.0108
+    z 4.2 (72 pts): chi2   67.7 (own fit, block);  b_F = -0.6078  beta_F =  1.07  k_s =   11.98 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0025  a_SiII = +0.0161
+    z 4.4 (74 pts): chi2   74.6 (own fit, block);  b_F = -0.8199  beta_F =  0.00  k_s =   43.47 h/Mpc  sigma_th =  10.1 km/s  a_SiIII = -0.0039  a_SiII = +0.0017
+  B1, k_c = 0.5 h/Mpc comoving: chi2 = 120144.7, Delta chi2 = +119219.4 against the standard model (345.3 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +7713.1, 2.4: +9918.6, 2.6: +11062.7, 2.8: +13422.4, 3.0: +14411.3, 3.2: +16320.3, 3.4: +14500.4, 3.6: +8339.2, 3.8: +3462.0, 4.0: +2713.2, 4.2: +1479.7, 4.4: +457.6
+    z 2.2: b_F = -0.3338  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  28.6 km/s  a_SiIII = +0.3000  a_SiII = +0.0292
+    z 2.4: b_F = -0.4523  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.5 km/s  a_SiIII = +0.2376  a_SiII = +0.0113
+    z 2.6: b_F = -0.5238  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  29.8 km/s  a_SiIII = +0.2651  a_SiII = -0.0043
+    z 2.8: b_F = -0.5871  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.1 km/s  a_SiIII = +0.2918  a_SiII = -0.0025
+    z 3.0: b_F = -0.7820  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.6 km/s  a_SiIII = +0.2566  a_SiII = -0.0178
+    z 3.2: b_F = -0.8910  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  26.3 km/s  a_SiIII = +0.2797  a_SiII = -0.0262
+    z 3.4: b_F = -1.0876  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.8 km/s  a_SiIII = +0.2845  a_SiII = -0.0481
+    z 3.6: b_F = -1.3062  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.7 km/s  a_SiIII = +0.2999  a_SiII = -0.0527
+    z 3.8: b_F = -1.3512  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  26.7 km/s  a_SiIII = +0.2780  a_SiII = -0.0430
+    z 4.0: b_F = -2.0455  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  21.0 km/s  a_SiIII = +0.2468  a_SiII = -0.0652
+    z 4.2: b_F = -2.3896  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  20.5 km/s  a_SiIII = +0.2879  a_SiII = -0.0403
+    z 4.4: b_F = -2.8525  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  10.6 km/s  a_SiIII = +0.2752  a_SiII = -0.0415
+  B1, k_c = 0.61 h/Mpc comoving: chi2 = 123607.2, Delta chi2 = +122681.9 against the standard model (350.3 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +7548.5, 2.4: +9602.6, 2.6: +11198.3, 2.8: +13556.5, 3.0: +14783.3, 3.2: +17043.2, 3.4: +15416.7, 3.6: +8964.9, 3.8: +3689.4, 4.0: +3050.2, 4.2: +1677.5, 4.4: +526.7
+    z 2.2: b_F = -0.0868  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1694  a_SiII = +0.0485
+    z 2.4: b_F = -0.1157  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1063  a_SiII = +0.0319
+    z 2.6: b_F = -0.4545  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.7 km/s  a_SiIII = +0.2291  a_SiII = +0.0027
+    z 2.8: b_F = -0.5113  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  17.8 km/s  a_SiIII = +0.2506  a_SiII = +0.0054
+    z 3.0: b_F = -0.6726  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  20.1 km/s  a_SiIII = +0.2188  a_SiII = -0.0108
+    z 3.2: b_F = -0.7540  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  23.0 km/s  a_SiIII = +0.2473  a_SiII = -0.0185
+    z 3.4: b_F = -0.9154  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  21.7 km/s  a_SiIII = +0.2527  a_SiII = -0.0418
+    z 3.6: b_F = -1.1017  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  21.7 km/s  a_SiIII = +0.2656  a_SiII = -0.0437
+    z 3.8: b_F = -1.1356  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  23.7 km/s  a_SiIII = +0.2400  a_SiII = -0.0342
+    z 4.0: b_F = -1.7327  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  18.0 km/s  a_SiIII = +0.2108  a_SiII = -0.0556
+    z 4.2: b_F = -2.0231  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  16.8 km/s  a_SiIII = +0.2496  a_SiII = -0.0314
+    z 4.4: b_F = -2.4308  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2500  a_SiII = -0.0275
+  B1, k_c = 0.76 h/Mpc comoving: chi2 = 117286.6, Delta chi2 = +116361.3 against the standard model (341.1 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +6596.9, 2.4: +8143.5, 2.6: +10283.5, 2.8: +12137.4, 3.0: +13624.4, 3.2: +16700.8, 3.4: +15682.5, 3.6: +9087.2, 3.8: +3739.3, 4.0: +3179.7, 4.2: +1769.7, 4.4: +561.7
+    z 2.2: b_F = -0.0876  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1152  a_SiII = +0.0462
+    z 2.4: b_F = -0.1123  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0750  a_SiII = +0.0325
+    z 2.6: b_F = -0.1224  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0992  a_SiII = +0.0247
+    z 2.8: b_F = -0.1416  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1064  a_SiII = +0.0246
+    z 3.0: b_F = -0.1777  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0779  a_SiII = +0.0149
+    z 3.2: b_F = -0.1927  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   9.3 km/s  a_SiIII = +0.1057  a_SiII = +0.0072
+    z 3.4: b_F = -0.2283  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =  12.5 km/s  a_SiIII = +0.1017  a_SiII = -0.0144
+    z 3.6: b_F = -0.9525  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  18.2 km/s  a_SiIII = +0.2312  a_SiII = -0.0372
+    z 3.8: b_F = -0.9774  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  20.8 km/s  a_SiIII = +0.1951  a_SiII = -0.0274
+    z 4.0: b_F = -1.4851  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  15.2 km/s  a_SiIII = +0.1687  a_SiII = -0.0477
+    z 4.2: b_F = -1.7310  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  13.3 km/s  a_SiIII = +0.2064  a_SiII = -0.0239
+    z 4.4: b_F = -2.0843  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2123  a_SiII = -0.0188
+  B1, moving cutoff, contrast 0.8: chi2 = 6441.7, Delta chi2 = +5516.4 against the standard model (74.3 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +976.1, 2.4: +672.4, 2.6: +1310.8, 2.8: +395.9, 3.0: +336.4, 3.2: +389.9, 3.4: +703.5, 3.6: +176.1, 3.8: +86.8, 4.0: +71.2, 4.2: +24.8, 4.4: +19.1
+    z 2.2: b_F = -0.0886  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0545  a_SiII = +0.0228
+    z 2.4: b_F = -0.1018  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0465  a_SiII = +0.0212
+    z 2.6: b_F = -0.1129  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0442  a_SiII = +0.0157
+    z 2.8: b_F = -0.1304  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0411  a_SiII = +0.0138
+    z 3.0: b_F = -0.1485  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0294  a_SiII = +0.0129
+    z 3.2: b_F = -0.1672  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0242  a_SiII = +0.0101
+    z 3.4: b_F = -0.1872  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0225  a_SiII = +0.0083
+    z 3.6: b_F = -0.2917  beta_F =  3.06  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0184  a_SiII = -0.0043
+    z 3.8: b_F = -0.3404  beta_F =  2.89  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0179  a_SiII = +0.0074
+    z 4.0: b_F = -0.4338  beta_F =  2.24  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0020  a_SiII = -0.0126
+    z 4.2: b_F = -0.4353  beta_F =  2.89  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0049  a_SiII = +0.0214
+    z 4.4: b_F = -0.5495  beta_F =  2.26  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = -0.0100  a_SiII = +0.0008
+  B1, moving cutoff, contrast 1.0: chi2 = 1449.3, Delta chi2 = +524.0 against the standard model (22.9 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +115.0, 2.4: +61.9, 2.6: +190.7, 2.8: +23.0, 3.0: +21.7, 3.2: +18.9, 3.4: +55.2, 3.6: +12.5, 3.8: +2.4, 4.0: +9.5, 4.2: +0.1, 4.4: +1.7
+    z 2.2: b_F = -0.1078  beta_F =  3.44  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0487  a_SiII = +0.0157
+    z 2.4: b_F = -0.1441  beta_F =  2.61  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0433  a_SiII = +0.0176
+    z 2.6: b_F = -0.1617  beta_F =  2.65  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0343  a_SiII = +0.0114
+    z 2.8: b_F = -0.2199  beta_F =  1.80  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0375  a_SiII = +0.0120
+    z 3.0: b_F = -0.2560  beta_F =  1.70  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0274  a_SiII = +0.0110
+    z 3.2: b_F = -0.2944  beta_F =  1.61  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0220  a_SiII = +0.0081
+    z 3.4: b_F = -0.3329  beta_F =  1.59  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0193  a_SiII = +0.0064
+    z 3.6: b_F = -0.3993  beta_F =  1.33  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0178  a_SiII = -0.0048
+    z 3.8: b_F = -0.4602  beta_F =  1.27  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0173  a_SiII = +0.0059
+    z 4.0: b_F = -0.5507  beta_F =  0.96  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0051  a_SiII = -0.0109
+    z 4.2: b_F = -0.5922  beta_F =  1.21  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0027  a_SiII = +0.0168
+    z 4.4: b_F = -0.7225  beta_F =  0.83  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = -0.0061  a_SiII = +0.0021
+  B1, moving cutoff, contrast 1.2: chi2 = 943.9, Delta chi2 = +18.6 against the standard model (4.3 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +7.8, 2.4: +0.4, 2.6: +4.9, 2.8: +1.2, 3.0: +0.1, 3.2: -0.1, 3.4: -0.1, 3.6: +0.4, 3.8: +0.0, 4.0: +2.4, 4.2: -0.0, 4.4: +0.2
+    z 2.2: b_F = -0.1432  beta_F =  1.84  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0438  a_SiII = +0.0137
+    z 2.4: b_F = -0.1738  beta_F =  1.57  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0397  a_SiII = +0.0161
+    z 2.6: b_F = -0.2048  beta_F =  1.43  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0311  a_SiII = +0.0098
+    z 2.8: b_F = -0.2404  beta_F =  1.24  k_s =  300.00 h/Mpc  sigma_th =  14.8 km/s  a_SiIII = +0.0363  a_SiII = +0.0112
+    z 3.0: b_F = -0.2811  beta_F =  1.12  k_s =  300.00 h/Mpc  sigma_th =  10.0 km/s  a_SiIII = +0.0262  a_SiII = +0.0101
+    z 3.2: b_F = -0.3187  beta_F =  1.12  k_s =   30.23 h/Mpc  sigma_th =  10.8 km/s  a_SiIII = +0.0210  a_SiII = +0.0074
+    z 3.4: b_F = -0.3715  beta_F =  1.02  k_s =   18.32 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0184  a_SiII = +0.0056
+    z 3.6: b_F = -0.4251  beta_F =  0.90  k_s =  300.00 h/Mpc  sigma_th =   8.6 km/s  a_SiIII = +0.0170  a_SiII = -0.0047
+    z 3.8: b_F = -0.4894  beta_F =  0.86  k_s =   64.72 h/Mpc  sigma_th =  12.7 km/s  a_SiIII = +0.0176  a_SiII = +0.0053
+    z 4.0: b_F = -0.5946  beta_F =  0.47  k_s =  300.00 h/Mpc  sigma_th =   6.1 km/s  a_SiIII = +0.0060  a_SiII = -0.0104
+    z 4.2: b_F = -0.6030  beta_F =  1.11  k_s =   14.80 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0024  a_SiII = +0.0161
+    z 4.4: b_F = -0.8008  beta_F =  0.24  k_s =  300.00 h/Mpc  sigma_th =   4.8 km/s  a_SiIII = -0.0041  a_SiII = +0.0021
+  B2 (z_i = 1100), k_c = 0.5 h/Mpc comoving: chi2 = 155552.2, Delta chi2 = +154626.9 against the standard model (393.2 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +8913.1, 2.4: +12044.8, 2.6: +13695.2, 2.8: +16653.5, 3.0: +18938.1, 3.2: +21576.1, 3.4: +20126.7, 3.6: +12137.3, 3.8: +4805.3, 4.0: +4652.0, 4.2: +2535.1, 4.4: +865.6
+    z 2.2: b_F = -0.0782  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.3000  a_SiII = +0.0445
+    z 2.4: b_F = -0.1080  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2802  a_SiII = +0.0224
+    z 2.6: b_F = -0.1210  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2994  a_SiII = +0.0087
+    z 2.8: b_F = -0.1348  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.3000  a_SiII = +0.0090
+    z 3.0: b_F = -0.1789  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.3000  a_SiII = -0.0091
+    z 3.2: b_F = -0.1974  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.3000  a_SiII = -0.0282
+    z 3.4: b_F = -0.2433  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.3000  a_SiII = -0.0568
+    z 3.6: b_F = -0.3048  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.3000  a_SiII = -0.0418
+    z 3.8: b_F = -0.3220  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   4.7 km/s  a_SiIII = +0.2627  a_SiII = -0.0245
+    z 4.0: b_F = -0.4996  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2196  a_SiII = -0.0349
+    z 4.2: b_F = -0.5743  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2573  a_SiII = -0.0179
+    z 4.4: b_F = -0.6988  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2740  a_SiII = +0.0095
+  B2 (z_i = 1100), k_c = 0.61 h/Mpc comoving: chi2 = 147934.7, Delta chi2 = +147009.4 against the standard model (383.4 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +8408.7, 2.4: +11097.4, 2.6: +12945.4, 2.8: +15703.3, 3.0: +17812.8, 3.2: +20642.9, 3.4: +19314.4, 3.6: +11593.8, 3.8: +4611.2, 4.0: +4418.9, 4.2: +2435.8, 4.4: +825.5
+    z 2.2: b_F = -0.0766  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2655  a_SiII = +0.0547
+    z 2.4: b_F = -0.1077  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1664  a_SiII = +0.0296
+    z 2.6: b_F = -0.1179  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1903  a_SiII = +0.0197
+    z 2.8: b_F = -0.1300  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2361  a_SiII = +0.0243
+    z 3.0: b_F = -0.1719  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1913  a_SiII = +0.0031
+    z 3.2: b_F = -0.1835  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2464  a_SiII = -0.0039
+    z 3.4: b_F = -0.2233  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2350  a_SiII = -0.0342
+    z 3.6: b_F = -0.2768  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.2277  a_SiII = -0.0230
+    z 3.8: b_F = -0.2896  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1725  a_SiII = -0.0128
+    z 4.0: b_F = -0.4444  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1360  a_SiII = -0.0230
+    z 4.2: b_F = -0.5097  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1743  a_SiII = -0.0060
+    z 4.4: b_F = -0.6180  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1886  a_SiII = +0.0177
+  B2 (z_i = 1100), k_c = 0.76 h/Mpc comoving: chi2 = 135412.1, Delta chi2 = +134486.9 against the standard model (366.7 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +7552.2, 2.4: +9623.2, 2.6: +11754.5, 2.8: +14078.2, 3.0: +15975.7, 3.2: +19096.7, 3.4: +17993.8, 3.6: +10728.6, 3.8: +4314.7, 4.0: +4061.0, 4.2: +2274.2, 4.4: +760.7
+    z 2.2: b_F = -0.0809  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1629  a_SiII = +0.0513
+    z 2.4: b_F = -0.1076  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1021  a_SiII = +0.0324
+    z 2.6: b_F = -0.1162  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1243  a_SiII = +0.0256
+    z 2.8: b_F = -0.1328  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1415  a_SiII = +0.0267
+    z 3.0: b_F = -0.1691  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1100  a_SiII = +0.0115
+    z 3.2: b_F = -0.1802  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1505  a_SiII = +0.0030
+    z 3.4: b_F = -0.2142  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1484  a_SiII = -0.0232
+    z 3.6: b_F = -0.2608  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1515  a_SiII = -0.0158
+    z 3.8: b_F = -0.2686  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1111  a_SiII = -0.0050
+    z 4.0: b_F = -0.4070  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0739  a_SiII = -0.0158
+    z 4.2: b_F = -0.4682  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1130  a_SiII = +0.0002
+    z 4.4: b_F = -0.5658  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.1221  a_SiII = +0.0156
+  B2 (z_i = 1100), moving cutoff, contrast 0.8: chi2 = 8901.9, Delta chi2 = +7976.6 against the standard model (89.3 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +1410.4, 2.4: +1013.0, 2.6: +1834.0, 2.8: +604.5, 3.0: +497.5, 3.2: +584.1, 3.4: +993.2, 3.6: +243.0, 3.8: +122.7, 4.0: +94.0, 4.2: +35.9, 4.4: +25.5
+    z 2.2: b_F = -0.0886  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0569  a_SiII = +0.0253
+    z 2.4: b_F = -0.1025  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0472  a_SiII = +0.0224
+    z 2.6: b_F = -0.1128  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0480  a_SiII = +0.0171
+    z 2.8: b_F = -0.1315  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0428  a_SiII = +0.0143
+    z 3.0: b_F = -0.1499  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0301  a_SiII = +0.0135
+    z 3.2: b_F = -0.1687  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0251  a_SiII = +0.0105
+    z 3.4: b_F = -0.1884  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0239  a_SiII = +0.0085
+    z 3.6: b_F = -0.2534  beta_F =  3.89  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0183  a_SiII = -0.0043
+    z 3.8: b_F = -0.3135  beta_F =  3.37  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0181  a_SiII = +0.0078
+    z 4.0: b_F = -0.4031  beta_F =  2.63  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0012  a_SiII = -0.0130
+    z 4.2: b_F = -0.3985  beta_F =  3.41  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0056  a_SiII = +0.0224
+    z 4.4: b_F = -0.5091  beta_F =  2.67  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = -0.0109  a_SiII = +0.0003
+  B2 (z_i = 1100), moving cutoff, contrast 1.0: chi2 = 1749.7, Delta chi2 = +824.4 against the standard model (28.7 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +172.5, 2.4: +98.9, 2.6: +289.8, 2.8: +37.3, 3.0: +35.8, 3.2: +34.3, 3.4: +97.9, 3.6: +19.4, 3.8: +4.9, 4.0: +12.5, 4.2: +0.7, 4.4: +2.4
+    z 2.2: b_F = -0.0963  beta_F =  4.13  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0504  a_SiII = +0.0163
+    z 2.4: b_F = -0.1354  beta_F =  2.97  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0444  a_SiII = +0.0180
+    z 2.6: b_F = -0.1497  beta_F =  3.07  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0354  a_SiII = +0.0119
+    z 2.8: b_F = -0.2140  beta_F =  1.96  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0381  a_SiII = +0.0123
+    z 3.0: b_F = -0.2495  beta_F =  1.84  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0278  a_SiII = +0.0112
+    z 3.2: b_F = -0.2880  beta_F =  1.74  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0225  a_SiII = +0.0084
+    z 3.4: b_F = -0.3220  beta_F =  1.77  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0197  a_SiII = +0.0067
+    z 3.6: b_F = -0.3940  beta_F =  1.41  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0181  a_SiII = -0.0048
+    z 3.8: b_F = -0.4529  beta_F =  1.37  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0175  a_SiII = +0.0060
+    z 4.0: b_F = -0.5423  beta_F =  1.05  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0049  a_SiII = -0.0111
+    z 4.2: b_F = -0.5815  beta_F =  1.31  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0030  a_SiII = +0.0171
+    z 4.4: b_F = -0.7060  beta_F =  0.95  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = -0.0067  a_SiII = +0.0020
+  B2 (z_i = 1100), moving cutoff, contrast 1.2: chi2 = 965.2, Delta chi2 = +39.9 against the standard model (6.3 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +14.5, 2.4: +3.0, 2.6: +15.5, 2.8: +1.7, 3.0: +0.3, 3.2: -0.0, 3.4: -0.0, 3.6: +0.6, 3.8: +0.0, 4.0: +2.7, 4.2: -0.0, 4.4: +0.2
+    z 2.2: b_F = -0.1394  beta_F =  1.99  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0447  a_SiII = +0.0140
+    z 2.4: b_F = -0.1709  beta_F =  1.67  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0403  a_SiII = +0.0163
+    z 2.6: b_F = -0.1994  beta_F =  1.57  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0316  a_SiII = +0.0100
+    z 2.8: b_F = -0.2394  beta_F =  1.29  k_s =  300.00 h/Mpc  sigma_th =  10.8 km/s  a_SiIII = +0.0362  a_SiII = +0.0112
+    z 3.0: b_F = -0.2795  beta_F =  1.18  k_s =  300.00 h/Mpc  sigma_th =   4.6 km/s  a_SiIII = +0.0261  a_SiII = +0.0101
+    z 3.2: b_F = -0.3181  beta_F =  1.14  k_s =  299.94 h/Mpc  sigma_th =   9.5 km/s  a_SiIII = +0.0210  a_SiII = +0.0074
+    z 3.4: b_F = -0.3718  beta_F =  1.01  k_s =   25.81 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0184  a_SiII = +0.0056
+    z 3.6: b_F = -0.4226  beta_F =  0.95  k_s =  300.00 h/Mpc  sigma_th =   6.3 km/s  a_SiIII = +0.0169  a_SiII = -0.0046
+    z 3.8: b_F = -0.4875  beta_F =  0.89  k_s =  300.00 h/Mpc  sigma_th =  11.9 km/s  a_SiIII = +0.0175  a_SiII = +0.0054
+    z 4.0: b_F = -0.5909  beta_F =  0.52  k_s =  300.00 h/Mpc  sigma_th =   3.8 km/s  a_SiIII = +0.0059  a_SiII = -0.0104
+    z 4.2: b_F = -0.6030  beta_F =  1.11  k_s =   15.46 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0024  a_SiII = +0.0161
+    z 4.4: b_F = -0.7962  beta_F =  0.28  k_s =  300.00 h/Mpc  sigma_th =   2.7 km/s  a_SiIII = -0.0042  a_SiII = +0.0022
+  B2 (z_i = 30), k_c = 0.61 h/Mpc comoving: chi2 = 46484.1, Delta chi2 = +45558.8 against the standard model (213.4 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +4632.1, 2.4: +4959.2, 2.6: +5274.4, 2.8: +5825.9, 3.0: +5114.7, 3.2: +5484.4, 3.4: +4206.9, 3.6: +2186.3, 3.8: +997.3, 4.0: +421.6, 4.2: +255.3, 4.4: +49.9
+    z 2.2: b_F = -0.3360  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  26.8 km/s  a_SiIII = +0.1075  a_SiII = +0.0212
+    z 2.4: b_F = -0.4108  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  23.9 km/s  a_SiIII = +0.0810  a_SiII = +0.0174
+    z 2.6: b_F = -0.4730  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  25.1 km/s  a_SiIII = +0.0879  a_SiII = +0.0072
+    z 2.8: b_F = -0.5394  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.6 km/s  a_SiIII = +0.0918  a_SiII = +0.0072
+    z 3.0: b_F = -0.6508  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  23.1 km/s  a_SiIII = +0.0695  a_SiII = +0.0028
+    z 3.2: b_F = -0.7397  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  23.0 km/s  a_SiIII = +0.0655  a_SiII = -0.0022
+    z 3.4: b_F = -0.8477  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  20.3 km/s  a_SiIII = +0.0634  a_SiII = -0.0120
+    z 3.6: b_F = -0.9499  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  21.4 km/s  a_SiIII = +0.0743  a_SiII = -0.0234
+    z 3.8: b_F = -1.0180  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  22.7 km/s  a_SiIII = +0.0726  a_SiII = -0.0181
+    z 4.0: b_F = -1.2452  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  16.8 km/s  a_SiIII = +0.0426  a_SiII = -0.0270
+    z 4.2: b_F = -1.4147  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  15.7 km/s  a_SiIII = +0.0515  a_SiII = -0.0083
+    z 4.4: b_F = -1.5761  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  11.0 km/s  a_SiIII = +0.0372  a_SiII = -0.0137
+  B2 (z_i = 30), moving cutoff, contrast 1.0: chi2 = 1092.9, Delta chi2 = +167.6 against the standard model (12.9 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +53.9, 2.4: +20.9, 2.6: +65.3, 2.8: +7.4, 3.0: +4.6, 3.2: +1.3, 3.4: +1.5, 3.6: +2.8, 3.8: +0.5, 4.0: +4.1, 4.2: -0.0, 4.4: +0.4
+    z 2.2: b_F = -0.1217  beta_F =  2.73  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0462  a_SiII = +0.0148
+    z 2.4: b_F = -0.1560  beta_F =  2.16  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0415  a_SiII = +0.0169
+    z 2.6: b_F = -0.1813  beta_F =  2.05  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0324  a_SiII = +0.0106
+    z 2.8: b_F = -0.2295  beta_F =  1.53  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0363  a_SiII = +0.0114
+    z 3.0: b_F = -0.2679  beta_F =  1.41  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0265  a_SiII = +0.0104
+    z 3.2: b_F = -0.3069  beta_F =  1.35  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0209  a_SiII = +0.0076
+    z 3.4: b_F = -0.3586  beta_F =  1.20  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0185  a_SiII = +0.0058
+    z 3.6: b_F = -0.4123  beta_F =  1.10  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0169  a_SiII = -0.0046
+    z 3.8: b_F = -0.4766  beta_F =  1.04  k_s =  300.00 h/Mpc  sigma_th =   8.7 km/s  a_SiIII = +0.0173  a_SiII = +0.0055
+    z 4.0: b_F = -0.5776  beta_F =  0.67  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0056  a_SiII = -0.0105
+    z 4.2: b_F = -0.6008  beta_F =  1.13  k_s =   23.08 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0024  a_SiII = +0.0163
+    z 4.4: b_F = -0.7783  beta_F =  0.42  k_s =  300.00 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = -0.0046  a_SiII = +0.0023
+  B2 (z_i = 10), k_c = 0.61 h/Mpc comoving: chi2 = 5027.7, Delta chi2 = +4102.4 against the standard model (64.1 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +829.9, 2.4: +733.9, 2.6: +630.1, 2.8: +580.7, 3.0: +334.5, 3.2: +300.6, 3.4: +138.4, 3.6: +38.4, 3.8: +18.8, 4.0: +2.4, 4.2: +4.9, 4.4: -1.7
+    z 2.2: b_F = -0.2725  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  26.9 km/s  a_SiIII = +0.0494  a_SiII = +0.0153
+    z 2.4: b_F = -0.3053  beta_F =  0.04  k_s =  300.00 h/Mpc  sigma_th =  25.1 km/s  a_SiIII = +0.0427  a_SiII = +0.0165
+    z 2.6: b_F = -0.2815  beta_F =  0.94  k_s =  300.00 h/Mpc  sigma_th =  24.4 km/s  a_SiIII = +0.0362  a_SiII = +0.0103
+    z 2.8: b_F = -0.2544  beta_F =  1.94  k_s =  300.00 h/Mpc  sigma_th =  27.5 km/s  a_SiIII = +0.0386  a_SiII = +0.0120
+    z 3.0: b_F = -0.2036  beta_F =  3.96  k_s =  300.00 h/Mpc  sigma_th =  26.7 km/s  a_SiIII = +0.0242  a_SiII = +0.0117
+    z 3.2: b_F = -0.2001  beta_F =  4.89  k_s =  300.00 h/Mpc  sigma_th =  27.0 km/s  a_SiIII = +0.0198  a_SiII = +0.0089
+    z 3.4: b_F = -0.2205  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =  24.2 km/s  a_SiIII = +0.0169  a_SiII = +0.0067
+    z 3.6: b_F = -0.2464  beta_F =  5.00  k_s =  300.00 h/Mpc  sigma_th =  25.1 km/s  a_SiIII = +0.0169  a_SiII = -0.0039
+    z 3.8: b_F = -0.2801  beta_F =  5.00  k_s =   29.10 h/Mpc  sigma_th =  25.3 km/s  a_SiIII = +0.0167  a_SiII = +0.0067
+    z 4.0: b_F = -0.6533  beta_F =  0.68  k_s =  300.00 h/Mpc  sigma_th =  18.1 km/s  a_SiIII = +0.0082  a_SiII = -0.0110
+    z 4.2: b_F = -0.3889  beta_F =  4.41  k_s =    8.35 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0020  a_SiII = +0.0164
+    z 4.4: b_F = -0.6698  beta_F =  1.89  k_s =   11.72 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = -0.0050  a_SiII = +0.0029
+  B2 (z_i = 10), moving cutoff, contrast 1.0: chi2 = 934.0, Delta chi2 = +8.7 against the standard model (2.9 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +9.0, 2.4: -0.8, 2.6: +1.0, 2.8: -0.2, 3.0: -0.4, 3.2: -0.7, 3.4: -0.9, 3.6: +0.1, 3.8: +0.1, 4.0: +0.6, 4.2: -0.0, 4.4: +0.0
+    z 2.2: b_F = -0.1421  beta_F =  1.78  k_s =  300.00 h/Mpc  sigma_th =  16.4 km/s  a_SiIII = +0.0431  a_SiII = +0.0135
+    z 2.4: b_F = -0.1730  beta_F =  1.48  k_s =  300.00 h/Mpc  sigma_th =  17.4 km/s  a_SiIII = +0.0396  a_SiII = +0.0160
+    z 2.6: b_F = -0.2094  beta_F =  1.21  k_s =  300.00 h/Mpc  sigma_th =  14.6 km/s  a_SiIII = +0.0307  a_SiII = +0.0095
+    z 2.8: b_F = -0.2430  beta_F =  1.07  k_s =  300.00 h/Mpc  sigma_th =  22.5 km/s  a_SiIII = +0.0365  a_SiII = +0.0112
+    z 3.0: b_F = -0.2850  beta_F =  0.95  k_s =  101.60 h/Mpc  sigma_th =  17.8 km/s  a_SiIII = +0.0264  a_SiII = +0.0100
+    z 3.2: b_F = -0.3202  beta_F =  1.05  k_s =   25.78 h/Mpc  sigma_th =  14.9 km/s  a_SiIII = +0.0211  a_SiII = +0.0074
+    z 3.4: b_F = -0.3687  beta_F =  1.06  k_s =   13.48 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0183  a_SiII = +0.0057
+    z 3.6: b_F = -0.4355  beta_F =  0.68  k_s =  106.68 h/Mpc  sigma_th =  14.2 km/s  a_SiIII = +0.0174  a_SiII = -0.0049
+    z 3.8: b_F = -0.4903  beta_F =  0.84  k_s =   27.16 h/Mpc  sigma_th =  13.7 km/s  a_SiIII = +0.0176  a_SiII = +0.0053
+    z 4.0: b_F = -0.6194  beta_F =  0.14  k_s =  300.00 h/Mpc  sigma_th =  12.7 km/s  a_SiIII = +0.0066  a_SiII = -0.0107
+    z 4.2: b_F = -0.6022  beta_F =  1.11  k_s =   13.62 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0024  a_SiII = +0.0162
+    z 4.4: b_F = -0.8194  beta_F =  0.00  k_s =  147.74 h/Mpc  sigma_th =  10.8 km/s  a_SiIII = -0.0039  a_SiII = +0.0017
+  B0v (gas density standard, velocities of the matter), k_c = 0.5: chi2 = 1108.1, Delta chi2 = +182.8 against the standard model (13.5 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +29.5, 2.4: +28.9, 2.6: +16.8, 2.8: +19.5, 3.0: +14.7, 3.2: +20.6, 3.4: +22.7, 3.6: +5.0, 3.8: +4.5, 4.0: -0.4, 4.2: +2.3, 4.4: -0.5
+    z 2.2: b_F = -0.1859  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  29.9 km/s  a_SiIII = +0.0441  a_SiII = +0.0132
+    z 2.4: b_F = -0.2142  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  28.6 km/s  a_SiIII = +0.0404  a_SiII = +0.0157
+    z 2.6: b_F = -0.2474  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.9 km/s  a_SiIII = +0.0322  a_SiII = +0.0092
+    z 2.8: b_F = -0.2815  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  30.0 km/s  a_SiIII = +0.0382  a_SiII = +0.0108
+    z 3.0: b_F = -0.3232  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  25.9 km/s  a_SiIII = +0.0277  a_SiII = +0.0096
+    z 3.2: b_F = -0.3684  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.7 km/s  a_SiIII = +0.0228  a_SiII = +0.0068
+    z 3.4: b_F = -0.4238  beta_F =  0.00  k_s =  117.61 h/Mpc  sigma_th =  19.6 km/s  a_SiIII = +0.0196  a_SiII = +0.0049
+    z 3.6: b_F = -0.4755  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  19.6 km/s  a_SiIII = +0.0189  a_SiII = -0.0057
+    z 3.8: b_F = -0.5466  beta_F =  0.00  k_s =  239.41 h/Mpc  sigma_th =  20.6 km/s  a_SiIII = +0.0195  a_SiII = +0.0042
+    z 4.0: b_F = -0.6233  beta_F =  0.06  k_s =   66.71 h/Mpc  sigma_th =  14.3 km/s  a_SiIII = +0.0067  a_SiII = -0.0106
+    z 4.2: b_F = -0.7036  beta_F =  0.00  k_s =  272.26 h/Mpc  sigma_th =  17.4 km/s  a_SiIII = +0.0048  a_SiII = +0.0141
+    z 4.4: b_F = -0.7894  beta_F =  0.36  k_s =   73.25 h/Mpc  sigma_th =  12.8 km/s  a_SiIII = -0.0030  a_SiII = +0.0013
+  B0v (gas density standard, velocities of the matter), k_c = 0.61: chi2 = 1107.6, Delta chi2 = +182.3 against the standard model (13.5 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +29.5, 2.4: +28.9, 2.6: +16.8, 2.8: +19.5, 3.0: +14.7, 3.2: +20.6, 3.4: +22.7, 3.6: +5.0, 3.8: +4.5, 4.0: -0.2, 4.2: +2.3, 4.4: -1.3
+    z 2.2: b_F = -0.1859  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  29.9 km/s  a_SiIII = +0.0441  a_SiII = +0.0132
+    z 2.4: b_F = -0.2142  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  28.6 km/s  a_SiIII = +0.0404  a_SiII = +0.0157
+    z 2.6: b_F = -0.2474  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.9 km/s  a_SiIII = +0.0322  a_SiII = +0.0092
+    z 2.8: b_F = -0.2815  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  30.0 km/s  a_SiIII = +0.0382  a_SiII = +0.0108
+    z 3.0: b_F = -0.3232  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  25.9 km/s  a_SiIII = +0.0277  a_SiII = +0.0096
+    z 3.2: b_F = -0.3684  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.7 km/s  a_SiIII = +0.0228  a_SiII = +0.0068
+    z 3.4: b_F = -0.4238  beta_F =  0.00  k_s =  117.61 h/Mpc  sigma_th =  19.6 km/s  a_SiIII = +0.0196  a_SiII = +0.0049
+    z 3.6: b_F = -0.4755  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  19.6 km/s  a_SiIII = +0.0189  a_SiII = -0.0057
+    z 3.8: b_F = -0.5466  beta_F =  0.00  k_s =  239.54 h/Mpc  sigma_th =  20.6 km/s  a_SiIII = +0.0194  a_SiII = +0.0042
+    z 4.0: b_F = -0.6273  beta_F =  0.00  k_s =   60.17 h/Mpc  sigma_th =  13.9 km/s  a_SiIII = +0.0066  a_SiII = -0.0106
+    z 4.2: b_F = -0.7035  beta_F =  0.00  k_s =  278.79 h/Mpc  sigma_th =  17.4 km/s  a_SiIII = +0.0048  a_SiII = +0.0141
+    z 4.4: b_F = -0.7564  beta_F =  0.62  k_s =  300.00 h/Mpc  sigma_th =  15.1 km/s  a_SiIII = -0.0028  a_SiII = +0.0013
+  B0v (gas density standard, velocities of the matter), k_c = 0.76: chi2 = 1106.9, Delta chi2 = +181.7 against the standard model (13.5 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +29.5, 2.4: +28.9, 2.6: +16.8, 2.8: +19.5, 3.0: +14.7, 3.2: +20.6, 3.4: +22.7, 3.6: +5.0, 3.8: +4.5, 4.0: -0.0, 4.2: +2.3, 4.4: -1.8
+    z 2.2: b_F = -0.1859  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  29.9 km/s  a_SiIII = +0.0441  a_SiII = +0.0132
+    z 2.4: b_F = -0.2142  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  28.6 km/s  a_SiIII = +0.0404  a_SiII = +0.0157
+    z 2.6: b_F = -0.2474  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.9 km/s  a_SiIII = +0.0322  a_SiII = +0.0092
+    z 2.8: b_F = -0.2815  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  30.0 km/s  a_SiIII = +0.0382  a_SiII = +0.0108
+    z 3.0: b_F = -0.3232  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  25.9 km/s  a_SiIII = +0.0277  a_SiII = +0.0096
+    z 3.2: b_F = -0.3684  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  24.7 km/s  a_SiIII = +0.0228  a_SiII = +0.0068
+    z 3.4: b_F = -0.4238  beta_F =  0.00  k_s =  117.61 h/Mpc  sigma_th =  19.6 km/s  a_SiIII = +0.0196  a_SiII = +0.0049
+    z 3.6: b_F = -0.4755  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  19.6 km/s  a_SiIII = +0.0189  a_SiII = -0.0057
+    z 3.8: b_F = -0.5466  beta_F =  0.00  k_s =  240.50 h/Mpc  sigma_th =  20.6 km/s  a_SiIII = +0.0194  a_SiII = +0.0042
+    z 4.0: b_F = -0.6274  beta_F =  0.00  k_s =   59.93 h/Mpc  sigma_th =  13.9 km/s  a_SiIII = +0.0066  a_SiII = -0.0106
+    z 4.2: b_F = -0.7030  beta_F =  0.00  k_s =  300.00 h/Mpc  sigma_th =  17.5 km/s  a_SiIII = +0.0048  a_SiII = +0.0141
+    z 4.4: b_F = -0.7519  beta_F =  0.63  k_s =  300.00 h/Mpc  sigma_th =  14.7 km/s  a_SiIII = -0.0029  a_SiII = +0.0016
+  B0v, moving cutoff, contrast 0.8: chi2 = 957.2, Delta chi2 = +32.0 against the standard model (5.7 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +26.1, 2.4: +9.2, 2.6: +3.6, 2.8: -1.0, 3.0: -1.0, 3.2: -3.6, 3.4: -2.6, 3.6: +0.5, 3.8: +0.5, 4.0: -0.0, 4.2: -0.0, 4.4: -0.0
+    z 2.2: b_F = -0.1759  beta_F =  0.33  k_s =  300.00 h/Mpc  sigma_th =  26.8 km/s  a_SiIII = +0.0437  a_SiII = +0.0134
+    z 2.4: b_F = -0.1843  beta_F =  0.85  k_s =  300.00 h/Mpc  sigma_th =  19.7 km/s  a_SiIII = +0.0396  a_SiII = +0.0160
+    z 2.6: b_F = -0.2239  beta_F =  0.56  k_s =  300.00 h/Mpc  sigma_th =  19.9 km/s  a_SiIII = +0.0314  a_SiII = +0.0094
+    z 2.8: b_F = -0.2467  beta_F =  0.70  k_s =  300.00 h/Mpc  sigma_th =  23.4 km/s  a_SiIII = +0.0367  a_SiII = +0.0111
+    z 3.0: b_F = -0.2861  beta_F =  0.68  k_s =  131.56 h/Mpc  sigma_th =  18.8 km/s  a_SiIII = +0.0267  a_SiII = +0.0099
+    z 3.2: b_F = -0.3218  beta_F =  0.76  k_s =   89.81 h/Mpc  sigma_th =  16.5 km/s  a_SiIII = +0.0212  a_SiII = +0.0073
+    z 3.4: b_F = -0.3706  beta_F =  0.79  k_s =   36.31 h/Mpc  sigma_th =   8.2 km/s  a_SiIII = +0.0186  a_SiII = +0.0055
+    z 3.6: b_F = -0.4413  beta_F =  0.46  k_s =   79.43 h/Mpc  sigma_th =  14.1 km/s  a_SiIII = +0.0176  a_SiII = -0.0050
+    z 3.8: b_F = -0.5012  beta_F =  0.55  k_s =   54.59 h/Mpc  sigma_th =  14.4 km/s  a_SiIII = +0.0180  a_SiII = +0.0050
+    z 4.0: b_F = -0.6272  beta_F =  0.00  k_s =   59.50 h/Mpc  sigma_th =  13.8 km/s  a_SiIII = +0.0067  a_SiII = -0.0108
+    z 4.2: b_F = -0.6115  beta_F =  0.89  k_s =   27.19 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0027  a_SiII = +0.0161
+    z 4.4: b_F = -0.8199  beta_F =  0.00  k_s =   43.44 h/Mpc  sigma_th =  10.1 km/s  a_SiIII = -0.0039  a_SiII = +0.0017
+  B0v, moving cutoff, contrast 1.0: chi2 = 918.7, Delta chi2 = -6.6 against the standard model (0.0 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: -0.6, 2.4: -2.0, 2.6: -1.0, 2.8: -0.9, 3.0: -0.5, 3.2: -1.1, 3.4: +0.1, 3.6: +0.1, 3.8: +0.1, 4.0: -0.0, 4.2: +0.1, 4.4: +0.0
+    z 2.2: b_F = -0.1547  beta_F =  0.95  k_s =  300.00 h/Mpc  sigma_th =  25.3 km/s  a_SiIII = +0.0438  a_SiII = +0.0132
+    z 2.4: b_F = -0.1776  beta_F =  1.18  k_s =   19.95 h/Mpc  sigma_th =  15.0 km/s  a_SiIII = +0.0398  a_SiII = +0.0159
+    z 2.6: b_F = -0.2176  beta_F =  0.85  k_s =   26.04 h/Mpc  sigma_th =  14.4 km/s  a_SiIII = +0.0310  a_SiII = +0.0094
+    z 2.8: b_F = -0.2477  beta_F =  0.86  k_s =   22.85 h/Mpc  sigma_th =  21.8 km/s  a_SiIII = +0.0369  a_SiII = +0.0112
+    z 3.0: b_F = -0.2850  beta_F =  0.94  k_s =   14.28 h/Mpc  sigma_th =   9.5 km/s  a_SiIII = +0.0264  a_SiII = +0.0100
+    z 3.2: b_F = -0.3193  beta_F =  1.05  k_s =   12.09 h/Mpc  sigma_th =   3.1 km/s  a_SiIII = +0.0211  a_SiII = +0.0074
+    z 3.4: b_F = -0.3773  beta_F =  0.85  k_s =   14.19 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0186  a_SiII = +0.0055
+    z 3.6: b_F = -0.4351  beta_F =  0.68  k_s =   22.78 h/Mpc  sigma_th =  10.1 km/s  a_SiIII = +0.0174  a_SiII = -0.0049
+    z 3.8: b_F = -0.4918  beta_F =  0.80  k_s =   17.66 h/Mpc  sigma_th =  10.0 km/s  a_SiIII = +0.0176  a_SiII = +0.0053
+    z 4.0: b_F = -0.6272  beta_F =  0.00  k_s =   59.47 h/Mpc  sigma_th =  13.8 km/s  a_SiIII = +0.0067  a_SiII = -0.0108
+    z 4.2: b_F = -0.6120  beta_F =  0.99  k_s =   15.06 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0027  a_SiII = +0.0160
+    z 4.4: b_F = -0.8200  beta_F =  0.00  k_s =   43.35 h/Mpc  sigma_th =  10.1 km/s  a_SiIII = -0.0039  a_SiII = +0.0017
+  B0v, moving cutoff, contrast 1.2: chi2 = 923.6, Delta chi2 = -1.7 against the standard model (0.0 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: -0.5, 2.4: -0.5, 2.6: -0.3, 2.8: -0.2, 3.0: -0.1, 3.2: -0.2, 3.4: +0.4, 3.6: +0.0, 3.8: +0.0, 4.0: -0.0, 4.2: +0.0, 4.4: +0.0
+    z 2.2: b_F = -0.1586  beta_F =  0.86  k_s =   81.68 h/Mpc  sigma_th =  28.4 km/s  a_SiIII = +0.0440  a_SiII = +0.0131
+    z 2.4: b_F = -0.1791  beta_F =  1.28  k_s =    9.02 h/Mpc  sigma_th =  13.7 km/s  a_SiIII = +0.0397  a_SiII = +0.0160
+    z 2.6: b_F = -0.2176  beta_F =  0.97  k_s =   12.81 h/Mpc  sigma_th =  13.1 km/s  a_SiIII = +0.0310  a_SiII = +0.0095
+    z 2.8: b_F = -0.2494  beta_F =  0.86  k_s =   18.30 h/Mpc  sigma_th =  25.2 km/s  a_SiIII = +0.0371  a_SiII = +0.0113
+    z 3.0: b_F = -0.2856  beta_F =  0.98  k_s =   11.21 h/Mpc  sigma_th =  12.8 km/s  a_SiIII = +0.0264  a_SiII = +0.0100
+    z 3.2: b_F = -0.3183  beta_F =  1.12  k_s =    9.32 h/Mpc  sigma_th =   6.0 km/s  a_SiIII = +0.0210  a_SiII = +0.0075
+    z 3.4: b_F = -0.3747  beta_F =  0.94  k_s =   10.87 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0185  a_SiII = +0.0056
+    z 3.6: b_F = -0.4312  beta_F =  0.78  k_s =   16.77 h/Mpc  sigma_th =  10.1 km/s  a_SiIII = +0.0172  a_SiII = -0.0048
+    z 3.8: b_F = -0.4942  beta_F =  0.79  k_s =   17.00 h/Mpc  sigma_th =  12.8 km/s  a_SiIII = +0.0177  a_SiII = +0.0052
+    z 4.0: b_F = -0.6265  beta_F =  0.00  k_s =   61.50 h/Mpc  sigma_th =  14.0 km/s  a_SiIII = +0.0067  a_SiII = -0.0108
+    z 4.2: b_F = -0.6106  beta_F =  1.03  k_s =   12.85 h/Mpc  sigma_th =   0.2 km/s  a_SiIII = +0.0026  a_SiII = +0.0160
+    z 4.4: b_F = -0.8200  beta_F =  0.00  k_s =   43.37 h/Mpc  sigma_th =  10.1 km/s  a_SiIII = -0.0039  a_SiII = +0.0017
+
+2. The fits with the covariance as published (statistical plus systematic): 755 points, 6 nuisance parameters per redshift, 683 degrees of freedom
+  the standard model: chi2 = 2430.7 (all redshifts fitted together on the full covariance); 2456.4 with each redshift's own fit on the full covariance; 1880.5 on the per-redshift blocks alone
+    z 2.2 (49 pts): chi2  311.1 (own fit, block);  b_F = -0.1590  beta_F =  0.77  k_s =  300.00 h/Mpc  sigma_th =  41.7 km/s  a_SiIII = +0.0442  a_SiII = +0.0137
+    z 2.4 (52 pts): chi2  311.6 (own fit, block);  b_F = -0.1813  beta_F =  0.84  k_s =  300.00 h/Mpc  sigma_th =  45.5 km/s  a_SiIII = +0.0403  a_SiII = +0.0169
+    z 2.6 (55 pts): chi2  264.9 (own fit, block);  b_F = -0.2193  beta_F =  0.96  k_s =   11.19 h/Mpc  sigma_th =  20.0 km/s  a_SiIII = +0.0287  a_SiII = +0.0088
+    z 2.8 (58 pts): chi2  207.9 (own fit, block);  b_F = -0.2537  beta_F =  0.53  k_s =  300.00 h/Mpc  sigma_th =  39.7 km/s  a_SiIII = +0.0348  a_SiII = +0.0104
+    z 3.0 (61 pts): chi2  151.7 (own fit, block);  b_F = -0.2863  beta_F =  0.93  k_s =   13.30 h/Mpc  sigma_th =  25.5 km/s  a_SiIII = +0.0225  a_SiII = +0.0094
+    z 3.2 (63 pts): chi2  123.0 (own fit, block);  b_F = -0.3158  beta_F =  1.19  k_s =    8.18 h/Mpc  sigma_th =  11.5 km/s  a_SiIII = +0.0193  a_SiII = +0.0075
+    z 3.4 (65 pts): chi2   93.4 (own fit, block);  b_F = -0.3716  beta_F =  1.02  k_s =    9.37 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0181  a_SiII = +0.0056
+    z 3.6 (67 pts): chi2   91.8 (own fit, block);  b_F = -0.4293  beta_F =  0.81  k_s =   15.71 h/Mpc  sigma_th =  12.5 km/s  a_SiIII = +0.0157  a_SiII = -0.0042
+    z 3.8 (69 pts): chi2   71.9 (own fit, block);  b_F = -0.4955  beta_F =  0.77  k_s =   17.64 h/Mpc  sigma_th =  14.6 km/s  a_SiIII = +0.0173  a_SiII = +0.0054
+    z 4.0 (70 pts): chi2   78.6 (own fit, block);  b_F = -0.6250  beta_F =  0.00  k_s =   66.17 h/Mpc  sigma_th =  14.3 km/s  a_SiIII = +0.0068  a_SiII = -0.0099
+    z 4.2 (72 pts): chi2   69.3 (own fit, block);  b_F = -0.6100  beta_F =  1.05  k_s =   12.16 h/Mpc  sigma_th =   0.0 km/s  a_SiIII = +0.0023  a_SiII = +0.0161
+    z 4.4 (74 pts): chi2  105.4 (own fit, block);  b_F = -0.8174  beta_F =  0.00  k_s =   45.08 h/Mpc  sigma_th =  10.3 km/s  a_SiIII = -0.0041  a_SiII = +0.0046
+  B1, k_c = 0.5 h/Mpc comoving: chi2 = 171104.1, Delta chi2 = +168673.4 against the standard model (410.7 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +11283.3, 2.4: +16025.0, 2.6: +16273.3, 2.8: +18507.1, 3.0: +22381.6, 3.2: +20954.9, 3.4: +16516.9, 3.6: +10278.9, 3.8: +3840.3, 4.0: +3626.2, 4.2: +1515.7, 4.4: +661.9
+  B1, k_c = 0.61 h/Mpc comoving: chi2 = 176014.2, Delta chi2 = +173583.5 against the standard model (416.6 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +11232.4, 2.4: +16037.8, 2.6: +16435.1, 2.8: +18823.9, 3.0: +23027.4, 3.2: +21839.5, 3.4: +17508.7, 3.6: +11029.6, 3.8: +4080.4, 4.0: +4077.9, 4.2: +1718.5, 4.4: +760.1
+  B1, k_c = 0.76 h/Mpc comoving: chi2 = 173317.1, Delta chi2 = +170886.4 against the standard model (413.4 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +10537.7, 2.4: +15102.7, 2.6: +15631.6, 2.8: +18248.9, 3.0: +22552.0, 3.2: +21781.8, 3.4: +17789.6, 3.6: +11208.0, 3.8: +4134.9, 4.0: +4256.1, 4.2: +1812.9, 4.4: +806.1
+  B1, moving cutoff, contrast 0.8: chi2 = 17221.9, Delta chi2 = +14791.2 against the standard model (121.6 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +2445.2, 2.4: +2494.5, 2.6: +2288.4, 2.8: +1343.8, 3.0: +1015.1, 3.2: +615.0, 3.4: +754.4, 3.6: +223.1, 3.8: +103.0, 4.0: +87.9, 4.2: +25.0, 4.4: +23.3
+  B1, moving cutoff, contrast 1.0: chi2 = 3169.3, Delta chi2 = +738.6 against the standard model (27.2 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +166.8, 2.4: +72.6, 2.6: +227.6, 2.8: +41.5, 3.0: +30.5, 3.2: +20.2, 3.4: +57.1, 3.6: +14.0, 3.8: +3.0, 4.0: +12.1, 4.2: +0.1, 4.4: +2.3
+  B1, moving cutoff, contrast 1.2: chi2 = 2529.6, Delta chi2 = +98.9 against the standard model (9.9 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +22.8, 2.4: +6.4, 2.6: +4.2, 2.8: +6.5, 3.0: +0.3, 3.2: -0.1, 3.4: -0.1, 3.6: +0.6, 3.8: +0.0, 4.0: +3.5, 4.2: -0.0, 4.4: +0.3
+  B2 (z_i = 1100), k_c = 0.5 h/Mpc comoving: chi2 = 208095.4, Delta chi2 = +205664.7 against the standard model (453.5 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +12370.4, 2.4: +18069.7, 2.6: +18846.3, 2.8: +21714.2, 3.0: +27288.1, 3.2: +26526.6, 3.4: +22478.8, 3.6: +14559.5, 3.8: +5239.6, 4.0: +6159.5, 4.2: +2595.7, 4.4: +1240.8
+  B2 (z_i = 1100), k_c = 0.61 h/Mpc comoving: chi2 = 201275.0, Delta chi2 = +198844.4 against the standard model (445.9 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +11945.5, 2.4: +17376.6, 2.6: +18153.1, 2.8: +21007.4, 3.0: +26377.1, 3.2: +25647.4, 3.4: +21628.3, 3.6: +13996.9, 3.8: +5040.4, 4.0: +5865.6, 4.2: +2494.2, 4.4: +1181.9
+  B2 (z_i = 1100), k_c = 0.76 h/Mpc comoving: chi2 = 190904.9, Delta chi2 = +188474.2 against the standard model (434.1 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +11283.5, 2.4: +16383.5, 2.6: +17077.2, 2.8: +19925.3, 3.0: +24930.6, 3.2: +24234.4, 3.4: +20237.7, 3.6: +13093.2, 3.8: +4737.3, 4.0: +5411.8, 4.2: +2329.1, 4.4: +1085.6
+  B2 (z_i = 1100), moving cutoff, contrast 0.8: chi2 = 24349.5, Delta chi2 = +21918.8 against the standard model (148.1 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +3472.0, 2.4: +3765.2, 2.6: +3272.4, 2.8: +2149.5, 3.0: +1641.4, 3.2: +975.0, 3.4: +1068.1, 3.6: +310.1, 3.8: +145.6, 4.0: +115.6, 4.2: +36.2, 4.4: +30.9
+  B2 (z_i = 1100), moving cutoff, contrast 1.0: chi2 = 3574.9, Delta chi2 = +1144.2 against the standard model (33.8 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +249.4, 2.4: +128.5, 2.6: +349.7, 2.8: +64.9, 3.0: +52.1, 3.2: +37.7, 3.4: +101.6, 3.6: +21.4, 3.8: +5.6, 4.0: +15.5, 4.2: +0.7, 4.4: +3.2
+  B2 (z_i = 1100), moving cutoff, contrast 1.2: chi2 = 2545.6, Delta chi2 = +114.9 against the standard model (10.7 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +24.8, 2.4: +7.8, 2.6: +13.3, 2.8: +7.6, 3.0: +0.7, 3.2: -0.0, 3.4: -0.0, 3.6: +0.8, 3.8: +0.0, 4.0: +4.0, 4.2: -0.0, 4.4: +0.4
+  B2 (z_i = 30), k_c = 0.61 h/Mpc comoving: chi2 = 79767.1, Delta chi2 = +77336.4 against the standard model (278.1 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +8174.2, 2.4: +9938.4, 2.6: +9093.0, 2.8: +9284.2, 3.0: +9022.9, 3.2: +7537.2, 3.4: +4935.0, 3.6: +2783.7, 3.8: +1146.1, 4.0: +561.0, 4.2: +261.3, 4.4: +71.3
+  B2 (z_i = 30), moving cutoff, contrast 1.0: chi2 = 2782.3, Delta chi2 = +351.6 against the standard model (18.8 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +92.4, 2.4: +30.7, 2.6: +79.0, 2.8: +24.4, 3.0: +9.5, 3.2: +1.5, 3.4: +1.1, 3.6: +3.8, 3.8: +0.8, 4.0: +6.0, 4.2: -0.0, 4.4: +0.7
+  B2 (z_i = 10), k_c = 0.61 h/Mpc comoving: chi2 = 11097.7, Delta chi2 = +8667.0 against the standard model (93.1 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +1726.1, 2.4: +1630.7, 2.6: +1221.5, 2.8: +970.5, 3.0: +601.4, 3.2: +421.1, 3.4: +169.7, 3.6: +50.2, 3.8: +22.7, 4.0: +3.3, 4.2: +5.0, 4.4: -2.6
+  B2 (z_i = 10), moving cutoff, contrast 1.0: chi2 = 2534.7, Delta chi2 = +104.0 against the standard model (10.2 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +33.7, 2.4: +6.2, 2.6: +2.1, 2.8: +4.8, 3.0: -0.2, 3.2: -0.9, 3.4: -1.1, 3.6: +0.1, 3.8: +0.1, 4.0: +1.0, 4.2: -0.0, 4.4: +0.0
+  B0v (gas density standard, velocities of the matter), k_c = 0.5: chi2 = 2800.2, Delta chi2 = +369.5 against the standard model (19.2 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +61.1, 2.4: +66.6, 2.6: +32.9, 2.8: +34.1, 3.0: +25.6, 3.2: +30.8, 3.4: +27.8, 3.6: +6.5, 3.8: +5.2, 4.0: -0.6, 4.2: +2.4, 4.4: -0.9
+  B0v (gas density standard, velocities of the matter), k_c = 0.61: chi2 = 2799.3, Delta chi2 = +368.6 against the standard model (19.2 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +61.1, 2.4: +66.6, 2.6: +32.9, 2.8: +34.1, 3.0: +25.6, 3.2: +30.8, 3.4: +27.8, 3.6: +6.5, 3.8: +5.2, 4.0: -0.3, 4.2: +2.4, 4.4: -2.0
+  B0v (gas density standard, velocities of the matter), k_c = 0.76: chi2 = 2798.3, Delta chi2 = +367.7 against the standard model (19.2 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +61.1, 2.4: +66.6, 2.6: +32.9, 2.8: +34.1, 3.0: +25.6, 3.2: +30.8, 3.4: +27.8, 3.6: +6.5, 3.8: +5.2, 4.0: -0.0, 4.2: +2.4, 4.4: -2.8
+  B0v, moving cutoff, contrast 0.8: chi2 = 2603.1, Delta chi2 = +172.4 against the standard model (13.1 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +59.8, 2.4: +39.4, 2.6: +5.9, 2.8: +8.0, 3.0: -0.2, 3.2: -4.5, 3.4: -3.3, 3.6: +0.8, 3.8: +0.7, 4.0: +0.0, 4.2: -0.0, 4.4: +0.0
+  B0v, moving cutoff, contrast 1.0: chi2 = 2450.5, Delta chi2 = +19.8 against the standard model (4.5 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: +4.0, 2.4: -2.4, 2.6: -2.6, 2.8: +0.4, 3.0: -0.1, 3.2: -1.3, 3.4: +0.1, 3.6: +0.2, 3.8: +0.2, 4.0: -0.0, 4.2: +0.1, 4.4: +0.0
+  B0v, moving cutoff, contrast 1.2: chi2 = 2432.6, Delta chi2 = +1.9 against the standard model (1.4 sigma for one parameter)
+    Delta chi2 per redshift (each redshift fitted alone on its block): 2.2: -0.4, 2.4: -0.8, 2.6: -0.8, 2.8: +0.1, 3.0: -0.1, 3.2: -0.3, 3.4: +0.4, 3.6: +0.0, 3.8: +0.0, 4.0: +0.0, 4.2: +0.0, 4.4: +0.0
+
+3. The ratio of the model's P1D to the standard model's, (a) at the standard model's best-fit nuisance parameters (the physical suppression), (b) each at its own best fit (what the data see), at k (s/km) = 0.00125, 0.0025, 0.005, 0.01, 0.015, 0.02, 0.03, 0.04; a dash where the bin lies outside the cuts
+  B1, k_c = 0.5 h/Mpc comoving
+    z 2.2  (a)  0.369   0.19 0.0668  0.025 0.0245 0.0245    -      -     (b)  0.545  0.579  0.143  0.045  0.070  0.112    -      -  
+    z 2.4  (a)  0.447  0.231 0.0764 0.0251 0.0245 0.0245    -      -     (b)  0.826  0.719  0.186  0.073  0.099  0.154    -      -  
+    z 2.6  (a)  0.395  0.196 0.0649 0.0249 0.0245 0.0245    -      -     (b)  0.728  0.739  0.177  0.065  0.087  0.136    -      -  
+    z 2.8  (a)  0.366  0.175 0.0578 0.0247 0.0245 0.0245 0.0245    -     (b)  0.662  0.718  0.169  0.064  0.096  0.172  0.157    -  
+    z 3.0  (a)  0.386  0.182 0.0581 0.0247 0.0245 0.0245 0.0245    -     (b)  0.910  0.911  0.215  0.090  0.119  0.202  0.154    -  
+    z 3.2  (a)  0.401  0.186 0.0573 0.0247 0.0245 0.0245 0.0245    -     (b)  0.845  0.926  0.207  0.083  0.112  0.200  0.138    -  
+    z 3.4  (a)  0.382  0.172 0.0529 0.0246 0.0245 0.0245 0.0245    -     (b)  0.903  1.060  0.229  0.096  0.125  0.236  0.159    -  
+    z 3.6  (a)  0.338  0.147 0.0465 0.0246 0.0245 0.0245 0.0245    -     (b)  0.958  1.170  0.251  0.102  0.137  0.260  0.169    -  
+    z 3.8  (a)  0.337  0.143 0.0449 0.0245 0.0245 0.0245 0.0245    -     (b)  0.804  0.886  0.197  0.086  0.111  0.201  0.130    -  
+    z 4.0  (a)  0.225 0.0873 0.0338 0.0245 0.0245 0.0245 0.0245    -     (b)  1.410  1.522  0.354  0.174  0.213  0.391  0.276    -  
+    z 4.2  (a)  0.365   0.15 0.0443 0.0245 0.0245 0.0245 0.0245 0.0245   (b)  1.416  1.660  0.351  0.158  0.211  0.425  0.294  0.144
+    z 4.4  (a)  0.222 0.0831 0.0324 0.0245 0.0245 0.0245 0.0245 0.0245   (b)  1.481  1.740  0.395  0.190  0.265  0.533  0.416  0.250
+  B1, k_c = 0.61 h/Mpc comoving
+    z 2.2  (a)  0.424  0.255  0.107 0.0274 0.0245 0.0245    -      -     (b)  0.519  0.577  0.217  0.033  0.041  0.058    -      -  
+    z 2.4  (a)  0.509  0.311  0.127 0.0279 0.0245 0.0245    -      -     (b)  0.773  0.697  0.274  0.049  0.055  0.072    -      -  
+    z 2.6  (a)  0.455  0.267  0.107 0.0269 0.0245 0.0245    -      -     (b)  0.714  0.723  0.197  0.056  0.071  0.108    -      -  
+    z 2.8  (a)  0.424  0.241 0.0942 0.0263 0.0245 0.0245 0.0245    -     (b)  0.664  0.705  0.188  0.056  0.079  0.136  0.145    -  
+    z 3.0  (a)  0.447  0.253 0.0961 0.0262 0.0245 0.0245 0.0245    -     (b)  0.885  0.882  0.232  0.075  0.095  0.153  0.133    -  
+    z 3.2  (a)  0.463  0.259 0.0958  0.026 0.0245 0.0245 0.0245    -     (b)  0.790  0.879  0.213  0.066  0.085  0.145  0.111    -  
+    z 3.4  (a)  0.444  0.242 0.0878 0.0257 0.0245 0.0245 0.0245    -     (b)  0.835  1.004  0.232  0.075  0.093  0.169  0.125    -  
+    z 3.6  (a)  0.397  0.208 0.0748 0.0253 0.0245 0.0245 0.0245    -     (b)  0.900  1.110  0.252  0.080  0.103  0.185  0.133    -  
+    z 3.8  (a)  0.397  0.205 0.0721 0.0252 0.0245 0.0245 0.0245    -     (b)  0.757  0.834  0.195  0.068  0.083  0.141  0.102    -  
+    z 4.0  (a)  0.275  0.126 0.0475 0.0247 0.0245 0.0245 0.0245    -     (b)  1.347  1.462  0.353  0.137  0.162  0.277  0.213    -  
+    z 4.2  (a)  0.428  0.217 0.0725  0.025 0.0245 0.0245 0.0245 0.0245   (b)  1.362  1.597  0.345  0.125  0.161  0.302  0.231  0.137
+    z 4.4  (a)  0.272  0.121  0.045 0.0247 0.0245 0.0245 0.0245 0.0245   (b)  1.415  1.725  0.391  0.147  0.204  0.384  0.324  0.225
+  B1, k_c = 0.76 h/Mpc comoving
+    z 2.2  (a)  0.481   0.33   0.17 0.0365 0.0251 0.0245    -      -     (b)  0.633  0.667  0.354  0.059  0.045  0.056    -      -  
+    z 2.4  (a)  0.572  0.401  0.206 0.0392 0.0252 0.0245    -      -     (b)  0.835  0.774  0.418  0.074  0.055  0.065    -      -  
+    z 2.6  (a)  0.517   0.35  0.174 0.0354 0.0249 0.0245    -      -     (b)  0.678  0.716  0.352  0.058  0.045  0.056    -      -  
+    z 2.8  (a)  0.485  0.319  0.154 0.0329 0.0248 0.0245 0.0245    -     (b)  0.698  0.737  0.353  0.059  0.050  0.066  0.100    -  
+    z 3.0  (a)  0.511  0.336   0.16 0.0328 0.0247 0.0245 0.0245    -     (b)  0.856  0.845  0.402  0.068  0.056  0.070  0.090    -  
+    z 3.2  (a)  0.528  0.346  0.161 0.0323 0.0247 0.0245 0.0245    -     (b)  0.731  0.804  0.343  0.055  0.047  0.063  0.072    -  
+    z 3.4  (a)  0.509  0.326  0.149 0.0309 0.0246 0.0245 0.0245    -     (b)  0.765  0.872  0.352  0.057  0.048  0.065  0.069    -  
+    z 3.6  (a)   0.46  0.284  0.126 0.0292 0.0246 0.0245 0.0245    -     (b)  0.876  1.089  0.295  0.070  0.082  0.138  0.109    -  
+    z 3.8  (a)  0.461  0.281  0.122 0.0286 0.0246 0.0245 0.0245    -     (b)  0.747  0.800  0.226  0.060  0.066  0.103  0.082    -  
+    z 4.0  (a)  0.332  0.177 0.0748 0.0262 0.0245 0.0245 0.0245    -     (b)  1.315  1.401  0.406  0.117  0.126  0.197  0.166    -  
+    z 4.2  (a)  0.495    0.3  0.125 0.0282 0.0245 0.0245 0.0245 0.0245   (b)  1.331  1.534  0.393  0.107  0.124  0.216  0.180  0.127
+    z 4.4  (a)   0.33  0.172 0.0708 0.0258 0.0245 0.0245 0.0245 0.0245   (b)  1.378  1.684  0.445  0.122  0.155  0.265  0.232  0.175
+  B1, moving cutoff, contrast 0.8
+    z 2.2  (a)   0.69  0.616  0.509  0.279  0.138 0.0685    -      -     (b)  0.835  0.962  0.924  0.622  0.376  0.215    -      -  
+    z 2.4  (a)  0.811  0.755  0.662   0.42  0.235  0.123    -      -     (b)  0.857  0.974  0.955  0.711  0.465  0.281    -      -  
+    z 2.6  (a)  0.788  0.731  0.643  0.426  0.255  0.143    -      -     (b)  0.774  0.922  0.914  0.713  0.500  0.318    -      -  
+    z 2.8  (a)  0.779  0.722  0.639  0.439  0.278  0.166 0.0612    -     (b)  0.818  0.963  0.987  0.847  0.653  0.470  0.257    -  
+    z 3.0  (a)  0.828  0.782  0.711  0.526   0.36  0.233 0.0915    -     (b)  0.819  0.957  0.992  0.881  0.699  0.511  0.257    -  
+    z 3.2  (a)  0.861  0.823  0.762  0.594  0.433  0.299   0.13    -     (b)  0.818  0.951  0.990  0.911  0.759  0.585  0.317    -  
+    z 3.4  (a)  0.868  0.831  0.775  0.623  0.474  0.344  0.165    -     (b)  0.787  0.928  0.975  0.924  0.798  0.638  0.362    -  
+    z 3.6  (a)  0.843  0.802  0.743  0.598  0.462  0.344  0.176    -     (b)  0.866  0.973  1.002  0.938  0.809  0.662  0.402    -  
+    z 3.8  (a)   0.86  0.823  0.771  0.638  0.511  0.396   0.22    -     (b)  0.864  0.958  0.994  0.952  0.854  0.728  0.495    -  
+    z 4.0  (a)  0.785   0.72  0.646  0.495  0.377  0.285  0.158    -     (b)  0.862  0.969  1.017  0.987  0.874  0.747  0.516    -  
+    z 4.2  (a)   0.91  0.886   0.85  0.751  0.645  0.539  0.353  0.213   (b)  0.888  0.970  1.008  0.986  0.932  0.830  0.623  0.437
+    z 4.4  (a)  0.826  0.771  0.708  0.575  0.465  0.374  0.235  0.143   (b)  0.851  0.956  1.022  1.032  0.958  0.856  0.657  0.473
+  B1, moving cutoff, contrast 1.0
+    z 2.2  (a)   0.78  0.732  0.663  0.494  0.347  0.233    -      -     (b)  0.845  0.962  0.979  0.888  0.766  0.638    -      -  
+    z 2.4  (a)   0.89  0.863  0.815  0.674  0.527  0.393    -      -     (b)  0.909  0.979  0.985  0.917  0.817  0.702    -      -  
+    z 2.6  (a)  0.873  0.842  0.795  0.666  0.536  0.415    -      -     (b)  0.860  0.949  0.971  0.925  0.840  0.733    -      -  
+    z 2.8  (a)  0.864  0.832  0.785  0.666  0.548  0.438  0.261    -     (b)  0.943  0.991  1.001  0.968  0.922  0.875  0.813    -  
+    z 3.0  (a)  0.907  0.884  0.849  0.752  0.649  0.547  0.363    -     (b)  0.950  0.990  0.997  0.965  0.914  0.851  0.721    -  
+    z 3.2  (a)  0.931  0.914  0.887  0.809  0.721   0.63  0.454    -     (b)  0.963  0.992  0.997  0.975  0.938  0.890  0.783    -  
+    z 3.4  (a)  0.937  0.921  0.896  0.828  0.752  0.671  0.512    -     (b)  0.943  0.980  0.992  0.982  0.954  0.910  0.802    -  
+    z 3.6  (a)  0.919  0.898   0.87  0.798  0.724  0.649  0.504    -     (b)  0.965  0.996  1.001  0.980  0.946  0.905  0.815    -  
+    z 3.8  (a)  0.931  0.914  0.889  0.828  0.764  0.698  0.567    -     (b)  0.970  0.994  1.003  0.996  0.980  0.959  0.924    -  
+    z 4.0  (a)  0.873  0.835   0.79  0.695  0.614  0.541  0.417    -     (b)  0.944  0.992  1.011  0.999  0.966  0.928  0.862    -  
+    z 4.2  (a)  0.964  0.955  0.942  0.905  0.864  0.818  0.719  0.614   (b)  0.988  0.995  0.999  0.997  0.993  0.983  0.961  0.934
+    z 4.4  (a)  0.908  0.879  0.845  0.771  0.705  0.645  0.536   0.44   (b)  0.945  0.987  1.012  1.015  0.996  0.968  0.922  0.876
+  B1, moving cutoff, contrast 1.2
+    z 2.2  (a)  0.845  0.814  0.769  0.657  0.549  0.448    -      -     (b)  0.947  0.993  1.004  0.986  0.969  0.963    -      -  
+    z 2.4  (a)  0.941  0.928  0.904  0.834  0.751  0.663    -      -     (b)  0.986  0.998  1.001  0.996  0.991  0.990    -      -  
+    z 2.6  (a)  0.929  0.913  0.889  0.821  0.747   0.67    -      -     (b)  0.968  0.992  1.000  0.993  0.980  0.966    -      -  
+    z 2.8  (a)  0.922  0.904  0.879  0.814  0.746  0.677   0.54    -     (b)  0.983  1.000  1.006  1.008  1.016  1.038  1.140    -  
+    z 3.0  (a)  0.954  0.943  0.927  0.883  0.833  0.779  0.663    -     (b)  0.993  0.999  1.002  1.002  1.002  1.005  1.025    -  
+    z 3.2  (a)   0.97  0.962  0.951  0.919  0.881  0.838  0.744    -     (b)  1.001  1.000  1.000  1.000  1.001  1.002  1.003    -  
+    z 3.4  (a)  0.974  0.967  0.957   0.93  0.898  0.863  0.785    -     (b)  1.000  1.000  1.000  1.000  1.000  1.000  1.001    -  
+    z 3.6  (a)  0.962  0.953  0.941  0.909  0.876  0.841  0.767    -     (b)  0.994  1.000  1.002  1.001  1.000  0.999  1.003    -  
+    z 3.8  (a)   0.97  0.963  0.953  0.928  0.901  0.873  0.811    -     (b)  0.996  0.999  1.001  1.001  1.000  1.000  1.002    -  
+    z 4.0  (a)   0.93  0.909  0.884   0.83  0.782  0.737  0.655    -     (b)  0.980  1.002  1.010  1.004  0.995  0.988  0.995    -  
+    z 4.2  (a)  0.988  0.985   0.98  0.968  0.954  0.939  0.903  0.861   (b)  0.996  0.998  0.999  1.001  1.001  1.001  1.000  0.999
+    z 4.4  (a)  0.957  0.943  0.927  0.891  0.859  0.828   0.77  0.713   (b)  0.993  1.003  1.007  1.002  0.997  0.992  0.995  1.010
+  B2 (z_i = 1100), k_c = 0.5 h/Mpc comoving
+    z 2.2  (a)  0.333  0.145 0.0288 0.000842 0.000719 0.000718    -      -     (b)  0.278  0.371  0.055  0.001  0.001  0.002    -      -  
+    z 2.4  (a)   0.41  0.181 0.0349 0.000922 0.000783 0.000782    -      -     (b)  0.403  0.512  0.070  0.001  0.001  0.003    -      -  
+    z 2.6  (a)  0.358  0.149 0.0268 0.00094 0.000848 0.000848    -      -     (b)  0.344  0.485  0.059  0.001  0.001  0.003    -      -  
+    z 2.8  (a)  0.328   0.13 0.0219 0.00098 0.000915 0.000915 0.000915    -     (b)  0.330  0.446  0.052  0.001  0.001  0.003  0.004    -  
+    z 3.0  (a)  0.348  0.136 0.0218 0.00104 0.000984 0.000984 0.000984    -     (b)  0.422  0.593  0.061  0.001  0.002  0.004  0.004    -  
+    z 3.2  (a)  0.363  0.139 0.0211 0.0011 0.00105 0.00105 0.00105    -     (b)  0.385  0.551  0.052  0.001  0.002  0.004  0.004    -  
+    z 3.4  (a)  0.344  0.126 0.0182 0.00116 0.00112 0.00112 0.00112    -     (b)  0.426  0.640  0.054  0.002  0.002  0.005  0.005    -  
+    z 3.6  (a)  0.301  0.104 0.0141 0.00122 0.0012 0.0012 0.0012    -     (b)  0.526  0.728  0.060  0.002  0.003  0.006  0.006    -  
+    z 3.8  (a)    0.3  0.101 0.0131 0.00129 0.00127 0.00127 0.00127    -     (b)  0.485  0.553  0.046  0.002  0.003  0.005  0.005    -  
+    z 4.0  (a)  0.189 0.0523 0.00652 0.00135 0.00135 0.00135 0.00135    -     (b)  0.938  0.955  0.082  0.004  0.006  0.010  0.009    -  
+    z 4.2  (a)  0.327  0.106 0.0127 0.00144 0.00142 0.00142 0.00142 0.00142   (b)  0.918  1.007  0.073  0.004  0.006  0.011  0.010  0.007
+    z 4.4  (a)  0.186 0.0486 0.00582 0.00151 0.0015 0.0015 0.0015 0.0015   (b)  0.978  1.095  0.080  0.004  0.007  0.013  0.012  0.008
+  B2 (z_i = 1100), k_c = 0.61 h/Mpc comoving
+    z 2.2  (a)  0.389  0.211 0.0639 0.00162 0.000728 0.000719    -      -     (b)  0.321  0.459  0.115  0.002  0.001  0.001    -      -  
+    z 2.4  (a)  0.475  0.262  0.079 0.00183 0.000793 0.000783    -      -     (b)  0.569  0.588  0.156  0.003  0.001  0.002    -      -  
+    z 2.6  (a)   0.42  0.221 0.0625 0.00157 0.000854 0.000848    -      -     (b)  0.463  0.541  0.129  0.002  0.001  0.002    -      -  
+    z 2.8  (a)  0.388  0.196 0.0524 0.00144 0.000919 0.000915 0.000915    -     (b)  0.400  0.528  0.113  0.002  0.001  0.002  0.003    -  
+    z 3.0  (a)  0.412  0.206 0.0534 0.00147 0.000987 0.000984 0.000984    -     (b)  0.557  0.659  0.137  0.002  0.002  0.003  0.004    -  
+    z 3.2  (a)  0.428  0.212 0.0528 0.00149 0.00106 0.00105 0.00105    -     (b)  0.432  0.624  0.111  0.002  0.002  0.003  0.003    -  
+    z 3.4  (a)  0.409  0.196 0.0465 0.00147 0.00113 0.00112 0.00112    -     (b)  0.478  0.704  0.116  0.002  0.002  0.004  0.004    -  
+    z 3.6  (a)  0.362  0.164 0.0367 0.00144 0.0012 0.0012 0.0012    -     (b)  0.586  0.789  0.129  0.002  0.002  0.004  0.004    -  
+    z 3.8  (a)  0.362  0.161 0.0346 0.00147 0.00127 0.00127 0.00127    -     (b)  0.545  0.582  0.100  0.002  0.002  0.004  0.004    -  
+    z 4.0  (a)  0.239 0.0883 0.0168 0.00142 0.00135 0.00135 0.00135    -     (b)  1.017  1.000  0.177  0.005  0.005  0.007  0.007    -  
+    z 4.2  (a)  0.393  0.171 0.0345 0.00159 0.00142 0.00142 0.00142 0.00142   (b)  0.997  1.067  0.159  0.004  0.005  0.008  0.008  0.007
+    z 4.4  (a)  0.237 0.0837  0.015 0.00156 0.0015 0.0015 0.0015 0.0015   (b)  1.059  1.168  0.176  0.005  0.006  0.009  0.009  0.007
+  B2 (z_i = 1100), k_c = 0.76 h/Mpc comoving
+    z 2.2  (a)  0.449  0.287  0.123 0.00619 0.000859 0.000722    -      -     (b)  0.479  0.563  0.237  0.011  0.001  0.001    -      -  
+    z 2.4  (a)  0.541  0.356  0.154 0.00736 0.000948 0.000786    -      -     (b)  0.706  0.684  0.298  0.014  0.002  0.002    -      -  
+    z 2.6  (a)  0.485  0.306  0.125 0.00554 0.000957 0.00085    -      -     (b)  0.566  0.615  0.245  0.010  0.002  0.002    -      -  
+    z 2.8  (a)  0.452  0.276  0.108 0.00446 0.00099 0.000916 0.000915    -     (b)  0.557  0.625  0.236  0.009  0.002  0.002  0.003    -  
+    z 3.0  (a)  0.478  0.292  0.112 0.00439 0.00105 0.000985 0.000984    -     (b)  0.704  0.739  0.273  0.010  0.002  0.003  0.003    -  
+    z 3.2  (a)  0.496  0.301  0.113 0.00419 0.00111 0.00105 0.00105    -     (b)  0.564  0.692  0.223  0.007  0.002  0.003  0.003    -  
+    z 3.4  (a)  0.477  0.282  0.102 0.00368 0.00117 0.00113 0.00112    -     (b)  0.589  0.761  0.228  0.007  0.002  0.003  0.003    -  
+    z 3.6  (a)  0.428  0.241 0.0824 0.00302 0.00123 0.0012 0.0012    -     (b)  0.679  0.847  0.251  0.007  0.002  0.004  0.004    -  
+    z 3.8  (a)  0.428  0.238 0.0789 0.00286 0.00129 0.00127 0.00127    -     (b)  0.594  0.623  0.193  0.006  0.002  0.003  0.003    -  
+    z 4.0  (a)  0.298  0.139 0.0401 0.00199 0.00135 0.00135 0.00135    -     (b)  1.080  1.052  0.341  0.010  0.004  0.005  0.006    -  
+    z 4.2  (a)  0.463  0.256 0.0813 0.00282 0.00144 0.00142 0.00142 0.00142   (b)  1.068  1.147  0.314  0.009  0.004  0.006  0.006  0.006
+    z 4.4  (a)  0.296  0.134 0.0368 0.00201 0.00151 0.0015 0.0015 0.0015   (b)  1.131  1.263  0.351  0.009  0.005  0.007  0.007  0.007
+  B2 (z_i = 1100), moving cutoff, contrast 0.8
+    z 2.2  (a)  0.669  0.588  0.473   0.23 0.0892 0.0285    -      -     (b)  0.825  0.945  0.888  0.537  0.268  0.106    -      -  
+    z 2.4  (a)  0.794  0.732  0.629  0.367  0.176 0.0706    -      -     (b)  0.860  0.969  0.935  0.641  0.362  0.167    -      -  
+    z 2.6  (a)   0.77  0.707  0.612  0.377  0.199 0.0909    -      -     (b)  0.761  0.911  0.885  0.643  0.404  0.213    -      -  
+    z 2.8  (a)  0.761  0.699  0.609  0.394  0.225  0.114 0.0223    -     (b)  0.824  0.970  0.979  0.796  0.562  0.351  0.108    -  
+    z 3.0  (a)  0.813  0.762  0.684  0.482  0.306  0.176  0.045    -     (b)  0.828  0.966  0.990  0.842  0.624  0.408  0.135    -  
+    z 3.2  (a)  0.848  0.805  0.738  0.554  0.381  0.241 0.0769    -     (b)  0.826  0.960  0.990  0.878  0.693  0.490  0.195    -  
+    z 3.4  (a)  0.855  0.815  0.753  0.586  0.424  0.287  0.109    -     (b)  0.790  0.934  0.972  0.893  0.738  0.553  0.248    -  
+    z 3.6  (a)   0.83  0.784  0.721  0.563  0.416  0.292  0.123    -     (b)  0.833  0.960  0.999  0.931  0.781  0.608  0.310    -  
+    z 3.8  (a)  0.848  0.807   0.75  0.606  0.468  0.345  0.166    -     (b)  0.842  0.949  0.989  0.939  0.823  0.673  0.399    -  
+    z 4.0  (a)  0.769    0.7  0.621  0.461  0.337  0.241  0.114    -     (b)  0.842  0.960  1.016  0.984  0.854  0.706  0.438    -  
+    z 4.2  (a)  0.901  0.875  0.835  0.725  0.608  0.494  0.296  0.155   (b)  0.867  0.963  1.008  0.982  0.917  0.796  0.549  0.332
+    z 4.4  (a)  0.812  0.753  0.685  0.543  0.427  0.331  0.189 0.0985   (b)  0.830  0.947  1.021  1.035  0.948  0.830  0.596  0.382
+  B2 (z_i = 1100), moving cutoff, contrast 1.0
+    z 2.2  (a)  0.763  0.711  0.636  0.453  0.297   0.18    -      -     (b)  0.815  0.950  0.968  0.857  0.705  0.541    -      -  
+    z 2.4  (a)  0.879  0.848  0.795  0.638  0.477  0.334    -      -     (b)  0.887  0.973  0.979  0.893  0.766  0.618    -      -  
+    z 2.6  (a)  0.861  0.826  0.774  0.632  0.489   0.36    -      -     (b)  0.831  0.935  0.960  0.902  0.798  0.665    -      -  
+    z 2.8  (a)  0.852  0.816  0.765  0.634  0.506  0.388  0.204    -     (b)  0.931  0.988  0.997  0.951  0.884  0.808  0.662    -  
+    z 3.0  (a)  0.897  0.871  0.833  0.725  0.612    0.5  0.304    -     (b)  0.939  0.987  0.995  0.953  0.886  0.800  0.617    -  
+    z 3.2  (a)  0.923  0.904  0.874  0.786  0.689  0.588  0.398    -     (b)  0.953  0.989  0.994  0.964  0.914  0.848  0.694    -  
+    z 3.4  (a)   0.93  0.912  0.885  0.808  0.723  0.634  0.459    -     (b)  0.926  0.973  0.988  0.975  0.937  0.879  0.735    -  
+    z 3.6  (a)   0.91  0.888  0.856  0.777  0.695  0.613  0.456    -     (b)  0.958  0.995  1.000  0.973  0.929  0.876  0.755    -  
+    z 3.8  (a)  0.924  0.904  0.878   0.81  0.739  0.666  0.522    -     (b)  0.962  0.991  1.001  0.990  0.966  0.934  0.869    -  
+    z 4.0  (a)  0.863  0.822  0.773  0.671  0.583  0.506  0.374    -     (b)  0.937  0.990  1.011  0.997  0.956  0.910  0.822    -  
+    z 4.2  (a)   0.96   0.95  0.935  0.893  0.847  0.796  0.686   0.57   (b)  0.979  0.993  0.999  0.995  0.987  0.970  0.928  0.874
+    z 4.4  (a)    0.9  0.868  0.831  0.751   0.68  0.614  0.498  0.395   (b)  0.935  0.982  1.012  1.017  0.995  0.961  0.902  0.836
+  B2 (z_i = 1100), moving cutoff, contrast 1.2
+    z 2.2  (a)  0.832  0.798  0.749  0.627   0.51  0.401    -      -     (b)  0.933  0.989  0.999  0.970  0.935  0.902    -      -  
+    z 2.4  (a)  0.934  0.919  0.893  0.813   0.72  0.621    -      -     (b)  0.976  0.996  0.998  0.983  0.963  0.941    -      -  
+    z 2.6  (a)  0.921  0.903  0.876    0.8  0.718  0.632    -      -     (b)  0.952  0.986  0.995  0.984  0.962  0.933    -      -  
+    z 2.8  (a)  0.913  0.894  0.866  0.794  0.719  0.642  0.492    -     (b)  0.981  1.000  1.006  1.009  1.018  1.042  1.155    -  
+    z 3.0  (a)  0.949  0.937  0.918  0.868  0.812  0.751  0.623    -     (b)  0.991  0.999  1.003  1.003  1.004  1.009  1.036    -  
+    z 3.2  (a)  0.966  0.958  0.945  0.908  0.865  0.817  0.711    -     (b)  1.000  1.000  1.000  1.001  1.001  1.002  1.006    -  
+    z 3.4  (a)   0.97  0.963  0.952  0.921  0.885  0.845  0.757    -     (b)  1.000  1.000  1.000  1.000  1.000  1.001  1.001    -  
+    z 3.6  (a)  0.958  0.948  0.934  0.898  0.861  0.822  0.739    -     (b)  0.992  0.999  1.003  1.002  1.000  0.999  1.005    -  
+    z 3.8  (a)  0.967  0.958  0.947  0.919  0.889  0.857  0.788    -     (b)  0.995  0.999  1.001  1.001  1.000  0.999  1.002    -  
+    z 4.0  (a)  0.923    0.9  0.873  0.814  0.762  0.713  0.625    -     (b)  0.978  1.001  1.011  1.005  0.995  0.987  0.995    -  
+    z 4.2  (a)  0.986  0.983  0.978  0.964  0.948  0.931  0.891  0.843   (b)  0.996  0.997  0.999  1.001  1.001  1.001  1.000  0.998
+    z 4.4  (a)  0.952  0.937  0.919   0.88  0.844   0.81  0.746  0.684   (b)  0.991  1.003  1.007  1.002  0.997  0.991  0.994  1.011
+  B2 (z_i = 30), k_c = 0.61 h/Mpc comoving
+    z 2.2  (a)  0.488  0.339  0.199  0.108  0.103  0.103    -      -     (b)  1.201  0.911  0.496  0.302  0.335  0.392    -      -  
+    z 2.4  (a)  0.574  0.403  0.231  0.117  0.112  0.112    -      -     (b)  1.427  1.002  0.577  0.389  0.419  0.477    -      -  
+    z 2.6  (a)   0.53  0.369  0.218  0.125  0.121  0.121    -      -     (b)  1.344  1.036  0.588  0.396  0.418  0.473    -      -  
+    z 2.8  (a)  0.508  0.352  0.213  0.133   0.13   0.13   0.13    -     (b)  1.361  1.062  0.620  0.442  0.484  0.582  0.632    -  
+    z 3.0  (a)  0.536  0.372  0.225  0.142  0.139  0.139  0.139    -     (b)  1.546  1.169  0.706  0.526  0.550  0.623  0.596    -  
+    z 3.2  (a)  0.557  0.387  0.235   0.15  0.148  0.148  0.148    -     (b)  1.560  1.191  0.725  0.552  0.573  0.650  0.604    -  
+    z 3.4  (a)  0.546   0.38  0.236  0.159  0.157  0.157  0.157    -     (b)  1.555  1.235  0.759  0.600  0.614  0.713  0.659    -  
+    z 3.6  (a)  0.511  0.355   0.23  0.168  0.166  0.166  0.166    -     (b)  1.482  1.258  0.767  0.598  0.608  0.713  0.623    -  
+    z 3.8  (a)  0.518  0.361  0.236  0.177  0.176  0.176  0.176    -     (b)  1.304  1.119  0.691  0.553  0.556  0.656  0.573    -  
+    z 4.0  (a)   0.42  0.292  0.216  0.186  0.185  0.185  0.185    -     (b)  1.544  1.293  0.873  0.743  0.751  0.851  0.804    -  
+    z 4.2  (a)  0.558  0.391  0.257  0.196  0.195  0.195  0.195  0.195   (b)  1.603  1.351  0.863  0.730  0.743  0.896  0.856  0.777
+    z 4.4  (a)  0.433  0.306  0.232  0.205  0.205  0.205  0.205  0.205   (b)  1.490  1.296  0.897  0.791  0.821  0.960  0.952  0.922
+  B2 (z_i = 30), moving cutoff, contrast 1.0
+    z 2.2  (a)  0.807  0.766  0.706   0.56   0.43  0.325    -      -     (b)  0.887  0.977  0.993  0.933  0.856  0.788    -      -  
+    z 2.4  (a)  0.909  0.886  0.847   0.73  0.607   0.49    -      -     (b)  0.941  0.989  0.995  0.956  0.899  0.841    -      -  
+    z 2.6  (a)  0.895   0.87  0.831  0.725  0.617  0.514    -      -     (b)  0.912  0.973  0.989  0.962  0.911  0.851    -      -  
+    z 2.8  (a)  0.888  0.862  0.824  0.727   0.63  0.538  0.382    -     (b)  0.964  0.996  1.007  1.000  0.995  1.005  1.128    -  
+    z 3.0  (a)  0.926  0.908  0.881  0.805  0.723   0.64  0.487    -     (b)  0.972  0.995  1.002  0.991  0.974  0.955  0.947    -  
+    z 3.2  (a)  0.947  0.934  0.913  0.854  0.786  0.715  0.574    -     (b)  0.984  0.997  1.002  0.999  0.992  0.984  0.989    -  
+    z 3.4  (a)  0.953   0.94  0.922  0.871  0.813  0.752  0.627    -     (b)  0.982  0.995  1.000  0.998  0.991  0.980  0.961    -  
+    z 3.6  (a)  0.938  0.923  0.902  0.848  0.792  0.735  0.623    -     (b)  0.981  0.998  1.004  0.999  0.989  0.978  0.970    -  
+    z 3.8  (a)  0.949  0.936  0.919  0.873  0.826  0.778  0.679    -     (b)  0.986  0.998  1.004  1.003  1.000  0.996  1.002    -  
+    z 4.0  (a)  0.904  0.875  0.841  0.769  0.706   0.65  0.552    -     (b)  0.967  0.999  1.012  1.005  0.990  0.976  0.971    -  
+    z 4.2  (a)  0.975  0.969   0.96  0.934  0.906  0.874  0.805  0.729   (b)  0.994  0.997  1.000  1.001  1.000  0.998  0.996  0.997
+    z 4.4  (a)  0.934  0.913  0.888  0.835  0.787  0.743  0.662  0.588   (b)  0.981  1.000  1.010  1.005  0.997  0.986  0.981  0.994
+  B2 (z_i = 10), k_c = 0.61 h/Mpc comoving
+    z 2.2  (a)  0.664  0.566  0.466  0.388  0.383  0.383    -      -     (b)  1.373  1.107  0.923  0.820  0.849  0.895    -      -  
+    z 2.4  (a)  0.735  0.628  0.511  0.417  0.411  0.411    -      -     (b)  1.370  1.094  0.928  0.851  0.880  0.918    -      -  
+    z 2.6  (a)  0.716  0.618  0.517  0.442  0.439  0.439    -      -     (b)  1.235  1.105  0.949  0.860  0.886  0.910    -      -  
+    z 2.8  (a)  0.713  0.621  0.531  0.469  0.466  0.466  0.466    -     (b)  1.161  1.100  0.969  0.898  0.951  1.006  1.115    -  
+    z 3.0  (a)  0.742  0.649  0.558  0.495  0.493  0.493  0.493    -     (b)  1.102  1.095  0.987  0.921  0.958  0.965  0.935    -  
+    z 3.2  (a)  0.764  0.673  0.582  0.521  0.519  0.519  0.519    -     (b)  1.076  1.087  0.987  0.932  0.966  0.966  0.900    -  
+    z 3.4  (a)  0.769  0.683    0.6  0.547  0.545  0.545  0.545    -     (b)  1.034  1.061  0.981  0.952  0.994  0.999  0.943    -  
+    z 3.6  (a)  0.761  0.683  0.613  0.572  0.571  0.571  0.571    -     (b)  1.004  1.052  0.982  0.954  0.980  0.969  0.875    -  
+    z 3.8  (a)  0.775    0.7  0.634  0.597  0.596  0.596  0.596    -     (b)  0.989  1.034  0.974  0.955  0.978  0.961  0.866    -  
+    z 4.0  (a)  0.739  0.679  0.639   0.62   0.62   0.62   0.62    -     (b)  1.051  1.027  0.981  0.980  1.000  1.011  0.994    -  
+    z 4.2  (a)  0.815  0.744   0.68  0.645  0.644  0.644  0.644  0.644   (b)  1.006  1.036  0.981  0.975  1.002  1.007  0.978  0.908
+    z 4.4  (a)  0.771  0.717  0.682  0.668  0.667  0.667  0.667  0.667   (b)  0.992  1.021  0.992  0.993  1.011  1.009  0.996  0.968
+  B2 (z_i = 10), moving cutoff, contrast 1.0
+    z 2.2  (a)  0.876   0.85  0.813  0.719  0.635  0.563    -      -     (b)  0.953  0.996  1.010  0.997  0.989  1.009    -      -  
+    z 2.4  (a)  0.946  0.933   0.91  0.843  0.769  0.696    -      -     (b)  0.989  0.999  1.003  1.002  0.999  1.007    -      -  
+    z 2.6  (a)   0.94  0.925  0.904  0.844  0.781  0.719    -      -     (b)  0.985  0.998  1.003  1.002  0.996  0.995    -      -  
+    z 2.8  (a)  0.938  0.923  0.903  0.849  0.795  0.742  0.649    -     (b)  0.990  1.000  1.005  1.008  1.014  1.032  1.124    -  
+    z 3.0  (a)  0.962  0.952  0.938  0.899  0.857  0.813  0.728    -     (b)  1.000  1.000  1.000  1.001  1.001  1.002  1.013    -  
+    z 3.2  (a)  0.974  0.968  0.958  0.929  0.896  0.861  0.788    -     (b)  1.003  1.000  0.999  1.001  1.001  1.001  1.003    -  
+    z 3.4  (a)  0.978  0.972  0.964   0.94  0.914  0.885  0.824    -     (b)  0.997  1.000  1.001  1.001  1.000  0.999  1.003    -  
+    z 3.6  (a)  0.972  0.965  0.955  0.931  0.906   0.88  0.827    -     (b)  1.004  1.000  0.999  1.000  1.001  1.001  1.000    -  
+    z 3.8  (a)  0.978  0.973  0.965  0.946  0.926  0.905  0.861    -     (b)  0.997  0.999  1.001  1.001  1.001  1.000  1.001    -  
+    z 4.0  (a)  0.959  0.947  0.932  0.901  0.874   0.85  0.806    -     (b)  0.998  1.003  1.004  1.000  0.996  0.994  0.997    -  
+    z 4.2  (a)  0.991  0.988  0.985  0.976  0.965  0.953  0.927  0.898   (b)  0.995  0.998  1.000  1.001  1.001  1.000  0.999  0.999
+    z 4.4  (a)  0.975  0.967  0.958  0.938   0.92  0.903  0.872  0.843   (b)  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  B0v (gas density standard, velocities of the matter), k_c = 0.5
+    z 2.2  (a)  0.957  0.861  0.761  0.684  0.665  0.651    -      -     (b)  1.103  1.033  1.002  0.986  0.995  1.014    -      -  
+    z 2.4  (a)  0.932  0.781  0.628   0.51  0.475  0.449    -      -     (b)  1.111  1.024  0.992  0.986  0.996  1.002    -      -  
+    z 2.6  (a)  0.946  0.826  0.706  0.613  0.583   0.56    -      -     (b)  1.076  1.016  0.992  0.989  0.996  0.999    -      -  
+    z 2.8  (a)  0.952  0.847  0.744  0.668  0.644  0.625  0.596    -     (b)  1.071  1.019  0.996  0.992  1.001  1.012  1.014    -  
+    z 3.0  (a)  0.942  0.818  0.699  0.612  0.581  0.558  0.523    -     (b)  1.068  1.014  0.992  0.989  0.992  0.988  0.932    -  
+    z 3.2  (a)  0.932   0.79  0.658  0.566  0.533  0.508  0.471    -     (b)  1.076  1.015  0.989  0.986  0.989  0.988  0.929    -  
+    z 3.4  (a)  0.936  0.805  0.685    0.6  0.568  0.544  0.507    -     (b)  1.066  1.011  0.989  0.990  1.001  1.010  0.991    -  
+    z 3.6  (a)   0.95  0.848  0.756  0.693  0.669  0.651  0.622    -     (b)  1.044  1.008  0.989  0.990  0.997  1.003  0.977    -  
+    z 3.8  (a)  0.947   0.84  0.747  0.685   0.66  0.641  0.612    -     (b)  1.043  1.006  0.986  0.986  0.992  0.999  0.976    -  
+    z 4.0  (a)      1      1      1      1      1      1      1    -     (b)  1.006  1.003  1.000  1.000  1.001  1.000  0.999    -  
+    z 4.2  (a)  0.926  0.782  0.665  0.592  0.562  0.539  0.505  0.478   (b)  1.060  1.010  0.983  0.984  0.994  1.012  1.001  0.955
+    z 4.4  (a)      1      1      1      1      1      1      1      1   (b)  1.025  1.012  0.989  0.992  1.001  1.008  1.004  0.987
+  B0v (gas density standard, velocities of the matter), k_c = 0.61
+    z 2.2  (a)  0.968  0.889   0.79  0.688  0.665  0.651    -      -     (b)  1.103  1.033  1.002  0.986  0.995  1.014    -      -  
+    z 2.4  (a)  0.949  0.825  0.671  0.515  0.475  0.449    -      -     (b)  1.111  1.024  0.992  0.986  0.996  1.002    -      -  
+    z 2.6  (a)   0.96  0.861  0.739  0.616  0.583   0.56    -      -     (b)  1.076  1.016  0.992  0.989  0.996  0.999    -      -  
+    z 2.8  (a)  0.964  0.877  0.772  0.671  0.644  0.625  0.596    -     (b)  1.071  1.019  0.996  0.992  1.001  1.012  1.014    -  
+    z 3.0  (a)  0.957  0.853  0.731  0.614  0.581  0.558  0.523    -     (b)  1.068  1.014  0.992  0.989  0.992  0.988  0.932    -  
+    z 3.2  (a)  0.949   0.83  0.693  0.568  0.533  0.508  0.471    -     (b)  1.076  1.015  0.989  0.986  0.989  0.988  0.929    -  
+    z 3.4  (a)  0.952  0.841  0.715  0.602  0.568  0.544  0.507    -     (b)  1.066  1.011  0.989  0.990  1.001  1.010  0.991    -  
+    z 3.6  (a)  0.962  0.876  0.779  0.695  0.669  0.651  0.622    -     (b)  1.044  1.008  0.989  0.990  0.997  1.003  0.977    -  
+    z 3.8  (a)   0.96  0.869   0.77  0.686   0.66  0.641  0.612    -     (b)  1.043  1.006  0.986  0.986  0.992  1.000  0.976    -  
+    z 4.0  (a)      1      1      1      1      1      1      1    -     (b)  1.002  1.001  1.001  1.001  1.001  0.999  0.999    -  
+    z 4.2  (a)  0.944   0.82  0.693  0.593  0.562  0.539  0.505  0.478   (b)  1.060  1.010  0.983  0.984  0.994  1.012  1.001  0.954
+    z 4.4  (a)      1      1      1      1      1      1      1      1   (b)  1.036  1.028  0.986  0.981  1.000  1.013  1.009  0.976
+  B0v (gas density standard, velocities of the matter), k_c = 0.76
+    z 2.2  (a)  0.978  0.917  0.827    0.7  0.666  0.651    -      -     (b)  1.103  1.033  1.002  0.986  0.995  1.014    -      -  
+    z 2.4  (a)  0.964  0.868  0.728  0.532  0.476  0.449    -      -     (b)  1.111  1.024  0.992  0.986  0.996  1.002    -      -  
+    z 2.6  (a)  0.971  0.895  0.783  0.628  0.583   0.56    -      -     (b)  1.076  1.016  0.992  0.989  0.996  0.999    -      -  
+    z 2.8  (a)  0.974  0.906  0.809   0.68  0.644  0.625  0.596    -     (b)  1.071  1.019  0.996  0.992  1.001  1.012  1.014    -  
+    z 3.0  (a)  0.969  0.888  0.773  0.624  0.582  0.558  0.523    -     (b)  1.068  1.014  0.992  0.989  0.992  0.988  0.932    -  
+    z 3.2  (a)  0.964   0.87   0.74  0.578  0.533  0.508  0.471    -     (b)  1.076  1.015  0.989  0.986  0.989  0.988  0.930    -  
+    z 3.4  (a)  0.966  0.878  0.758   0.61  0.568  0.544  0.507    -     (b)  1.066  1.011  0.989  0.990  1.001  1.010  0.991    -  
+    z 3.6  (a)  0.973  0.904  0.811    0.7   0.67  0.651  0.622    -     (b)  1.044  1.008  0.989  0.990  0.997  1.003  0.977    -  
+    z 3.8  (a)  0.971  0.899  0.802  0.691   0.66  0.641  0.612    -     (b)  1.043  1.006  0.986  0.986  0.992  1.000  0.976    -  
+    z 4.0  (a)      1      1      1      1      1      1      1    -     (b)  1.002  1.001  1.001  1.001  1.000  0.999  0.999    -  
+    z 4.2  (a)   0.96  0.861  0.734  0.598  0.562  0.539  0.505  0.478   (b)  1.059  1.010  0.983  0.984  0.994  1.012  1.001  0.953
+    z 4.4  (a)      1      1      1      1      1      1      1      1   (b)  1.034  1.041  1.001  0.974  0.991  1.006  1.008  0.985
+  B0v, moving cutoff, contrast 0.8
+    z 2.2  (a)  0.996  0.981  0.951  0.852  0.763    0.7    -      -     (b)  1.077  1.030  1.007  0.984  0.988  1.016    -      -  
+    z 2.4  (a)  0.995  0.977  0.939  0.805  0.668   0.56    -      -     (b)  1.039  1.014  1.005  0.990  0.987  1.010    -      -  
+    z 2.6  (a)  0.996  0.985  0.959  0.865  0.762  0.673    -      -     (b)  1.028  1.008  1.002  0.995  0.990  0.993    -      -  
+    z 2.8  (a)  0.997  0.989   0.97  0.899  0.818  0.743  0.639    -     (b)  1.005  1.002  1.005  1.010  1.016  1.039  1.166    -  
+    z 3.0  (a)  0.998   0.99  0.971    0.9  0.814  0.729  0.598    -     (b)  1.007  0.999  1.000  1.003  1.001  1.001  1.025    -  
+    z 3.2  (a)  0.998   0.99  0.973  0.906  0.819  0.731  0.584    -     (b)  1.009  0.998  0.999  1.004  1.002  1.000  1.013    -  
+    z 3.4  (a)  0.998  0.993  0.979  0.926  0.855  0.778  0.642    -     (b)  1.001  0.997  1.000  1.005  1.002  0.998  1.007    -  
+    z 3.6  (a)  0.999  0.995  0.986   0.95  0.901  0.846  0.743    -     (b)  1.010  0.999  0.997  1.001  1.001  1.000  0.998    -  
+    z 3.8  (a)  0.999  0.996  0.988  0.956  0.912  0.861   0.76    -     (b)  1.006  0.999  0.998  1.002  1.001  1.000  0.998    -  
+    z 4.0  (a)      1      1      1      1      1      1      1    -     (b)  1.001  1.001  1.000  1.000  1.000  1.000  1.001    -  
+    z 4.2  (a)  0.999  0.996  0.989   0.96  0.917  0.866  0.756  0.651   (b)  1.001  0.996  0.998  1.003  1.003  0.999  0.993  1.005
+    z 4.4  (a)      1      1      1      1      1      1      1      1   (b)  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  B0v, moving cutoff, contrast 1.0
+    z 2.2  (a)  0.998  0.993   0.98  0.929  0.867  0.805    -      -     (b)  0.994  1.000  1.004  1.001  0.997  1.007    -      -  
+    z 2.4  (a)  0.998  0.991  0.976  0.915  0.834  0.746    -      -     (b)  1.003  0.999  1.001  1.003  1.001  1.003    -      -  
+    z 2.6  (a)  0.999  0.995  0.985  0.944  0.888  0.824    -      -     (b)  1.004  0.999  1.000  1.002  1.000  0.998    -      -  
+    z 2.8  (a)  0.999  0.996  0.989   0.96  0.919   0.87  0.771    -     (b)  0.999  1.000  1.002  1.005  1.009  1.018  1.071    -  
+    z 3.0  (a)  0.999  0.997   0.99  0.963  0.924  0.876  0.772    -     (b)  1.001  0.999  1.000  1.002  1.002  1.003  1.020    -  
+    z 3.2  (a)  0.999  0.997  0.991  0.967  0.931  0.887  0.787    -     (b)  1.002  1.000  1.000  1.001  1.001  1.001  1.005    -  
+    z 3.4  (a)      1  0.998  0.994  0.976  0.948  0.914  0.832    -     (b)  1.006  1.000  0.998  1.000  1.000  1.000  0.996    -  
+    z 3.6  (a)      1  0.999  0.996  0.984  0.965  0.942  0.885    -     (b)  1.004  1.000  0.999  1.000  1.000  0.999  0.996    -  
+    z 3.8  (a)      1  0.999  0.997  0.987  0.971  0.951  0.901    -     (b)  0.999  0.999  1.000  1.001  1.001  1.000  1.001    -  
+    z 4.0  (a)      1      1      1      1      1      1      1    -     (b)  1.001  1.001  1.000  1.000  0.999  1.000  1.000    -  
+    z 4.2  (a)      1  0.999  0.997  0.989  0.976  0.959  0.916  0.862   (b)  1.001  0.998  0.998  0.999  1.000  1.000  0.994  0.986
+    z 4.4  (a)      1      1      1      1      1      1      1      1   (b)  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+  B0v, moving cutoff, contrast 1.2
+    z 2.2  (a)  0.999  0.997  0.991  0.968  0.934  0.895    -      -     (b)  1.000  1.000  1.000  1.001  1.000  1.000    -      -  
+    z 2.4  (a)  0.999  0.997  0.991  0.965  0.927   0.88    -      -     (b)  1.002  1.000  1.000  1.001  1.000  1.000    -      -  
+    z 2.6  (a)      1  0.998  0.994  0.978  0.952  0.921    -      -     (b)  1.001  1.000  1.000  1.000  1.000  1.000    -      -  
+    z 2.8  (a)      1  0.999  0.996  0.985  0.967  0.944  0.888    -     (b)  1.000  1.000  1.000  1.001  1.001  1.002  1.008    -  
+    z 3.0  (a)      1  0.999  0.997  0.987  0.971  0.951    0.9    -     (b)  1.001  1.000  1.000  1.000  1.000  1.000  1.002    -  
+    z 3.2  (a)      1  0.999  0.997  0.989  0.976  0.959  0.915    -     (b)  1.000  1.000  1.000  1.000  1.000  1.000  1.001    -  
+    z 3.4  (a)      1  0.999  0.998  0.992  0.982   0.97  0.937    -     (b)  1.003  1.000  0.999  1.000  1.000  1.000  0.998    -  
+    z 3.6  (a)      1      1  0.999  0.995  0.989   0.98  0.958    -     (b)  1.000  1.000  1.000  1.000  1.000  1.000  1.000    -  
+    z 3.8  (a)      1      1  0.999  0.996  0.991  0.984  0.966    -     (b)  1.000  1.000  1.000  1.000  1.000  1.000  1.000    -  
+    z 4.0  (a)      1      1      1      1      1      1      1    -     (b)  1.000  1.000  1.000  1.000  1.000  1.000  1.000    -  
+    z 4.2  (a)      1      1  0.999  0.997  0.993  0.988  0.975  0.956   (b)  1.001  1.000  0.999  1.000  1.000  1.000  0.999  0.997
+    z 4.4  (a)      1      1      1      1      1      1      1      1   (b)  1.000  1.000  1.000  1.000  1.000  1.000  1.000  1.000
+
+4. The forest's bound on a cutoff fixed in comoving units: Delta chi2 against the standard model (baseline covariance)
+  B1: 0.50: +119219.4, 0.71: +119683.3, 1.00: +96181.7, 1.41: +63926.9, 2.00: +32307.1, 2.83: +11322.4, 4.00: +3113.3, 5.66: +822.4, 8.00: +169.1, 11.31: +25.3, 16.00: +6.8, 22.63: +3.2, 32.00: +1.8, 45.25: +0.9, 64.00: +0.4
+    Delta chi2 = 4 (2 sigma) at k_c = 20.93 h/Mpc comoving; the forest admits only larger k_c, a smoothing length 1/k_c below 0.048 Mpc/h
+    Delta chi2 = 25 (5 sigma) at k_c = 11.37 h/Mpc comoving; the forest admits only larger k_c, a smoothing length 1/k_c below 0.088 Mpc/h
+  B2: 0.50: +154626.9, 0.71: +139079.4, 1.00: +113069.0, 1.41: +78880.0, 2.00: +42779.1, 2.83: +16113.1, 4.00: +4472.7, 5.66: +1214.6, 8.00: +272.7, 11.31: +43.4, 16.00: +9.1, 22.63: +3.8, 32.00: +2.1, 45.25: +1.1, 64.00: +0.5
+    Delta chi2 = 4 (2 sigma) at k_c = 22.28 h/Mpc comoving; the forest admits only larger k_c, a smoothing length 1/k_c below 0.045 Mpc/h
+    Delta chi2 = 25 (5 sigma) at k_c = 13.63 h/Mpc comoving; the forest admits only larger k_c, a smoothing length 1/k_c below 0.073 Mpc/h
+  B0v: 0.50: +182.8, 0.71: +181.8, 1.00: +181.6, 1.41: +178.1, 2.00: +132.0, 2.83: +2.5, 4.00: -13.6, 5.66: -6.8, 8.00: -1.9, 11.31: -0.4, 16.00: -0.0, 22.63: +0.0, 32.00: +0.0, 45.25: +0.0, 64.00: +0.0
+    Delta chi2 = 4 (2 sigma) at k_c = 2.82 h/Mpc comoving; the forest admits only larger k_c, a smoothing length 1/k_c below 0.355 Mpc/h
+    Delta chi2 = 25 (5 sigma) at k_c = 2.66 h/Mpc comoving; the forest admits only larger k_c, a smoothing length 1/k_c below 0.375 Mpc/h
+
+5. Variants of the baseline (baseline covariance unless stated)
+  the pressure smoothing and the thermal broadening held at the standard model's best-fit values at each redshift (one gas physics for both; b_F, beta_F and the silicon amplitudes free):
+    B1, k_c = 0.61 h/Mpc comoving: Delta chi2 = +127882.6; per redshift 2.2: +7583.6, 2.4: +9677.3, 2.6: +11504.2, 2.8: +13897.0, 3.0: +15477.1, 3.2: +18266.4, 3.4: +16674.3, 3.6: +9512.8, 3.8: +3888.8, 4.0: +3137.9, 4.2: +1887.8, 4.4: +558.2
+    B2 (z_i = 1100), k_c = 0.61 h/Mpc comoving: Delta chi2 = +147172.4; per redshift 2.2: +8432.6, 2.4: +11124.2, 2.6: +12959.9, 2.8: +15737.8, 3.0: +17833.6, 3.2: +20657.9, 3.4: +19324.7, 3.6: +11599.6, 3.8: +4613.3, 4.0: +4420.7, 4.2: +2437.5, 4.4: +826.0
+    B1, moving cutoff, contrast 0.8: Delta chi2 = +7255.0; per redshift 2.2: +1282.3, 2.4: +873.4, 2.6: +1568.5, 2.8: +657.4, 3.0: +459.2, 3.2: +545.4, 3.4: +874.0, 3.6: +226.9, 3.8: +128.2, 4.0: +92.8, 4.2: +35.7, 4.4: +24.2
+    B1, moving cutoff, contrast 1.0: Delta chi2 = +1200.0; per redshift 2.2: +242.0, 2.4: +131.6, 2.6: +343.6, 2.8: +91.1, 3.0: +60.7, 3.2: +67.1, 3.4: +152.5, 3.6: +32.1, 3.8: +16.2, 4.0: +19.9, 4.2: +3.9, 4.4: +4.1
+    B1, moving cutoff, contrast 1.2: Delta chi2 = +248.2; per redshift 2.2: +68.2, 2.4: +27.1, 2.6: +78.1, 2.8: +17.2, 3.0: +10.0, 3.2: +10.3, 3.4: +22.8, 3.6: +5.4, 3.8: +2.1, 4.0: +5.8, 4.2: +0.3, 4.4: +0.9
+    B2 (z_i = 1100), moving cutoff, contrast 0.8: Delta chi2 = +9983.7; per redshift 2.2: +1741.4, 2.4: +1235.3, 2.6: +2088.9, 2.8: +941.8, 3.0: +659.1, 3.2: +787.6, 3.4: +1171.3, 3.6: +299.3, 3.8: +168.4, 4.0: +117.1, 4.2: +46.5, 4.4: +30.6
+    B2 (z_i = 1100), moving cutoff, contrast 1.0: Delta chi2 = +1566.1; per redshift 2.2: +315.7, 2.4: +174.2, 2.6: +444.1, 2.8: +119.5, 3.0: +80.0, 3.2: +88.1, 3.4: +198.8, 3.6: +41.0, 3.8: +20.9, 4.0: +24.0, 4.2: +5.1, 4.4: +5.1
+    B2 (z_i = 1100), moving cutoff, contrast 1.2: Delta chi2 = +321.3; per redshift 2.2: +86.7, 2.4: +35.6, 2.6: +101.9, 2.8: +22.0, 3.0: +12.9, 3.2: +13.3, 3.4: +29.8, 3.6: +6.8, 3.8: +2.7, 4.0: +6.8, 4.2: +0.4, 4.4: +1.0
+    B0v (gas density standard, velocities of the matter), k_c = 0.61: Delta chi2 = +2652.6; per redshift 2.2: +80.5, 2.4: +367.9, 2.6: +295.3, 2.8: +168.9, 3.0: +265.3, 3.2: +491.3, 3.4: +447.6, 3.6: +97.7, 3.8: +64.5, 4.0: -0.1, 4.2: +40.6, 4.4: -0.6
+    B0v, moving cutoff, contrast 1.0: Delta chi2 = +188.0; per redshift 2.2: +27.1, 2.4: +33.5, 2.6: +67.8, 2.8: +7.7, 3.0: +8.0, 3.2: +12.0, 3.4: +30.3, 3.6: +3.3, 3.8: +1.6, 4.0: +0.0, 4.2: +0.7, 4.4: +0.0
+  the SNR > 3 sample (redshifts 2.2 to 4.0; the authors advise against its 4.2 and 4.4 bins), covariance as published: 609 points; the standard model chi2 = 1709.7
+    B1, k_c = 0.61 h/Mpc comoving: Delta chi2 = +342034.7
+    B1, moving cutoff, contrast 0.8: Delta chi2 = +15252.0
+    B1, moving cutoff, contrast 1.0: Delta chi2 = +631.9
+    B1, moving cutoff, contrast 1.2: Delta chi2 = +45.4
+    B2 (z_i = 1100), k_c = 0.61 h/Mpc comoving: Delta chi2 = +416521.2
+    B2 (z_i = 1100), moving cutoff, contrast 0.8: Delta chi2 = +24399.8
+    B2 (z_i = 1100), moving cutoff, contrast 1.0: Delta chi2 = +1026.0
+    B2 (z_i = 1100), moving cutoff, contrast 1.2: Delta chi2 = +55.8
+    B0v (gas density standard, velocities of the matter), k_c = 0.61: Delta chi2 = +371.8
+    B0v, moving cutoff, contrast 1.0: Delta chi2 = +12.2
+  the template's own (Planck 2018) background for q(z), baseline covariance: the standard model chi2 = 925.3
+    B1, k_c = 0.61 h/Mpc comoving: Delta chi2 = +122689.9 (baseline +122681.9)
+    B2 (z_i = 1100), k_c = 0.61 h/Mpc comoving: Delta chi2 = +147034.6 (baseline +147009.4)
+    B1, moving cutoff, contrast 1.0: Delta chi2 = +525.0 (baseline +524.0)
+    B2 (z_i = 1100), moving cutoff, contrast 1.0: Delta chi2 = +825.9 (baseline +824.4)
+    B1, moving cutoff, contrast 1.2: Delta chi2 = +18.6 (baseline +18.6)
+    B2 (z_i = 1100), moving cutoff, contrast 1.2: Delta chi2 = +40.0 (baseline +39.9)
+    B0v (gas density standard, velocities of the matter), k_c = 0.61: Delta chi2 = +182.7 (baseline +182.3)
+    B1, k_c = 0.5 h/Mpc comoving: Delta chi2 = +119210.8 (baseline +119219.4)
+    B1, k_c = 0.76 h/Mpc comoving: Delta chi2 = +116394.9 (baseline +116361.3)
+    B2 (z_i = 1100), k_c = 0.5 h/Mpc comoving: Delta chi2 = +154643.7 (baseline +154626.9)
+    B2 (z_i = 1100), k_c = 0.76 h/Mpc comoving: Delta chi2 = +134523.2 (baseline +134486.9)
+  the moving cutoffs split by redshift (baseline covariance, each redshift fitted alone on its block): Delta chi2 at z = 2.2 to 2.8 | at z = 3.0 to 4.4
+    B1, moving cutoff, contrast 0.8: +3355.3 | +1807.8
+    B1, moving cutoff, contrast 1.0: +390.6 | +122.2
+    B1, moving cutoff, contrast 1.2: +14.3 | +2.9
+    B2 (z_i = 1100), moving cutoff, contrast 0.8: +4861.9 | +2595.9
+    B2 (z_i = 1100), moving cutoff, contrast 1.0: +598.5 | +207.9
+    B2 (z_i = 1100), moving cutoff, contrast 1.2: +34.7 | +3.8
+    B2 (z_i = 30), moving cutoff, contrast 1.0: +147.4 | +15.1
+    B2 (z_i = 10), moving cutoff, contrast 1.0: +9.1 | -1.2
+    B0v, moving cutoff, contrast 0.8: +37.9 | -6.3
+    B0v, moving cutoff, contrast 1.0: -4.5 | -1.2
+    B0v, moving cutoff, contrast 1.2: -1.5 | +0.1
+
+6. Summary: Delta chi2 against the standard model (baseline covariance | as published), and the significance
+  B1, k_c = 0.5 h/Mpc comoving                                              +119219.4 |  +168673.4    345.3 sigma |  410.7 sigma
+  B1, k_c = 0.61 h/Mpc comoving                                             +122681.9 |  +173583.5    350.3 sigma |  416.6 sigma
+  B1, k_c = 0.76 h/Mpc comoving                                             +116361.3 |  +170886.4    341.1 sigma |  413.4 sigma
+  B1, moving cutoff, contrast 0.8                                             +5516.4 |   +14791.2     74.3 sigma |  121.6 sigma
+  B1, moving cutoff, contrast 1.0                                              +524.0 |     +738.6     22.9 sigma |   27.2 sigma
+  B1, moving cutoff, contrast 1.2                                               +18.6 |      +98.9      4.3 sigma |    9.9 sigma
+  B2 (z_i = 1100), k_c = 0.5 h/Mpc comoving                                 +154626.9 |  +205664.7    393.2 sigma |  453.5 sigma
+  B2 (z_i = 1100), k_c = 0.61 h/Mpc comoving                                +147009.4 |  +198844.4    383.4 sigma |  445.9 sigma
+  B2 (z_i = 1100), k_c = 0.76 h/Mpc comoving                                +134486.9 |  +188474.2    366.7 sigma |  434.1 sigma
+  B2 (z_i = 1100), moving cutoff, contrast 0.8                                +7976.6 |   +21918.8     89.3 sigma |  148.1 sigma
+  B2 (z_i = 1100), moving cutoff, contrast 1.0                                 +824.4 |    +1144.2     28.7 sigma |   33.8 sigma
+  B2 (z_i = 1100), moving cutoff, contrast 1.2                                  +39.9 |     +114.9      6.3 sigma |   10.7 sigma
+  B2 (z_i = 30), k_c = 0.61 h/Mpc comoving                                   +45558.8 |   +77336.4    213.4 sigma |  278.1 sigma
+  B2 (z_i = 30), moving cutoff, contrast 1.0                                   +167.6 |     +351.6     12.9 sigma |   18.8 sigma
+  B2 (z_i = 10), k_c = 0.61 h/Mpc comoving                                    +4102.4 |    +8667.0     64.1 sigma |   93.1 sigma
+  B2 (z_i = 10), moving cutoff, contrast 1.0                                     +8.7 |     +104.0      2.9 sigma |   10.2 sigma
+  B0v (gas density standard, velocities of the matter), k_c = 0.5              +182.8 |     +369.5     13.5 sigma |   19.2 sigma
+  B0v (gas density standard, velocities of the matter), k_c = 0.61             +182.3 |     +368.6     13.5 sigma |   19.2 sigma
+  B0v (gas density standard, velocities of the matter), k_c = 0.76             +181.7 |     +367.7     13.5 sigma |   19.2 sigma
+  B0v, moving cutoff, contrast 0.8                                              +32.0 |     +172.4      5.7 sigma |   13.1 sigma
+  B0v, moving cutoff, contrast 1.0                                               -6.6 |      +19.8      0.0 sigma |    4.5 sigma
+  B0v, moving cutoff, contrast 1.2                                               -1.7 |       +1.9      0.0 sigma |    1.4 sigma
+  the standard model's chi2: 925.3 | 2430.7 on 755 points, 683 degrees of freedom
+  B0, the gas holding the standard field, gives the standard model's forest exactly: Delta chi2 = 0.
+
+run time 496 s

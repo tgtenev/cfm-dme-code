@@ -1,7 +1,7 @@
 """The gas-layer test of gas_layer_baseline.py with the mass-to-light priors widened to 0.25 dex.
 
 RESULTS SUPPORTED
-  Paper II, Sect. 6.1: with priors widened to 0.25 dex the regression against the gas-averaged accelerations disfavors
+  Paper I §5.1: with priors widened to 0.25 dex the regression against the gas-averaged accelerations disfavors
   the full offset at 1.3 to 1.9 SD (line "Slope test" of part 2, both inputs), and the observed Delta chi^2 sits 3.4 to
   3.5 SD from its value for noiseless rotation curves made by the full solution (line "observed"). Between that
   regression and the comparison of chi2 the curves show 0.26 to 0.68 of the empirical function's own departure at the

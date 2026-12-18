@@ -1,0 +1,36 @@
+The mass round a KiDS-1000 isolated lens inside its binding radius, and the stretch there (mass_round_lenses.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; fields in units of 1.2e-10 m/s^2; no cap on the stretch
+
+the drive on the whole field, ambient field 0.0100; the stretch that the ambient field alone gives, at X = 0.01230 of the law's scale: 90
+   baryons    halo       binding   dark sessile mass over the lens's baryons   other baryons over them      stretch of the lens's own field
+                         radius    30 kpc   0.3 Mpc   binding radius        30 kpc  0.3 Mpc  binding     0.3 Mpc   1 Mpc   binding
+   10^10.14  10^11.56    1.11      0.005     2.90       86.0              0.001    0.54    16.0        69.8    89.7     89.7
+   10^10.57  10^11.96    1.58      0.002     1.17       82.5              0.000    0.22    15.3        43.4    89.2     89.7
+   10^10.78  10^12.30    1.86      0.001     0.78       82.6              0.000    0.15    15.3        34.2    88.1     89.6
+   10^10.96  10^12.78    2.15      0.001     0.61       90.0              0.000    0.11    16.7        27.9    85.4     89.6
+
+the rule's drive, ambient field 0.00005; the stretch that the ambient field alone gives, at X = 0.00006 of the law's scale: 17768
+   baryons    halo       binding   dark sessile mass over the lens's baryons   other baryons over them      stretch of the lens's own field
+                         radius    30 kpc   0.3 Mpc   binding radius        30 kpc  0.3 Mpc  binding     0.3 Mpc   1 Mpc   binding
+   10^10.14  10^11.56    1.36      0.005     2.90      143.9              0.001    0.54    26.7        71.1   235.8    321.4
+   10^10.57  10^11.96    1.80      0.002     1.17      114.1              0.000    0.22    21.2        43.5   143.9    259.3
+   10^10.78  10^12.30    2.04      0.001     0.78      103.1              0.000    0.15    19.1        34.3   113.1    230.6
+   10^10.96  10^12.78    2.27      0.001     0.61      101.5              0.000    0.11    18.8        27.9    92.0    208.0
+
+the rule's drive, ambient field 0.0000405, the web's own at redshift 0.2; the stretch that the ambient field alone gives, at X = 0.00005 of the law's scale: 21936
+   baryons    halo       binding   dark sessile mass over the lens's baryons   other baryons over them      stretch of the lens's own field
+                         radius    30 kpc   0.3 Mpc   binding radius        30 kpc  0.3 Mpc  binding     0.3 Mpc   1 Mpc   binding
+   10^10.14  10^11.56    1.36      0.005     2.90      143.9              0.001    0.54    26.7        71.1   235.8    321.4
+   10^10.57  10^11.96    1.80      0.002     1.17      114.1              0.000    0.22    21.2        43.5   143.9    259.3
+   10^10.78  10^12.30    2.04      0.001     0.78      103.1              0.000    0.15    19.1        34.3   113.1    230.6
+   10^10.96  10^12.78    2.27      0.001     0.61      101.5              0.000    0.11    18.8        27.9    92.0    208.0
+
+Dark sessile mass at the density of turnaround, a uniform sphere to 2 r_200 holding the region's dark mass (1 - f_b) M_200c,
+as lens_stacks.py adds it: within 30 kpc over the lens's baryons, and its density over today's mean matter density
+   10^10.14  10^11.56   within 30 kpc  2.86 percent of the baryons; density 86 times the mean; twice r_200, the sphere's radius, 0.276 Mpc
+   10^10.57  10^11.96   within 30 kpc  1.06 percent of the baryons; density 86 times the mean; twice r_200, the sphere's radius, 0.375 Mpc
+   10^10.78  10^12.30   within 30 kpc  0.66 percent of the baryons; density 86 times the mean; twice r_200, the sphere's radius, 0.487 Mpc
+   10^10.96  10^12.78   within 30 kpc  0.43 percent of the baryons; density 86 times the mean; twice r_200, the sphere's radius, 0.700 Mpc
+   range over the four bins: 0.43 to 2.86 percent
+

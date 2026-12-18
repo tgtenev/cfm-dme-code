@@ -11,8 +11,8 @@ threshold laws other than the exponential.
    each event. Exponential thresholds give Paper I's Eq. (8); half-normal and uniform ones of the same mean give other
    laws.
 
-Supports Paper I section 3.5 (part 2: departures of at most 0.017 and 0.035 dex; crossover drives of 0.174, 0.25 and
-0.32) and Paper II Appendix A.2 (part 1, 3D: a nominal boost of 29.5, nbar = 150, cut to 0.57 of itself).
+Supports Paper I §3.2 (part 2: departures of at most 0.017 and 0.035 dex; crossover drives of 0.174, 0.25 and
+0.32) and §4.2 (part 1, 3D: a nominal boost of 29.6, nbar = 150, cut to 0.57 of itself).
 The random draws of part 1 come from one generator with a fixed seed, so the output repeats exactly.
 
 Inputs: none. Output: field/conduction_checks-results.txt.

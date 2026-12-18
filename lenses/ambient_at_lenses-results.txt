@@ -1,0 +1,8 @@
+The ambient field at isolated lenses from the field of structure (ambient_at_lenses.py)
+background: Omega_m = 0.3152, Omega_b = 0.0493, f_b = 0.1564, h = 0.6736 (the Planck 2018 fit); Gaussian smoothing 2 Mpc/h; median |g| of the Maxwell distribution; fields in units of a_MOND = 1.2e-10 m/s^2
+ceilings: 0.024 for flatness to 300 kpc, 0.011 for flatness to 1 Mpc
+
+  z = 0.2: the baryons alone, Newtonian 0.00148; boosted by MOND's simple function 0.0392 (1.63 x 0.024, 3.56 x 0.011); by the law 0.0369 (1.54 x 0.024)
+           the matter, the baryons and the dark sessile mass, Newtonian 0.00945 (0.39 x 0.024, 0.86 x 0.011)
+  z = 0.25: the baryons alone, Newtonian 0.00156; boosted by MOND's simple function 0.0403 (1.68 x 0.024, 3.66 x 0.011); by the law 0.0380 (1.58 x 0.024)
+           the matter, the baryons and the dark sessile mass, Newtonian 0.00999 (0.42 x 0.024, 0.91 x 0.011)

@@ -1,0 +1,118 @@
+Bullet Cluster cores: strong-lensing mass needed under each law (units 1e14 Msun)
+method and data: Zhang et al. 2026, PRD 114, 023001, section II and Tables 1-4
+
+  table check, the law at the two-constant minimum: delta 0.2953, a0 = 0.9246: largest relative error of the interpolated g 3.2e-07
+  table check, the law near the working pair: delta 0.188, a0 = 0.970: largest relative error of the interpolated g 2.7e-07
+
+=== south core ===
+  aperture (kpc)                                      80              100             150             250
+  GR strong-lensing mass (Table 1)               0.338+/-0.018  0.475+/-0.035  0.842+/-0.086  1.670+/-0.140
+  M_lens,MOND as published (Tables 2-4)          0.210+/-0.017  0.288+/-0.033  0.479+/-0.086  0.862+/-0.089
+  MOND simple, a0 = 1.20 (the check on the source)  0.210+/-0.017  0.288+/-0.034  0.479+/-0.086  0.862+/-0.085
+  MOND simple at its SPARC fit, a0 = 1.0796      0.218+/-0.017  0.300+/-0.034  0.499+/-0.087  0.903+/-0.088
+  the law at the two-constant minimum: delta 0.2953, a0 = 0.9246  0.240+/-0.019  0.330+/-0.038  0.549+/-0.098  0.989+/-0.097
+  the law near the working pair: delta 0.188, a0 = 0.970  0.233+/-0.019  0.320+/-0.037  0.532+/-0.094  0.960+/-0.094
+  canonical-IMF baryons (Tables 2-4)             0.094            0.127            0.297            0.731          
+  IGIMF baryons [MZR, evo] (Tables 2-4)          [0.159,0.310]    [0.196,0.357]    [0.391,0.606]    [0.868,1.175]  
+  the check on the source: largest deviation from the published MOND masses 0.2 percent
+  needed mass relative to MOND simple a0 1.20, MOND simple at its SPARC fit, a0 = 1.0796    : 1.037  1.038  1.042  1.048
+  needed mass relative to MOND simple a0 1.20, the law at the two-constant minimum: delta 0.2953, a0 = 0.9246: 1.145  1.146  1.147  1.148
+  needed mass relative to MOND simple a0 1.20, the law near the working pair: delta 0.188, a0 = 0.970: 1.109  1.109  1.111  1.114
+  Plummer fits (M, a kpc) for the (150, 250) pair: MOND simple: (1.567, 226.2); MOND simple at its SPARC fit: (1.660, 228.8); the law at the two-constant minimum: delta 0.2953: (1.801, 226.5); the law near the working pair: delta 0.188: (1.753, 227.3)
+
+=== north core ===
+  aperture (kpc)                                      80              100             150             250
+  GR strong-lensing mass (Table 1)               0.338+/-0.012  0.486+/-0.024  0.898+/-0.070  1.590+/-0.140
+  M_lens,MOND as published (Tables 2-4)          0.212+/-0.012  0.301+/-0.023  0.541+/-0.070  0.823+/-0.070
+  MOND simple, a0 = 1.20 (the check on the source)  0.211+/-0.012  0.301+/-0.023  0.541+/-0.070  0.823+/-0.091
+  MOND simple at its SPARC fit, a0 = 1.0796      0.219+/-0.012  0.313+/-0.023  0.562+/-0.070  0.862+/-0.095
+  the law at the two-constant minimum: delta 0.2953, a0 = 0.9246  0.242+/-0.013  0.345+/-0.026  0.620+/-0.078  0.944+/-0.105
+  the law near the working pair: delta 0.188, a0 = 0.970  0.234+/-0.013  0.334+/-0.025  0.600+/-0.076  0.916+/-0.101
+  canonical-IMF baryons (Tables 2-4)             0.091            0.140            0.297            0.774          
+  IGIMF baryons [MZR, evo] (Tables 2-4)          [0.127,0.207]    [0.189,0.294]    [0.369,0.523]    [0.960,1.362]  
+  the check on the source: largest deviation from the published MOND masses 0.3 percent
+  needed mass relative to MOND simple a0 1.20, MOND simple at its SPARC fit, a0 = 1.0796    : 1.036  1.037  1.038  1.048
+  needed mass relative to MOND simple a0 1.20, the law at the two-constant minimum: delta 0.2953, a0 = 0.9246: 1.145  1.145  1.145  1.147
+  needed mass relative to MOND simple a0 1.20, the law near the working pair: delta 0.188, a0 = 0.970: 1.108  1.108  1.109  1.114
+  Plummer fits (M, a kpc) for the (150, 250) pair: MOND simple: (1.164, 160.8); MOND simple at its SPARC fit: (1.233, 163.9); the law at the two-constant minimum: delta 0.2953: (1.338, 161.5); the law near the working pair: delta 0.188: (1.302, 162.3)
+
+=== sub core ===
+  aperture (kpc)                                      80              100             150             250
+  GR strong-lensing mass (Table 1)               0.311+/-0.014  0.409+/-0.025  0.579+/-0.067  0.870+/-0.130
+  M_lens,MOND as published (Tables 2-4)          0.203+/-0.014  0.256+/-0.025  0.281+/-0.027  0.400+/-0.030
+  MOND simple, a0 = 1.20 (the check on the source)  0.204+/-0.014  0.257+/-0.024  0.307+/-0.049  0.339+/-0.074
+  MOND simple at its SPARC fit, a0 = 1.0796      0.210+/-0.014  0.266+/-0.024  0.321+/-0.053  0.360+/-0.077
+  the law at the two-constant minimum: delta 0.2953, a0 = 0.9246  0.232+/-0.015  0.294+/-0.027  0.352+/-0.056  0.389+/-0.085
+  the law near the working pair: delta 0.188, a0 = 0.970  0.225+/-0.015  0.284+/-0.026  0.342+/-0.055  0.379+/-0.082
+  canonical-IMF baryons (Tables 2-4)             0.052            0.075            0.153            0.399          
+  IGIMF baryons [MZR, evo] (Tables 2-4)          [0.101,0.201]    [0.127,0.235]    [0.217,0.350]    [0.480,0.650]  
+  the check on the source: largest deviation from the published MOND masses 15.4 percent
+  needed mass relative to MOND simple a0 1.20, MOND simple at its SPARC fit, a0 = 1.0796    : 1.032  1.034  1.045  1.062
+  needed mass relative to MOND simple a0 1.20, the law at the two-constant minimum: delta 0.2953, a0 = 0.9246: 1.141  1.142  1.147  1.148
+  needed mass relative to MOND simple a0 1.20, the law near the working pair: delta 0.188, a0 = 0.970: 1.105  1.106  1.112  1.119
+  Plummer fits (M, a kpc) for the (150, 250) pair: MOND simple: (0.359, 61.6); MOND simple at its SPARC fit: (0.386, 67.4); the law at the two-constant minimum: delta 0.2953: (0.412, 61.8); the law near the working pair: delta 0.188: (0.404, 63.8)
+
+=== the IGIMF baryons as a percentage of the mass each law needs (central values) ===
+    the source quotes, within 250 kpc against its MOND masses: south [101, 136], north [117, 165], sub [120, 163]
+  south MOND simple, a0 = 1.20 (the check on the source) [ 75.8,147.7] inside       [ 67.9,123.8] inside       [ 81.7,126.6] inside       [100.7,136.3] below range
+  south MOND simple at its SPARC fit, a0 = 1.0796     [ 73.1,142.4] inside       [ 65.4,119.2] inside       [ 78.4,121.4] inside       [ 96.1,130.1] inside     
+  south the law at the two-constant minimum: delta 0.2953, a0 = 0.9246 [ 66.2,129.0] inside       [ 59.3,108.0] inside       [ 71.2,110.4] inside       [ 87.8,118.8] inside     
+  south the law near the working pair: delta 0.188, a0 = 0.970 [ 68.4,133.3] inside       [ 61.3,111.6] inside       [ 73.5,113.9] inside       [ 90.4,122.4] inside     
+
+  north MOND simple, a0 = 1.20 (the check on the source) [ 60.1, 97.9] above range  [ 62.7, 97.5] above range  [ 68.2, 96.6] above range  [116.7,165.5] below range
+  north MOND simple at its SPARC fit, a0 = 1.0796     [ 58.0, 94.5] above range  [ 60.5, 94.1] above range  [ 65.7, 93.1] above range  [111.3,158.0] below range
+  north the law at the two-constant minimum: delta 0.2953, a0 = 0.9246 [ 52.5, 85.5] above range  [ 54.8, 85.2] above range  [ 59.6, 84.4] above range  [101.7,144.3] below range
+  north the law near the working pair: delta 0.188, a0 = 0.970 [ 54.2, 88.4] above range  [ 56.6, 88.0] above range  [ 61.5, 87.1] above range  [104.8,148.6] below range
+
+  sub   MOND simple, a0 = 1.20 (the check on the source) [ 49.6, 98.7] above range  [ 49.4, 91.4] above range  [ 70.6,113.9] inside       [141.8,192.0] below range
+  sub   MOND simple at its SPARC fit, a0 = 1.0796     [ 48.1, 95.7] above range  [ 47.8, 88.4] above range  [ 67.6,109.0] inside       [133.5,180.7] below range
+  sub   the law at the two-constant minimum: delta 0.2953, a0 = 0.9246 [ 43.5, 86.5] above range  [ 43.2, 80.0] above range  [ 61.6, 99.3] above range  [123.5,167.3] below range
+  sub   the law near the working pair: delta 0.188, a0 = 0.970 [ 44.9, 89.4] above range  [ 44.7, 82.6] above range  [ 63.5,102.4] inside       [126.7,171.5] below range
+
+=== the 250 kpc percentages with errors ===
+    'source form': the baryon error over the needed mass, which reproduces the source's quoted errors;
+    'combined': the needed mass's own lensing error added in quadrature
+  south MOND simple, a0 = 1.20 (the check on the source) MZR 100.7 +26.7/-26.5 (combined +/-28.5)   evo 136.3 +27.4/-26.5 (combined +/-30.5)
+  south MOND simple at its SPARC fit, a0 = 1.0796     MZR  96.1 +25.5/-25.2 (combined +/-27.1)   evo 130.1 +26.1/-25.2 (combined +/-29.1)
+  south the law at the two-constant minimum: delta 0.2953, a0 = 0.9246 MZR  87.8 +23.3/-23.1 (combined +/-24.8)   evo 118.8 +23.9/-23.1 (combined +/-26.6)
+  south the law near the working pair: delta 0.188, a0 = 0.970 MZR  90.4 +24.0/-23.8 (combined +/-25.6)   evo 122.4 +24.6/-23.8 (combined +/-27.4)
+
+  north MOND simple, a0 = 1.20 (the check on the source) MZR 116.7 +29.0/-28.9 (combined +/-31.8)   evo 165.5 +29.5/-28.9 (combined +/-34.8)
+  north MOND simple at its SPARC fit, a0 = 1.0796     MZR 111.3 +27.7/-27.6 (combined +/-30.3)   evo 158.0 +28.2/-27.6 (combined +/-33.1)
+  north the law at the two-constant minimum: delta 0.2953, a0 = 0.9246 MZR 101.7 +25.3/-25.2 (combined +/-27.7)   evo 144.3 +25.7/-25.2 (combined +/-30.3)
+  north the law near the working pair: delta 0.188, a0 = 0.970 MZR 104.8 +26.1/-26.0 (combined +/-28.5)   evo 148.6 +26.5/-26.0 (combined +/-31.2)
+
+  sub   MOND simple, a0 = 1.20 (the check on the source) MZR 141.8 +36.6/-36.0 (combined +/-48.0)   evo 192.0 +38.1/-36.0 (combined +/-56.7)
+  sub   MOND simple at its SPARC fit, a0 = 1.0796     MZR 133.5 +34.5/-33.9 (combined +/-44.8)   evo 180.7 +35.9/-33.9 (combined +/-52.8)
+  sub   the law at the two-constant minimum: delta 0.2953, a0 = 0.9246 MZR 123.5 +31.9/-31.4 (combined +/-41.8)   evo 167.3 +33.2/-31.4 (combined +/-49.4)
+  sub   the law near the working pair: delta 0.188, a0 = 0.970 MZR 126.7 +32.7/-32.2 (combined +/-42.7)   evo 171.5 +34.0/-32.2 (combined +/-50.4)
+
+=== distance of the needed mass from the IGIMF interval, in combined standard deviations ===
+    0 inside [MZR, evo]; positive: the law needs more than the enriched (evo) budget, (need - evo)/sqrt(s_need^2 + evo_up^2);
+    negative: the law needs less than the constant-metallicity (MZR) budget, (need - MZR)/sqrt(s_need^2 + MZR_down^2)
+    aperture (kpc)                                        80      100      150      250
+  south MOND simple, a0 = 1.20 (the check on the source)   +0.00    +0.00    +0.00    -0.03
+  south MOND simple at its SPARC fit, a0 = 1.0796       +0.00    +0.00    +0.00    +0.00
+  south the law at the two-constant minimum: delta 0.2953, a0 = 0.9246   +0.00    +0.00    +0.00    +0.00
+  south the law near the working pair: delta 0.188, a0 = 0.970   +0.00    +0.00    +0.00    +0.00
+
+  north MOND simple, a0 = 1.20 (the check on the source)   +0.14    +0.15    +0.16    -0.54
+  north MOND simple at its SPARC fit, a0 = 1.0796       +0.40    +0.38    +0.33    -0.38
+  north the law at the two-constant minimum: delta 0.2953, a0 = 0.9246   +1.13    +1.02    +0.79    -0.06
+  north the law near the working pair: delta 0.188, a0 = 0.970   +0.89    +0.80    +0.64    -0.17
+
+  sub   MOND simple, a0 = 1.20 (the check on the source)   +0.13    +0.69    +0.00    -0.99
+  sub   MOND simple at its SPARC fit, a0 = 1.0796       +0.44    +0.96    +0.00    -0.83
+  sub   the law at the two-constant minimum: delta 0.2953, a0 = 0.9246   +1.46    +1.71    +0.03    -0.61
+  sub   the law near the working pair: delta 0.188, a0 = 0.970   +1.13    +1.47    +0.00    -0.69
+
+  the same for the source's own published M_lens,MOND rows, with their quoted errors:
+  south published M_lens,MOND                           +0.00    +0.00    +0.00    -0.02
+  north published M_lens,MOND                           +0.16    +0.14    +0.15    -0.55
+  sub   published M_lens,MOND                           +0.10    +0.64    +0.00    -0.64
+
+=== the subclump's (150, 250) pair: the published MOND masses tested against the lensing equations ===
+  implied by the published 0.281, 0.400    M = 0.525, a =  139.8 kpc: MOND gbar / GR-observed gbar = 0.9728 at 150 kpc, 1.1316 at 250 kpc
+  this script's solution                   M = 0.359, a =   61.6 kpc: MOND gbar / GR-observed gbar = 1.0000 at 150 kpc, 1.0000 at 250 kpc
+  the (80, 250) pair gives M_p(250) = 0.338 (published 250 kpc value 0.400, from the (150, 250) pair)
+  the (100, 250) pair gives M_p(250) = 0.338 (published 250 kpc value 0.400, from the (150, 250) pair)

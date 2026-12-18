@@ -9,14 +9,14 @@ the law: mean excess delta (1 - phi) / phi, with (1 - phi) / phi roughenings bet
 ====================================================================================================
 PART 2. THE TIME FOR THE STRETCH TO FORM IN UNLAYERED FABRIC
 ====================================================================================================
-an isolated body of 10^10.57 solar masses of baryons, with no ambient field; fields in units of a0 = 9.4260e-11 m/s^2
+an isolated body of 10^10.57 solar masses of baryons, with no ambient field; fields in units of a0 = 9.7600e-11 m/s^2
   radius | baryons' field | steady boost | layered share from zero: t50, t90 (renewal events; yr at 190 and 650) | every domain layered: t50, t90
-      20 kpc | 1.374e-01 |     3.3 |        29,        55 (1.0e+04 to 3.6e+04 yr) |         8,        21
-      50 kpc | 2.198e-02 |     7.5 |       101,       174 (3.3e+04 to 1.1e+05 yr) |        20,        54
-     100 kpc | 5.494e-03 |    14.6 |       249,       404 (7.7e+04 to 2.6e+05 yr) |        40,       108
-     200 kpc | 1.374e-03 |    28.7 |       599,       916 (1.7e+05 to 6.0e+05 yr) |        81,       218
-     400 kpc | 3.434e-04 |    56.9 |      1401,      2044 (3.9e+05 to 1.3e+06 yr) |       162,       436
-    1000 kpc | 5.494e-05 |   141.5 |      4183,      5804 (1.1e+06 to 3.8e+06 yr) |       407,      1092
+      20 kpc | 1.327e-01 |     3.4 |        30,        56 (1.1e+04 to 3.7e+04 yr) |         8,        21
+      50 kpc | 2.122e-02 |     7.6 |       103,       178 (3.4e+04 to 1.2e+05 yr) |        20,        54
+     100 kpc | 5.306e-03 |    14.8 |       255,       412 (7.8e+04 to 2.7e+05 yr) |        41,       110
+     200 kpc | 1.327e-03 |    29.2 |       612,       934 (1.8e+05 to 6.1e+05 yr) |        82,       221
+     400 kpc | 3.316e-04 |    57.8 |      1431,      2086 (4.0e+05 to 1.4e+06 yr) |       165,       444
+    1000 kpc | 5.306e-05 |   143.9 |      4270,      5920 (1.1e+06 to 3.8e+06 yr) |       414,      1111
 
 ====================================================================================================
 PART 3. THE TRAIL OF THE STORED AXES BEHIND A MOVING GALAXY
@@ -25,7 +25,7 @@ a domain keeps the axis of its last smoothing, so the arrangement of the axes tr
 With each new layer laid across the transmitted flux the trail is Delta = 2 v T, with T the interval between
 smoothings at the steady boost. The isolated body of Part 2, at 300 km/s; ranges run over the tightened window.
   radius | steady boost | interval between smoothings (yr) | trail Delta (pc) | Delta over the radius
-      20 kpc |    3.3 | 2.50e+03 to 8.55e+03 | 1.53 to 5.25 | 0.0001 to 0.0003
-     100 kpc |   14.6 | 1.37e+04 to 4.70e+04 | 8.44 to 28.9 | 0.0001 to 0.0003
-     400 kpc |   56.9 | 5.60e+04 to 1.92e+05 | 34.4 to 118 | 0.0001 to 0.0003
-    1000 kpc |  141.5 | 1.41e+05 to 4.81e+05 | 86.3 to 295 | 0.0001 to 0.0003
+      20 kpc |    3.4 | 2.55e+03 to 8.72e+03 | 1.56 to 5.35 | 0.0001 to 0.0003
+     100 kpc |   14.8 | 1.40e+04 to 4.79e+04 | 8.59 to 29.4 | 0.0001 to 0.0003
+     400 kpc |   57.8 | 5.70e+04 to 1.95e+05 | 35 to 120 | 0.0001 to 0.0003
+    1000 kpc |  143.9 | 1.43e+05 to 4.90e+05 | 87.8 to 300 | 0.0001 to 0.0003

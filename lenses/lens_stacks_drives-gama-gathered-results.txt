@@ -1,0 +1,29 @@
+The lens sample gama under the rule of gathered mass (lens_stacks.py, through lens_stacks_drives.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; the rule's drive, the drive on the field of gathered mass, its median ambient field 4.05e-05 of 1.2e-10 m/s^2, no cap on the stretch; the catalogue of satellites z0.2-L300-N384-s1, its hosts under the same drive (satellite_hosts.py); the baryons round a lens that are not its own on the capped pattern; the loss of the region in the gathered mass alone; a share of the mass round the lens in the law's source inside the edge
+lens_stacks_drives.py: the rule's drive, the drive on gathered mass; the satellites' hosts under the same drive (catalogues -gathered); the catalogues' kept shares match the GAMA shares of photometrically isolated lenses
+   G3C, hosts of 3+ only: kept shares by bin 0.193, 0.323, 0.41, 0.6; satellite share in the spectroscopic selection: bin 2 0.050 of 29156
+   G3C, every satellite: kept shares by bin 0.38, 0.58, 0.76, 1; satellite share in the spectroscopic selection: bin 2 0.061 of 28019
+   the columns "the sample's share" set that share to the one G3C gives the sample itself (gama_spectroscopic_shares.py): hosts of 3+, the sample's share 0.0328, every satellite, sample's share 0.0532
+
+
+The lenses: baryonic mass and halo mass in solar masses; in physical Mpc at the lens redshift the sphere of the baryons,
+the Lagrangian radius and the median binding radius; and the share of the baryons of the Lagrangian sphere that the lens holds
+   10^10.60  10^12.00   baryons' sphere  0.96   Lagrangian  1.51   binding  1.84   share 0.255
+
+15 points, 8 inside 0.3 Mpc and 7 beyond it. Each cell: chi2 on every point, inside 0.3 Mpc, beyond it,
+and the model over the data beyond 0.3 Mpc with the amplitude fitted there. Columns: the share of the satellites kept.
+edge                                                                                      none                           0.125                            0.18                            0.25           G3C, hosts of 3+ only            G3C, every satellite hosts of 3+, the sample's share every satellite, sample's share
+the binding radius, the adopted edge                                19.8   17.2     2.6  1.088      20.4   16.8     3.6  1.220      20.5   16.8     3.7  1.236      20.6   16.6     4.0  1.259      20.7   16.6     4.1  1.266      20.6   16.4     4.2  1.276      20.2   16.8     3.4  1.205      20.3   16.5     3.9  1.251
+one Lagrangian radius                                               20.5   17.2     3.3  1.070      20.9   16.8     4.1  1.203      21.0   16.7     4.3  1.220      21.1   16.6     4.5  1.244      21.2   16.6     4.6  1.250      21.0   16.4     4.7  1.261      20.8   16.8     4.0  1.189      20.8   16.5     4.4  1.236
+Known answers returned: none 19.8 and 1.088; 0.125 20.4 and 1.220; 0.18 20.5 and 1.236; 0.25 20.6 and 1.259, as lens_stacks-gama-results.txt gives them.
+the standard halo with mean relations                               28.0   18.9     9.1  0.462
+
+A share of the mass round the lens in the law's source, with the adopted edge: the cells as above
+
+
+Dark sessile mass at the density of turnaround round each lens, unboosted, every lens a central: chi2 on every point against
+the published profiles and against those divided by 1.3 beyond 0.3 Mpc, and the model over the published data beyond 0.3 Mpc
+no sphere, the adopted edge                                         19.8      23.8   1.088
+
+the data over the model beyond 0.3 Mpc, the adopted edge, every lens a central: 0.92 +- 0.18

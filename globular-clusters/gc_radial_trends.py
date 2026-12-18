@@ -9,7 +9,7 @@ predictions of Y_* (popmodel.py) evaluated on the metallicities of the Harris ca
 imposed as fixed indices, Gaussian priors or flat windows on a power law Y_* ~ R_GC^c. A Gaussian prior on a trend
 coefficient enters as a penalty -(c - c0)^2 / (2 sigma^2) inside the profile.
 
-Supports Paper II section 6.3: the metallicities permit at most a factor of 1.4 to 1.75 decline of Y_* from 0.7 to
+Supports Paper I §5.4: the metallicities permit at most a factor of 1.4 to 1.75 decline of Y_* from 0.7 to
 96 kpc (section 2 of the output, in/out of the variants Z and Zsteep+young), and capping the radial trend at that
 limit keeps Delta lnL = 32.5 to 62.6, or 6.3 to 14.5 beyond 8 kpc (section 4, the envelope over the seven rows
 across 58.254 to 200 pc). The variants marked "young" assume outer-halo clusters 1 Gyr younger.
@@ -403,7 +403,7 @@ out()
 
 out()
 
-# 4. the range that Paper II quotes, over the seven rows that bound the trend by metallicity
+# 4. the range that Paper I quotes, over the seven rows that bound the trend by metallicity
 out("4. THE METALLICITY-BOUNDED PREFERENCE (the seven rows of section 3 that bound the trend by metallicity)")
 BOUND = (("fix:Z+alpha", "c fixed at %+.3f (Z+alpha)" % TR["Z+alpha"][0]), ("fix:Z", "c fixed at %+.3f (Z)" % TR["Z"][0]),
          ("fix:Z+young", "c fixed at %+.3f (Z+young)" % TR["Z+young"][0]),
@@ -411,7 +411,7 @@ BOUND = (("fix:Z+alpha", "c fixed at %+.3f (Z+alpha)" % TR["Z+alpha"][0]), ("fix
          ("envZ", "flat c in [%+.3f, 0]" % cz), ("pl:side", "c ~ N(%+.3f, %.4f)" % (c_side, s_side)),
          ("env", "flat c in [%+.3f, %+.3f]" % (cmin, cmax)))
 # the eighth row, the per-cluster metallicity offsets, is listed with the seven, and the envelope is given over the
-# seven rows (as Paper II quotes it) and over all eight; every row is also printed at three decimals
+# seven rows (as Paper I quotes it) and over all eight; every row is also printed at three decimals
 K1 = ("Z:k1", "per-cluster metallicity offsets (kappa 1)")
 nw = len(WIN)
 for key, lab in BOUND + (K1,):

@@ -1,0 +1,42 @@
+The RC100 disks that the relation of Moster et al. (2013) places above the mass threshold (disks_above_threshold.py)
+above 10^13 solar masses: 21 of 100 disks; at z <= 1.2 5 of 33, beyond 16 of 67
+their halo masses by Moster et al.: 10^13.02 to 10^15.67, median 10^13.38; by RC100: 10^12.06 to 10^12.80, median 10^12.33
+their redshifts 0.66 to 2.52; effective radii 1.8 to 10.2 kpc; circular velocities at R_e 182 to 412 km/s
+RC100's own dark fraction at R_e for these disks: median 0.16, range 0.03 to 0.53; for the other 79 median 0.38
+
+The share of the squared circular velocity at R_e that a system's dark mass would supply, 6.6/7.6 of the halo mass in the
+shape of a Navarro-Frenk-White halo with the concentration of Duffy et al. (2008):
+   at the halo masses of Moster et al., the 21 disks: median 0.53, range 0.13 to 1.35
+      of them more than half in 13 and more than all of it in 4 (RC100's own halo masses over all 100 disks: 10^11.35 to 10^12.80)
+   at RC100's own halo masses, the same disks:      median 0.24, range 0.07 to 0.56
+   at the halo masses of Moster et al., the other 79: median 0.33
+
+V_b^2 from the paper's decomposition
+   the law, every disk a body below the threshold: the 21 above give chi2   26.2 (1.25 per disk), mean rho -0.009 dex; the 79 below  130.0 (1.65 per disk), mean rho -0.079 dex
+   the 21 as systems above the threshold, the law on the gathered mass and the dark mass unboosted:
+       halo masses of Moster et al.  chi2 11759.6, mean rho +0.700 dex, against the law alone by +11733.5
+       RC100's halo masses          chi2  204.3, mean rho +0.174 dex, against the law alone by +178.1
+   the standard model's halo with no boost, for reference:
+       halo masses of Moster et al.  chi2 21493.6, mean rho +1.288 dex
+       RC100's halo masses          chi2   47.8, mean rho +0.045 dex
+
+V_b^2 from a thin disk with a bulge
+   the law, every disk a body below the threshold: the 21 above give chi2   10.2 (0.48 per disk), mean rho +0.099 dex; the 79 below   55.3 (0.70 per disk), mean rho +0.001 dex
+   the 21 as systems above the threshold, the law on the gathered mass and the dark mass unboosted:
+       halo masses of Moster et al.  chi2  872.9, mean rho +0.807 dex, against the law alone by +862.7
+       RC100's halo masses          chi2   45.2, mean rho +0.281 dex, against the law alone by +35.0
+   the standard model's halo with no boost, for reference:
+       halo masses of Moster et al.  chi2 2332.5, mean rho +1.395 dex
+       RC100's halo masses          chi2   17.6, mean rho +0.152 dex
+
+V_b^2 from a thick disk with a bulge
+   the law, every disk a body below the threshold: the 21 above give chi2    8.4 (0.40 per disk), mean rho +0.064 dex; the 79 below   57.5 (0.73 per disk), mean rho -0.043 dex
+   the 21 as systems above the threshold, the law on the gathered mass and the dark mass unboosted:
+       halo masses of Moster et al.  chi2  852.3, mean rho +0.772 dex, against the law alone by +843.9
+       RC100's halo masses          chi2   38.4, mean rho +0.246 dex, against the law alone by +30.0
+   the standard model's halo with no boost, for reference:
+       halo masses of Moster et al.  chi2 2293.7, mean rho +1.360 dex
+       RC100's halo masses          chi2   14.2, mean rho +0.118 dex
+
+Known answers returned: with no halo the 21 and the 79 sum to the chi2 of all 100 of frozen_scale-results.txt, and the 79 return
+frozen_scale_below_threshold-results.txt.

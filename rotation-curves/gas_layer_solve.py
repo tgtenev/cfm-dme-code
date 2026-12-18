@@ -2,7 +2,7 @@
 (gas_layer_baseline.py).
 
 RESULTS SUPPORTED
-  Paper II, Sect. 6.1: the slope test against the vertically gas-averaged accelerations (about 3 SD) and the observed
+  Paper I §5.1: the slope test against the vertically gas-averaged accelerations (about 3 SD) and the observed
   Delta chi^2 against its value for noiseless rotation curves made by the full solution (about 5 SD), through
   gas_layer_baseline.py.
 
@@ -10,7 +10,7 @@ WHAT IT COMPUTES
   The rotation curves measure V^2/R of gas that orbits within a layer of finite thickness. Here the radial field is
   averaged over that layer: an exponential gas layer of scale height 0.2 kpc, the layer of the galaxy models of
   aqual-disk-solver.py, with weights equal to the layer's mass fraction in each cell row. For every galaxy of the
-  sample of Paper I, Sect. 4.1 (153 galaxies, 3,168 points) the model of aqual-disk-solver.py is built, and at each data
+  sample of Paper I §5.1 (153 galaxies, 3,168 points) the model of aqual-disk-solver.py is built, and at each data
   radius the tables give, against the algebraic relation on the midplane Newtonian field g_N that the fits use,
       gas  = log10 <g_full,R>_gas - log10[nu(g_N/a0) g_N]                    (the full AQUAL solution, averaged)
       Pgas = log10 <g_full,R>_gas - log10 <nu(|g_N,R|/a0) g_N,R>_gas         (AQUAL's own part of the departure)

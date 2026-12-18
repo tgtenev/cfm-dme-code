@@ -1,0 +1,31 @@
+The web with every body's boost ended at an edge set by the Lagrangian radius, under the rule's drive (web_bodies.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; the edges of the three profiles: 0.75, 1 and 1.5 Lagrangian radii
+the run base: runs/base/halos/checkpoints
+this run:     runs/lagrangian-edges/halos/checkpoints
+Model over data is the inverse of the fitted amplitude; chi2 at unit amplitude. Planck 2018 lensing (9 bins), ACT DR6 lensing (10 bins),
+KiDS-1000 shear (225 points, intrinsic alignment off), each at its own fixed point of the ambient field: the run base -> this run.
+The run base holds the law on every body with no end or held beyond or ended at the binding radius; this run holds in each the gathered mass,
+the baryons less a uniform loss inside the edge.
+
+  law below 1e13, ended at the binding radius; standard halos above [edge at 1.5 Lagrangian radii]
+                                               Planck  1.001 (    9.0) ->   1.005 (     9.2)  ACT  0.995 (   13.7) ->   1.001 (    13.9)  shear  1.675 (  418.1) ->   1.999 (   582.8)
+                                               ambient field at z = 0.25 0.0101 -> 0.000075 a_MOND, and at z = 0, 0.5, 1 in this run 0.000067, 0.000083, 0.000096; phantom mass at z = 0, within the binding radius -> the largest enclosed, 0.293 -> 0.605 of the critical density
+  law below 1e13, held beyond the binding radius; standard halos above [edge at 1 Lagrangian radii]
+                                               Planck  1.344 (  182.6) ->   1.000 (     9.0)  ACT  1.312 (  165.4) ->   0.995 (    13.8)  shear  2.171 (  697.1) ->   1.668 (   416.7)
+                                               ambient field at z = 0.25 0.0138 -> 0.000022 a_MOND, and at z = 0, 0.5, 1 in this run 0.000020, 0.000025, 0.000029; phantom mass at z = 0, within the binding radius -> the largest enclosed, 0.192 -> 0.609 of the critical density
+  law on every body, ended at the binding radius [edge at 1.5 Lagrangian radii]
+                                               Planck  1.157 (   61.5) ->   1.139 (    49.2)  ACT  1.210 (  110.3) ->   1.178 (    82.8)  shear  8.196 (10068.4) ->   6.960 (  7849.6)
+                                               ambient field at z = 0.25 0.0110 -> 0.002420 a_MOND, and at z = 0, 0.5, 1 in this run 0.002562, 0.002058, 0.001247; phantom mass at z = 0, within the binding radius -> the largest enclosed, 0.800 -> 0.886 of the critical density
+  law on every body, held beyond the binding radius [edge at 1 Lagrangian radii]
+                                               Planck  2.390 ( 2844.1) ->   1.043 (    14.5)  ACT  2.221 ( 2336.6) ->   1.053 (    22.2)  shear  7.803 ( 9954.3) ->   4.211 (  2814.6)
+                                               ambient field at z = 0.25 0.0254 -> 0.000934 a_MOND, and at z = 0, 0.5, 1 in this run 0.001023, 0.000767, 0.000434; phantom mass at z = 0, within the binding radius -> the largest enclosed, 0.352 -> 0.959 of the critical density
+  law on every body, no end                    [edge at 0.75 Lagrangian radii]
+                                               Planck  2.395 ( 2866.3) ->   1.015 (    10.1)  ACT  2.225 ( 2352.7) ->   1.015 (    14.8)  shear  7.802 ( 9951.6) ->   2.939 (  1310.1)
+                                               ambient field at z = 0.25 0.0254 -> 0.000447 a_MOND, and at z = 0, 0.5, 1 in this run 0.000497, 0.000360, 0.000197; phantom mass at z = 0, within the binding radius -> the largest enclosed, 0.352 -> 0.983 of the critical density
+  the pattern alone, no bodies                 [no bodies under the law]
+                                               Planck  0.989 (    8.9) ->   0.989 (     8.9)  ACT  0.980 (   14.7) ->   0.980 (    14.7)  shear  1.289 (  433.9) ->   1.289 (   433.9)
+                                               ambient field at z = 0.25 0.0100 -> 0.000010 a_MOND, and at z = 0, 0.5, 1 in this run 0.000010, 0.000010, 0.000010; phantom mass at z = 0, within the binding radius -> the largest enclosed, 0.000 -> 0.000 of the critical density
+  standard halos on every body                 [no bodies under the law]
+                                               Planck  0.999 (    8.9) ->   0.999 (     8.9)  ACT  0.993 (   13.8) ->   0.993 (    13.8)  shear  1.429 (  330.6) ->   1.429 (   330.6)
+                                               ambient field at z = 0.25 0.0100 -> 0.000010 a_MOND, and at z = 0, 0.5, 1 in this run 0.000010, 0.000010, 0.000010; phantom mass at z = 0, within the binding radius -> the largest enclosed, 0.000 -> 0.000 of the critical density

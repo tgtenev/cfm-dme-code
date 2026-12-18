@@ -1,5 +1,5 @@
 """Fetch the homogenized HI velocity of every SPARC galaxy from Paturel et al. (2003), VizieR catalog VII/238: the third
-of the four fetches behind the test of the direction of a new layer (layer_direction_test.py, Paper II section 3.1).
+of the four fetches behind the test of the direction of a new layer (layer_direction_test.py, Paper I §5.2).
 
 The catalog is HYPERLEDA II, the homogenized HI data, table VII/238/hidat, served by the VizieR mirror at the
 Harvard-Smithsonian Center for Astrophysics. It is queried here, and not the HyperLEDA site, whose robots file
@@ -8,7 +8,7 @@ reply (fetch_sesame.py), two seconds apart. It supplies the velocity of the gala
 ALFALFA gives (fetch_vizier.py), and a second source for the others. Each reply is saved as fetched under
 vizier/<galaxy>__leda-hi.tsv in the data folder, and vizier-hi-manifest.tsv in the data folder lists every request
 with its address, file, bytes, SHA-256 and time of fetch. The data folder is fetched by the reader with the four
-fetch scripts, and its SHA256SUMS checks a new fetch against the replies of 2026-11-22 that Paper II used.
+fetch scripts, and its SHA256SUMS checks a new fetch against the replies of 2026-11-22 that Paper I uses.
 
 Run from the repository root after fetch_vizier.py (about 6 minutes, 175 requests; standard library only):
     python rotation-curves/fetch_vizier_hi.py data/sparc-velocities-2026-11-22

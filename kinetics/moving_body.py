@@ -1,7 +1,7 @@
 """The steady state of a body moving through the fabric, under three rules for the direction of a new layer.
 
 The rules are those of kinetics/steady_dipole.py: A across the field, B across the gradient inside a freshly
-smoothed domain, C across the transmitted flux, which Paper II adopts. For each rule and speed: the fixed point of
+smoothed domain, C across the transmitted flux, which Paper I adopts. For each rule and speed: the fixed point of
 kinetics.Mover (field solve with the current tensor, steady memory of axes and stretches along the streamlines,
 Anderson mixing), started from the first-order dipole solution of l1.py. Speeds are given as v T0 over the body's
 radius R (the steady state depends on v T0 only through that ratio), chosen so that the predicted trail 2 v T nu^p at
@@ -14,7 +14,7 @@ The first speed of a run starts from the dipole solution, each later one from th
 ratio of the speeds. The core of the solve (kinetics.Mover.solve) is the region where the first-order trail exceeds a
 tenth of the radius, at least --r-core (default 0.15 R) and at most --r-core-max (default 1 R).
 
-Supports Paper II Appendix A.3: the full nonlinear relaxations confirm the first-order trail of
+Supports Paper I Appendix A.2: the full nonlinear relaxations confirm the first-order trail of
 kinetics/steady_dipole.py to within 10 percent.
 
 Inputs: none (imports kinetics/axfem.py, kinetics/kinetics.py and kinetics/l1.py).

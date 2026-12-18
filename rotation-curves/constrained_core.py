@@ -18,7 +18,7 @@ full field solution and their correction, the two-constant fit LawFit). This mod
     kappa = 1 it is Eq. (11)), with H_dS = sqrt(Omega_Lambda) H0, evaluated node by node with every galaxy's
     nuisances refitted, its minimum by a parabola through the lowest node and its two neighbours, and the same rule
     in every bootstrap draw;
-  - the sixteen treatments of Paper I §4.1 on SPARC's field.
+  - the sixteen treatments of Paper I, Appendix B.1, on SPARC's field.
 
 Law codes: T3, the boost law of Paper I, Eq. (8); T11, the empirical function of McGaugh, Lelli and Schombert,
 nu(y) = 1/(1 - exp(-sqrt(y))); SIM and STD, MOND's simple and standard functions.
@@ -293,7 +293,7 @@ def pct(x, p):
     return float(np.percentile(np.asarray(x), p))
 
 
-# ------------------------------------------------------------------ the sixteen treatments of Paper I §4.1
+# ------------------------------------------------------------------ the sixteen treatments of Paper I, Appendix B.1
 # (cell, mass-to-light treatment, distances and inclinations, sample)
 TREATMENTS = [
     ('c01-baseline', 'standard', 'marginalized', 'all'), ('c02-locked', 'locked', 'marginalized', 'all'),

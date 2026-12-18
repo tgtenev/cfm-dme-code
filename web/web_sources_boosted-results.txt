@@ -1,0 +1,16 @@
+The web under the rule with a share of the dark sessile mass inside each body's edge in the law's source (web_sources_boosted.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; the edge at one binding radius; standard halos above 10^13 solar masses, the baryons outside bodies on the linear field
+this run: runs/web-sources-boosted/halos/checkpoints
+Model over data is the inverse of the fitted amplitude; chi2 at unit amplitude. Planck 2018 lensing (9 bins), ACT DR6 lensing (10 bins),
+KiDS-1000 shear (225 points, intrinsic alignment off), each at its own fixed point of the ambient field.
+
+  the reference: the run edges at one binding radius         Planck  1.002 (    9.0)  ACT  0.997 (   13.8)  shear  1.835 (  493.8)
+  a share of 0.03 of the dark sessile mass in the source     Planck  1.008 (    9.4)  ACT  1.005 (   14.1)  shear  2.855 ( 1217.6)
+                                                             ambient field at z = 0.25 0.000100 a_MOND; phantom mass at z = 0, the largest enclosed, 2.170 of the critical density
+  a share of 0.1836 of the dark sessile mass in the source, the baryons in the cosmic proportion Planck  1.024 (   11.1)  ACT  1.029 (   18.7)  shear  8.500 (10787.2)
+                                                             ambient field at z = 0.25 0.000220 a_MOND; phantom mass at z = 0, the largest enclosed, 5.401 of the critical density
+  a share of 1 of the dark sessile mass in the source        Planck  1.083 (   28.3)  ACT  1.137 (   86.5)  shear 39.900 (210850.3)
+                                                             ambient field at z = 0.25 0.000495 a_MOND; phantom mass at z = 0, the largest enclosed, 12.626 of the critical density
+  standard halos for every body                              Planck  0.999 (    8.9)  ACT  0.993 (   13.8)  shear  1.429 (  330.6)
+  the pattern alone, no bodies                               Planck  0.989 (    8.9)  ACT  0.980 (   14.7)  shear  1.289 (  433.9)

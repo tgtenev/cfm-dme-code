@@ -1,0 +1,144 @@
+Model dependence of the data reductions: a model-specific error bar per observable
+data folder: data
+the model's background: flat, Omega_m = 0.315191849347291, H0 = 67.4 km/s/Mpc (the Planck 2018 fit)
+
+1. KiDS-1000 lensing of isolated galaxies (Brouwer et al. 2021, Figure 3 profiles and Figure 4 RAR)
+   lens redshift z_l = 0.2 (galaxies.Z_LENS); sources: KiDS-1000 release n(z) (NZ_SOURCE of xipm_k1000.fits), five tomographic bins weighted by NGAL = 0.553, 1.060, 1.663, 1.129, 1.176 per arcmin^2, mean z = 0.637
+   s = Sigma_crit/Sigma_crit,ref at fixed measured shear (the data Delta Sigma scales by s); t = D_l/D_l,ref (the proper radius at fixed angle scales by t).
+   Model over data for a deep-MOND profile, Delta Sigma_model ~ sqrt(M)/R, at a fixed angular bin:
+     published masses held (as the lens computations do): (1/t)/s;  masses rescaled with D_L^2, the consistent re-reduction and the RAR plane: 1/s
+
+   grid against the reference Omega_m = 0.3, h = 0.70
+   Omega_m    h      s (Sigma_crit)   t (D_l)    s per-bin est.   s at z_s=0.7   model/data, masses held   model/data, masses rescaled
+   0.2500   0.674    0.94835         1.04636      0.94836        0.94830        +0.775 %           +5.447 %
+   0.2500   0.700    0.98493         1.00750      0.98494        0.98488        +0.775 %           +1.530 %
+   0.2500   0.740    1.04121         0.95304      1.04122        1.04116        +0.775 %           -3.958 %
+   0.2793   0.674    0.95690         1.04177      0.95691        0.95689        +0.313 %           +4.504 %
+   0.2793   0.700    0.99382         1.00308      0.99382        0.99380        +0.313 %           +0.622 %
+   0.2793   0.740    1.05061         0.94886      1.05061        1.05059        +0.313 %           -4.817 %
+   0.3000   0.674    0.96286         1.03858      0.96286        0.96286        -0.000 %           +3.858 %
+   0.3000   0.700    1.00000         1.00000      1.00000        1.00000        +0.000 %           +0.000 %
+   0.3000   0.740    1.05714         0.94595      1.05714        1.05714        -0.000 %           -5.405 %
+   0.3040   0.674    0.96400         1.03796      0.96400        0.96400        -0.059 %           +3.735 %
+   0.3040   0.700    1.00119         0.99941      1.00118        1.00119        -0.059 %           -0.118 %
+   0.3040   0.740    1.05840         0.94539      1.05839        1.05840        -0.059 %           -5.517 %
+   0.3150   0.674    0.96712         1.03629      0.96712        0.96714        -0.221 %           +3.399 %
+   0.3150   0.700    1.00443         0.99779      1.00443        1.00445        -0.221 %           -0.441 %
+   0.3150   0.740    1.06183         0.94386      1.06182        1.06184        -0.221 %           -5.823 %
+   0.3500   0.674    0.97694         1.03102      0.97692        0.97698        -0.719 %           +2.361 %
+   0.3500   0.700    1.01463         0.99272      1.01460        1.01467        -0.719 %           -1.441 %
+   0.3500   0.740    1.07260         0.93906      1.07258        1.07265        -0.719 %           -6.769 %
+
+   geometry only (h = 0.70), Omega_m 0.30 -> 0.3152: s = 1.00449, t = 0.99777; model/data -0.224 % (masses held), -0.447 % (masses rescaled)
+   convention only (Omega_m = 0.30), h 0.70 -> 0.6736: s = 0.96229 (= 0.6736/0.70 exactly), t = 1.03919 (= 0.70/0.6736); model/data -0.000 % (masses held, the h dependence cancels exactly), +3.919 % (masses rescaled)
+   from the authors' own background (WMAP9, Omega_m = 0.2793, h = 0.7) to the model's (Omega_m = 0.315191849347291, h = 0.6736):
+     total                                            s = 0.97262  t = 1.03369  model/data -0.536 % (masses held), +2.815 % (masses rescaled)
+     geometry, Omega_m 0.2793 -> 0.3152 at h = 0.70   s = 1.01074  t = 0.99471  model/data -0.536 % (masses held), -1.062 % (masses rescaled)
+     convention, h 0.70 -> 0.6736 at Omega_m = 0.2793 s = 0.96229  t = 1.03919  model/data -0.000 % (masses held), +3.919 % (masses rescaled)
+     source treatment at this point: s = 0.97262 (full-population n(z), as Brouwer et al.), 0.97261 (per-bin estimator), 0.97265 (single z_s = 0.7)
+     the same at other lens redshifts (KiDS-bright spans 0.1 < z < 0.5, mean 0.25): z_l = 0.1: 1/s +3.36 %, (1/t)/s -0.27 %; z_l = 0.25: 1/s +2.56 %, (1/t)/s -0.66 %; z_l = 0.4: 1/s +1.84 %, (1/t)/s -1.00 %
+     (the z_B + 0.2 > z_l source cut of Brouwer et al. removes no KiDS source at z_l = 0.2, since z_B > 0.1; at z_l = 0.4 it would remove part of bin 1, which is not modelled here)
+   g_bar = G M_*/R^2 at a fixed angle does not depend on the background: M_* ~ L ~ D_L^2 F and R = theta D_A, so g_bar ~ (D_L/D_A)^2 = (1+z)^4 for every h and Omega_m (Etherington). Both D_L^2 and D_A^2 scale as h^-2.
+   In the RAR plane only g_obs = 4 G Delta Sigma moves, by s, so the model over the data moves by 1/s for any law that is a function of g_bar alone.
+
+2. Chandra clusters (Vikhlinin et al. 2006): distances in their background (flat, Omega_m = 0.30, h = 0.72) and in the model's (flat, Omega_m = 0.315191849347291, h = 0.6736)
+   cluster   z        D_A V06 (Mpc)   D_A model (Mpc)   f = ratio   h part   Omega_m part
+   A133     0.0569      221.26          236.35         1.06819    1.06888  0.99935
+   A383     0.1883      630.96          673.00         1.06663    1.06888  0.99789
+   A478     0.0881      330.33          352.73         1.06782    1.06888  0.99900
+   A907     0.1603      553.91          591.00         1.06696    1.06888  0.99820
+   A1413    0.1429      503.44          537.25         1.06716    1.06888  0.99839
+   A1795    0.0622      240.37          256.74         1.06813    1.06888  0.99929
+   A2029    0.0779      295.56          315.64         1.06794    1.06888  0.99912
+
+   median law(g_bar)/g_HSE over the seven, at 0.1 r500 and r500 (unscaled: 0.236, 0.550)
+   variant                                           0.1 r500   change     r500     change    effective exponent of f
+   model background, fixed angle                     0.2566    +8.86 %   0.5985    +8.79 %   1.29, 1.28
+   h only (0.72 -> 0.6736)                           0.2572    +9.12 %   0.5992    +8.91 %   1.31, 1.28
+   Omega_m only (0.30 -> 0.3152)                     0.2352    -0.24 %   0.5495    -0.11 %   n/a, n/a
+   model background, stars ~ D_L^2 (photometric)     0.2544    +7.90 %   0.5971    +8.54 %   1.16, 1.25
+   model background, r500 recomputed in it           0.2567    +8.90 %   0.5981    +8.72 %   1.30, 1.27
+   r500 in the model background sits at 0.9983 to 0.9994 of the original angle: a pure change of h is self-similar (rho_crit ~ h^2, D_A ~ 1/h), so r500 stays at its angle.
+   The stars are scaled like the gas (M ~ D_A^(5/2)), as an assumption; the row "stars ~ D_L^2" treats them as photometric masses instead. Expected exponents of f: 3/2 where the law is Newtonian, 5/4 in the deep limit.
+
+3. SPARC rotation curves (sparc/SPARC_Lelli2016c.mrt and sparc/rotmod_ltg/ of the data folder)
+   distance-method flag f_D, from the file header (Note 2): 1 = Hubble-Flow assuming H0=73 km/s/Mpc and correcting for Virgo-centric infall | 2 = Magnitude of the Tip of the Red Giant Branch | 3 = Cepheids Magnitude-Period Relation | 4 = Ursa Major Cluster of Galaxies | 5 = Supernovae Light Curve
+   all 175 galaxies: 175 galaxies, 3391 points; by flag: 1: 97 galaxies / 1985 points, 2: 45 galaxies / 900 points, 3: 3 galaxies / 129 points, 4: 28 galaxies / 350 points, 5: 2 galaxies / 27 points
+     Hubble-flow share: 0.554 of the galaxies, 0.585 of the points
+   Q <= 2 and i >= 30 deg (the sample of galaxies): 153 galaxies, 3168 points; by flag: 1: 83 galaxies / 1866 points, 2: 39 galaxies / 811 points, 3: 3 galaxies / 129 points, 4: 26 galaxies / 335 points, 5: 2 galaxies / 27 points
+     Hubble-flow share: 0.542 of the galaxies, 0.589 of the points
+   flow distances scale by f = 73/67.4 = 1.0837: g_obs = V^2/R moves by 1/f, -0.0349 dex (-7.73 %), and g_bar = G M/R^2 does not move (M ~ D^2, R^2 ~ D^2). The law over the data for those points moves by f, +8.37 %, at every acceleration.
+   averaged over all points the shift is -0.0204 dex; flags 2 to 5 are treated as independent of H0 (the Ursa Major galaxies share the cluster distance). Nothing is refitted: a refit of a0 would absorb part of the shift.
+   The header gives flag 5 as supernova light curves (not surface-brightness fluctuations).
+
+4. Lensing of the microwave background (samples.Web built in 2 s; one CAMB template, Planck 2018 h = 0.6736, Omega_m = 0.3152, sigma8 = 0.8109)
+   (a) geometry: the same template in three backgrounds (distances in Mpc/h, so h enters only through the template)
+   background                            Omega_m   Planck alpha   ACT alpha   shear alpha   C_L/C_L(model) at L = 40, 100, 200, 400, 763
+   model, flat Omega_m = 0.3152 (Web)    0.3152    1.0018       1.0079      0.6804     1.0000, 1.0000, 1.0000, 1.0000, 1.0000
+   flat Omega_m = 0.315                  0.3150    1.0025       1.0087      0.6811     0.9991, 0.9992, 0.9993, 0.9994, 0.9994
+   CAMB background of the template       0.3152    1.0102       1.0171      0.6805     0.9945, 0.9920, 0.9903, 0.9891, 0.9884
+   Omega_m 0.315 against the model's 0.3152, both flat without radiation, raises the predicted power by -0.08 % (Planck), -0.07 % (ACT) and -0.10 % (KiDS shear); the kernel prefactor (0.315/0.3152)^2 alone is -0.12 %, so the distances give +0.04, +0.05 and +0.02 %.
+   Against the template's own CAMB background (Omega_m = 0.3152 with radiation and a massive neutrino) the model background predicts less power by -0.84 % (Planck), -0.90 % (ACT) and -0.01 % (shear).
+   The difference from the flat rows is the radiation, which shortens the distance to the last-scattering surface; the flat background without radiation has none.
+
+   (b) the data side: the Planck 2018 likelihood (web_lensing_core.PlanckPR3Lensing) bins the theory as W C + M C - F, with M the lensdelta window (the response of the N1 bias to C^pp, CMB-marginalized) and F
+       the fiducial correction file, as cobaya does. The correction is in the code. F is not M C_fid alone: with CAMB's Planck 2018 C^pp as C_fid, which reproduces the binned fiducial (PP/Ahat) to
+       0.987, 0.987, 0.985, 0.983, 0.982, 0.981, 0.980, 0.979, 0.978 in the nine bins, M C_fid/F = 0.547, 0.566, 0.634, 0.721, 0.836, 0.918, 0.953, 0.966, 0.969.
+       So F = M C_fid + K with a fixed offset K that does not depend on the lensing theory. A separate check against the non-marginalized windows of the Cobaya repository (TT, EE, TE and PP columns; not in the data
+       folder) reproduced their fiducial correction to 0.35 percent with the same CAMB spectra, which suggests that K is the CMB-spectrum part of the correction held at fixed CMB spectra when they are marginalized.
+       The theory-dependent part is M (C - C_fid); -K is the same for every theory.
+       bin  L range    data PP    W C/fid  M C/M C_fid | % of data PP: as implemented  = theory part  + offset -K | theory part x0.9, x1.1 | theory part in sigma
+       1     8- 40  1.470e-07   0.9918   1.0092    |      -0.801           +0.009       -0.810   |   -0.090, +0.108     |  +0.0010
+       2    41- 84  1.322e-07   0.9937   1.0094    |      -0.854           +0.011       -0.865   |   -0.103, +0.124     |  +0.0021
+       3    85-129  1.003e-07   0.9934   1.0097    |      -0.888           +0.015       -0.903   |   -0.143, +0.173     |  +0.0030
+       4   130-174  7.037e-08   0.9924   1.0103    |      -0.937           +0.026       -0.962   |   -0.226, +0.277     |  +0.0039
+       5   175-219  5.291e-08   0.9918   1.0108    |      -0.779           +0.045       -0.824   |   -0.379, +0.470     |  +0.0052
+       6   220-264  4.206e-08   0.9908   1.0109    |      -0.609           +0.085       -0.695   |   -0.705, +0.875     |  +0.0073
+       7   265-309  4.296e-08   0.9907   1.0107    |      -0.433           +0.122       -0.555   |   -1.027, +1.271     |  +0.0119
+       8   310-354  3.936e-08   0.9892   1.0105    |      -0.377           +0.162       -0.539   |   -1.390, +1.713     |  +0.0136
+       9   355-400  2.553e-08   0.9885   1.0105    |      -0.490           +0.244       -0.734   |   -2.109, +2.598     |  +0.0139
+       case                             summed % of PP: impl., theory, offset | alpha: impl.  offset only  none | alpha shift from the theory part, from the offset | chi2 at alpha = 1: impl., offset only, none | chi2 at best alpha: impl., none
+       model, Omega_m = 0.3152          -0.764, +0.046, -0.809      | 1.0018  1.0021  0.9937 |  -0.030 %, +0.840 %                    |   9.00,   9.01,   9.00 |  9.00,  8.95
+       model x 0.9                      -1.207, -0.397, -0.809      | 1.1131  1.1134  1.1041 |  -0.030 %, +0.840 %                    |  24.26,  23.21,  20.93 |  9.00,  8.95
+       model x 1.1                      -0.320, +0.489, -0.809      | 0.9107  0.9110  0.9034 |  -0.030 %, +0.840 %                    |  23.22,  22.09,  24.36 |  9.00,  8.95
+       flat Omega_m = 0.315             -0.767, +0.043, -0.809      | 1.0025  1.0028  0.9945 |  -0.030 %, +0.840 %                    |   9.02,   9.02,   9.00 |  9.01,  8.95
+       CAMB background of the template  -0.807, +0.002, -0.809      | 1.0102  1.0104  1.0020 |  -0.018 %, +0.840 %                    |   8.99,   8.99,   8.80 |  8.84,  8.79
+       The ACT DR6 likelihood as implemented (web_lensing_core.ACTDR6Lensing, lensing-only, CMB-marginalized covariance) applies no linear correction, so its data side is not evaluated here.
+
+   (c) the share of C_L^kk from z > 2.3 (Limber integrand of the model's background, Omega_m = 0.3152, split at z = 2.3)
+       at L = 40: 0.254, 100: 0.415, 200: 0.489, 400: 0.564, 763: 0.575
+       L = 40-400: from 0.254 to 0.564; of the C_L summed over the range 0.444
+       L = 100-763: from 0.415 to 0.577; of the C_L summed over the range 0.515
+       Planck bins: 0.208, 0.326, 0.421, 0.468, 0.487, 0.504, 0.528, 0.549, 0.561; weighted by the amplitude information 0.423
+       ACT bins: 0.296, 0.379, 0.444, 0.478, 0.500, 0.535, 0.561, 0.569, 0.576, 0.575; weighted by the amplitude information 0.458
+
+5. KiDS-1000 cosmic shear (samples.Web.sm: 225 elements, 135 of xi+ at 0.5 to 300 arcmin and 90 of xi- at 4 to 300 arcmin; HMcode-2020 against the linear power of the same template)
+   nonlinear fraction (xi_nl - xi_lin)/xi_nl: median 0.232 for xi+ and 0.671 for xi-; elements above 0.5: 0.385 of xi+, 0.622 of xi-
+   median over the 15 tomographic pairs at each angle (arcmin):
+     xi+: 0.713: 0.83, 1.45: 0.77, 2.96: 0.66, 6.02: 0.47, 12.2: 0.23, 24.9: 0.05, 50.7: -0.03, 103: -0.05, 210: -0.03
+     xi-: 6.02: 0.94, 12.2: 0.90, 24.9: 0.78, 50.7: 0.56, 103: 0.29, 210: 0.09
+   share of the weight in elements with nonlinear fraction above 0.5 (d^T C^-1 d = 588.1):
+     per-element terms d_i (C^-1 d)_i of the data: 0.556
+     per-element terms v_i (C^-1 v)_i of the model (the amplitude information): 0.731
+     per-element terms v_i (C^-1 d)_i of the fitted amplitude: 0.668
+     the sub-block alone, d_S^T C_SS^-1 d_S / d^T C^-1 d: 0.664 (the complement alone: 0.593)
+   Intrinsic alignment is not modelled. LITERATURE VALUE, Asgari et al. 2021 (A&A 645, A104), Table 6: A_IA = 0.973 (+0.292, -0.383) for band powers, 0.264 (+0.424, -0.337) for COSEBIs and 0.387 (+0.321, -0.374)
+   for the 2PCFs xi+/- (best fit with the PJ-HPD interval); the marginal maxima are 0.917, 0.389 and 0.370. The value near 1.0 +/- 0.3 is the band-power one; this data vector (xi+/-) prefers about 0.4 +/- 0.35.
+
+6. Literature (transcribed by hand from the arXiv source of Brouwer et al. 2021, arXiv:2106.11677v1; labeled as literature values)
+   cosmology (Section 1): Omega_m = 0.2793, Omega_b = 0.0463, Omega_Lambda = 0.7207, sigma8 = 0.821, H0 = 70 km/s/Mpc; WMAP9 (Hinshaw et al. 2013), the basis of BAHAMAS; MICE analysed with Om = 0.25, H0 = 70; h70 = H0/70; "the effect of differences in the cosmological parameters on our results is small" because the lenses are at z ~ 0.2
+   conversion (Section 2.2, Eqs. 3 to 7): g_obs(r) = 4 G Delta Sigma_obs(r), from a singular isothermal sphere rho = sigma^2/(2 pi G r^2) (Eq. 3), Delta Sigma_SIS = sigma^2/(2 G R) (Eq. 4), each ESD point normalized to its own SIS, M_obs(<r) = 4 Delta Sigma_obs(r) r^2 (Eq. 6); validated against a piecewise power law on BAHAMAS (Section 4.4); SIS and PPL differ by 0.017 dex in v_circ, 0.038 dex in g_obs (Section 5.1)
+   isolation (Section 3.3 and Appendix A): no satellite with more than f_M* = 0.1 of the lens stellar mass within a spherical radius r_sat = 3 h70^-1 Mpc (from projected and redshift distances), and M* < 1e11 h70^-2 Msun; 259,383 isolated lenses, accurate to about 80 percent (false positives below 20 percent)
+   stellar masses (Sections 5.1 and 5.5, Appendices A and C): bins log<M_gal> = [10.14, 10.57, 10.78, 10.96] (stars plus cold gas); isolated KiDS-bright log<M*> = 10.61; GAMA isolated: no mean or median stellar mass is stated in the paper.
+     Appendix A: "The mean stellar masses of the lens samples are very similar for the bright and the full sample: log<M*> = 10.78 and 10.77 respectively, and slightly lower for the full isolated sample: log<M*> = 10.61" (h70^-2 Msun). Appendix C: the average stellar plus cold gas mass of the lens sample, log<M_gal> = 10.69. Stellar masses of KiDS-bright are normalized to the mean GAMA mass (offset -0.056 dex, Section 3.3).
+   lens redshifts (Sections 3.2 and 3.3): KiDS-bright mean z_ANN = 0.25 in [0.1, 0.5]; GAMA mean z = 0.22 in [0.0, 0.5]
+   sources (Section 3.1, Eqs. 18 to 21 and footnote 4): Sigma_crit^-1 = (4 pi G/c^2) int D(z_l) [int_{z_l} D(z_l,z_s)/D(z_s) n(z_s) dz_s] p(z_l) dz_l with the n(z_s) of the full source population from direct calibration (not the SOM gold sample of the cosmic-shear analyses); sources only where z_B + 0.2 > z_l; proper Sigma_crit and proper R; weights W = w_s Sigma_crit^-2; shear calibration mu ~ 0.014
+
+Summary: the model-specific error bar per observable, the change of the model over the data in percent when the reduction or the prediction moves to the model's background (Omega_m = 0.3152, h = 0.6736)
+  KiDS isolated lenses, RAR plane (masses rescaled): H0 +3.92, Omega_m -1.06, total +2.82; ESD plane with the published masses: H0 -0.00, Omega_m -0.54, total -0.54; estimator (SIS conversion, literature) 0.038 dex
+  Chandra clusters at 0.1 r500 and r500: H0 +9.12 and +8.91, Omega_m -0.24 and -0.11, total +8.86 and +8.79
+  SPARC: H0 +8.37 for the flow-distance galaxies (0.55 of the galaxies, 0.59 of the points), 0 for the others; Omega_m below 0.01
+  CMB lensing: Omega_m (prediction side) -0.08 Planck and -0.07 ACT for flat 0.315 against 0.3152, -0.84 and -0.90 against the CAMB background; H0 none at a fixed template; the Planck N1 correction (data side), theory part +0.046 summed and -0.030 in alpha, fixed offset -0.809 summed and +0.840 in alpha
+  KiDS cosmic shear: Omega_m -0.10 (prediction side); nonlinear share of the weight 0.56; intrinsic alignment not modelled (literature A_IA about 0.4 for xi+/-)
+
+runtime 4 s

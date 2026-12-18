@@ -2,7 +2,7 @@
 models of the exact AQUAL solutions in the disks (aqual-disk-solver.py).
 
 WHAT IT COMPUTES
-  For the 153 SPARC galaxies of Paper I, Sect. 4.1 (quality flag Q < 3, inclination of 30 degrees or more; 3,168
+  For the 153 SPARC galaxies of Paper I §5.1 (quality flag Q < 3, inclination of 30 degrees or more; 3,168
   points), at every data radius:
   1. The stellar disk's exponential scale height h_z = 1.12 R_d/q. Here q = 8.06 is the log-mean flattening h_R/h_z of
      the 34 edge-on disks of Kregel, van der Kruit and Freeman 2005, Table 1 (I band), with a scatter of 0.137 dex. The
@@ -20,13 +20,12 @@ WHAT IT COMPUTES
   5. y = g_bar/a0 at a0 = 1.2e-10 m/s^2, and the residual from the empirical function of McGaugh, Lelli and Schombert,
      nu(y) = 1/(1 - exp(-sqrt(y))).
   6. K_F, the Frobenius norm of the Hessian of the Newtonian potential at the midplane over sqrt(6) G, from SPARC's
-     V_bar^2 and the midplane density (exact at z = 0; a point mass gives M/r^3). No result of Papers I and II uses it.
+     V_bar^2 and the midplane density (exact at z = 0; a point mass gives M/r^3). No result of either paper uses it.
   The script also checks the ring quadrature on the Kuzmin disk and the Abel deprojection on the Plummer sphere.
 
 RESULTS SUPPORTED
-  Paper II, Sect. 6.1 (the disk departure), and the fits of the full solution in Paper I, Sect. 4.2 and Paper II,
-  Sect. 6.1. aqual-disk-solver.py builds every galaxy model from the two files written here, and the refits read the
-  points file for their sample.
+  Paper I §5.1 (the disk departure and the fits of the full solution). aqual-disk-solver.py builds every galaxy model
+  from the two files written here, and the refits read the points file for their sample.
 
 INPUTS
   data/sparc/SPARC_Lelli2016c.mrt, data/sparc/MassModels_Lelli2016c.mrt

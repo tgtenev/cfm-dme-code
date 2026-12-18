@@ -1,5 +1,5 @@
 """Repeat the VizieR requests whose replies hold no table: the last of the four fetches behind the test of the
-direction of a new layer (layer_direction_test.py, Paper II section 3.1).
+direction of a new layer (layer_direction_test.py, Paper I §5.2).
 
 On 2026-11-22 the VizieR mirror at the Harvard-Smithsonian Center for Astrophysics answered some requests of
 fetch_vizier.py and fetch_vizier_hi.py with a database connection error or with an empty resource, and a request
@@ -8,8 +8,8 @@ vizier-hi-manifest.tsv that holds no "#Table" line, repeats its request with the
 ten seconds apart, and saves every repeated reply as fetched under vizier/<name>__retry<k>.tsv in the data folder.
 The failed replies are kept. vizier-retry-manifest.tsv in the data folder lists the repeated requests with their
 address, file, bytes, SHA-256, time of fetch and the reply each repeats. The data folder is fetched by the reader
-with the four fetch scripts, and its SHA256SUMS checks a new fetch against the replies of 2026-11-22 that Paper II
-used.
+with the four fetch scripts, and its SHA256SUMS checks a new fetch against the replies of 2026-11-22 that Paper I
+uses.
 
 Run from the repository root after fetch_vizier_hi.py (about 13 minutes on 2026-11-22, 76 requests; standard library
 only):

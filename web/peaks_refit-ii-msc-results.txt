@@ -1,0 +1,14 @@
+The acoustic peaks refitted, variant ii-msc (peaks_refit.py)
+standard, tau prior: total chi^2 583.01 (peaks_fit.py: 583.01); omega_b 0.02234, omega_c 0.12063, 100theta_MC 1.04081, n_s 0.96273, ln10^10A_s 3.05314, tau 0.05793, A_planck 1.00050
+variant: drive on the whole field, deficits unboosted, half the mean stretch less one at the whole field
+   at the standard fit's parameters, without refitting: total 588.79, +5.78 from the standard model
+   coefficient: z 3044: 0.0006, z 1534: 0.0055, z 1090: 0.0135, z 789: 0.0276, z 490: 0.0641, z 305: 0.1282, z 100: 0.4908, z 10: 5.1927
+   TT ratio at l 100, 220, 300, 400, 540, 800: 1.0052, 1.0067, 1.0072, 1.0013, 0.9976, 1.0009
+   run time so far 497 s
+   outer iteration 0: total 586.42; run time 725 s
+   outer iteration 1: total 586.39; run time 929 s
+   refitted, tau prior: chi^2 586.06 (TT 205.3, TE 191.1, EE 196.4), priors 0.04 + 0.30, total 586.39; Delta +3.39 from the standard model, 1.8 sigma
+      omega_b 0.02220, omega_c 0.12050, 100theta_MC 1.04087, n_s 0.96537, ln10^10A_s 3.05082, tau 0.05782, A_planck 1.00048
+      shifts in the standard fit's sigma: omega_b -0.92, omega_c -0.09, 100theta_MC +0.20, n_s +0.60, ln10^10A_s -0.16, tau -0.02
+      outer iterations 586.42, 586.39
+Run time 1105 s.

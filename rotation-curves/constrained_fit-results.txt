@@ -395,7 +395,7 @@ the empirical function and +241 to +261 for the two-constant fit, with SDs of 14
    written: rotation-curves/constrained_fit-optimum.csv (the fitted nuisances at the optima of the full field solution, for constrained_solve.py part atopt) and rotation-curves/constrained_fit-valley.csv (the constrained curves)
 
 ======================================================================================================================
-THE SIXTEEN TREATMENTS OF PAPER I §4.1, SPARC'S FIELD, THE ALGEBRAIC RELATION
+THE SIXTEEN TREATMENTS OF PAPER I, APPENDIX B.1, SPARC'S FIELD, THE ALGEBRAIC RELATION
 ======================================================================================================================
    M/L: standard (both ratios free under 0.10 dex priors), locked (bulge at 1.4 x disk), pinned (0.01 dex), wide (0.25 dex); distances
    and inclinations marginalized or at the catalog values (q = 1); all 153 galaxies or those inclined by 45 deg or more. The

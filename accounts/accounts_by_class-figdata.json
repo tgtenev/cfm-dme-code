@@ -1,0 +1,418 @@
+{
+ "figure": "Paper II, Figure 6: the three accounts by class, as the model over the data (1 is a fit)",
+ "accounts": {
+  "this model": "the boost law under the rule of gathered mass; the capped pattern of the dark sessile mass on the web; above the mass threshold the baryons' Newtonian field with an unboosted dark mass of 6.6 times the baryons",
+  "the standard model": "halos with mean halo relations, the standard profile of the groups, the hydrostatic mass of the clusters and the Planck 2018 template of the web",
+  "MOND": "the simple function at a_MOND = 1.2e-10 m/s^2 with its own ambient field of 0.040 a_MOND"
+ },
+ "entries": "value: the marker; range: the thick bar over a free input or the group bins; error: the thin bar, one standard deviation on either side; hollow: a fit or a value true by construction, drawn without a thin bar; a range drawn alone puts the marker at its geometric mean; null: not drawn, or not held in the deposit (see sources)",
+ "rows": [
+  {
+   "class": "Small systems",
+   "label": "Globular clusters, 133 with rich kinematics: mass-to-light ratio",
+   "this model": {
+    "value": 1.0120212765957448,
+    "range": null,
+    "error": 0.05913678358350255,
+    "hollow": false,
+    "sources": {
+     "value": "globular-clusters/gc_dynamical-figdata.tsv line 347: the model's ratio rich_Y0 at 58.254 pc, 1.9026, over the median ratio Y of the 133 rows 'rich' at 58.254 pc, 1.88",
+     "error": "globular-clusters/gc_dynamical-figdata.tsv: the error of that median, 1.2533 times the standard deviation of Y over the square root of 133, carried to the ratio",
+     "label": "globular-clusters/gc_dynamical-results.txt line 265"
+    }
+   },
+   "the standard model": null,
+   "MOND": null
+  },
+  {
+   "class": "Galaxies",
+   "label": "Rotation curves, SPARC: below g_bar = 10^-11 m/s^2",
+   "this model": {
+    "value": 0.998,
+    "range": null,
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "rotation-curves/constrained_fit-results.txt line 137: the law over the data, 10^-(mean residual)",
+     "error": "no deposited output holds the error of this value"
+    }
+   },
+   "the standard model": null,
+   "MOND": null
+  },
+  {
+   "class": "Galaxies",
+   "label": "Isolated lenses, KiDS-1000: 0.3 to 2.6 Mpc",
+   "this model": {
+    "value": 0.962,
+    "range": [
+     0.74,
+     1.028
+    ],
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "lenses/lens_stacks-brouwer-results.txt line 15: the column 0.18 of the satellites kept",
+     "range": "lenses/lens_stacks-brouwer-results.txt line 15: the columns none and 0.25"
+    }
+   },
+   "the standard model": {
+    "value": 0.8291690503938995,
+    "range": null,
+    "error": 0.0317257652227795,
+    "hollow": false,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: galaxies > stats > standard model > model_over_data (printed: accounts/mond_lenses_groups_clusters-results.txt line 43)",
+     "error": "accounts/mond_lenses_groups_clusters-figdata.json: galaxies > stats > standard model > model_over_data_err (printed: accounts/mond_lenses_groups_clusters-results.txt line 43)"
+    }
+   },
+   "MOND": {
+    "value": 0.9042502300611381,
+    "range": null,
+    "error": 0.03596564958642476,
+    "hollow": false,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: galaxies > stats > MOND, its own external field, neighbours boosted > model_over_data (printed: accounts/mond_lenses_groups_clusters-results.txt line 46)",
+     "error": "accounts/mond_lenses_groups_clusters-figdata.json: galaxies > stats > MOND, its own external field, neighbours boosted > model_over_data_err (printed: accounts/mond_lenses_groups_clusters-results.txt line 46)"
+    }
+   }
+  },
+  {
+   "class": "Galaxies",
+   "label": "Isolated lenses, GAMA, spectroscopic isolation: beyond 0.3 Mpc",
+   "this model": {
+    "value": 1.088,
+    "range": null,
+    "error": 0.21266540642722115,
+    "hollow": false,
+    "sources": {
+     "value": "lenses/lens_stacks-gama-results.txt line 12: the column none, every lens a central",
+     "error": "lenses/lens_stacks-gama-results.txt line 42: the data over the model, 0.92 +- 0.18, its error over its square"
+    }
+   },
+   "the standard model": {
+    "value": 0.4619291454796165,
+    "range": null,
+    "error": null,
+    "hollow": true,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: galaxies > rar > GAMA > models > standard model > bands[0], the band of log g_bar from -15 to -13, the inverse of the data over the model (printed: accounts/mond_lenses_groups_clusters-results.txt line 78); the row's other markers take the lenses beyond 0.3 Mpc, and the band 0.3 to 2 Mpc gives 0.435 (band_03_2, printed on the same line)"
+    }
+   },
+   "MOND": {
+    "value": 0.7557605073894885,
+    "range": null,
+    "error": 0.1536025835020592,
+    "hollow": false,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: galaxies > rar > GAMA > models > MOND, its own external field, neighbours boosted > band_03_2, the band 0.3 to 2 Mpc, the inverse of the data over the model (printed: accounts/mond_lenses_groups_clusters-results.txt line 81)",
+     "error": "accounts/mond_lenses_groups_clusters-figdata.json: galaxies > rar > GAMA > models > MOND, its own external field, neighbours boosted > band_03_2, its error over its square (printed: accounts/mond_lenses_groups_clusters-results.txt line 81)"
+    }
+   }
+  },
+  {
+   "class": "Groups and clusters",
+   "label": "GAMA groups, 1.3 to 5.5 x 10^13 solar masses, KiDS-1000 shear: 0.1 to 0.3 Mpc",
+   "this model": {
+    "value": 1.0941729238751605,
+    "range": [
+     0.8806785418576165,
+     1.6785012304919762
+    ],
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "groups-clusters/dark_mass_proportion-figdata.json: groups > (the six validated bins) > bands > 0.1-0.3, the median (printed: groups-clusters/dark_mass_proportion-results.txt line 58)",
+     "range": "the same, the least and the greatest of the six bins (printed: groups-clusters/dark_mass_proportion-results.txt line 58)",
+     "label": "groups-clusters/dark_mass_proportion-results.txt line 5"
+    }
+   },
+   "the standard model": {
+    "value": 0.8578111115187299,
+    "range": null,
+    "error": null,
+    "hollow": true,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > standard (group_stack.py) > 0.1-0.3 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 162)"
+    }
+   },
+   "MOND": {
+    "value": 0.6140961010432556,
+    "range": [
+     0.4410275520205205,
+     1.1536062269156382
+    ],
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 0.1-0.3 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)",
+     "range": "accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 0.1-0.3, the least of lo and gas_lo and the greatest of hi and gas_hi: the bins and the gas fractions from half to twice (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)"
+    }
+   }
+  },
+  {
+   "class": "Groups and clusters",
+   "label": "the same groups: 0.3 to 1 Mpc",
+   "this model": {
+    "value": 1.0240340666711587,
+    "range": [
+     0.9271445014783904,
+     1.0814124916249046
+    ],
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "groups-clusters/dark_mass_proportion-figdata.json: groups > (the six validated bins) > bands > 0.3-1, the median (printed: groups-clusters/dark_mass_proportion-results.txt line 58)",
+     "range": "the same, the least and the greatest of the six bins (printed: groups-clusters/dark_mass_proportion-results.txt line 58)",
+     "label": ""
+    }
+   },
+   "the standard model": {
+    "value": 1.0188936613429775,
+    "range": null,
+    "error": null,
+    "hollow": true,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > standard (group_stack.py) > 0.3-1 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 162)"
+    }
+   },
+   "MOND": {
+    "value": 0.9812307518828582,
+    "range": [
+     0.6666807912947535,
+     1.5737547591241317
+    ],
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 0.3-1 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)",
+     "range": "accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 0.3-1, the least of lo and gas_lo and the greatest of hi and gas_hi: the bins and the gas fractions from half to twice (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)"
+    }
+   }
+  },
+  {
+   "class": "Groups and clusters",
+   "label": "the same groups: 1 to 3 Mpc",
+   "this model": {
+    "value": 0.8627894841607175,
+    "range": [
+     0.699831115866885,
+     0.9905435283002404
+    ],
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "groups-clusters/dark_mass_proportion-figdata.json: groups > (the six validated bins) > bands > 1-3, the median (printed: groups-clusters/dark_mass_proportion-results.txt line 58)",
+     "range": "the same, the least and the greatest of the six bins (printed: groups-clusters/dark_mass_proportion-results.txt line 58)",
+     "label": ""
+    }
+   },
+   "the standard model": {
+    "value": 0.9863338053020403,
+    "range": null,
+    "error": null,
+    "hollow": true,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > standard (group_stack.py) > 1-3 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 162)"
+    }
+   },
+   "MOND": {
+    "value": 1.1750193440315901,
+    "range": [
+     0.7242590621505708,
+     1.7971406872589615
+    ],
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 1-3 > median (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)",
+     "range": "accounts/mond_lenses_groups_clusters-figdata.json: groups > summary > MOND, its own external field (0.040 a_MOND) > 1-3, the least of lo and gas_lo and the greatest of hi and gas_hi: the bins and the gas fractions from half to twice (printed: accounts/mond_lenses_groups_clusters-results.txt line 164)"
+    }
+   }
+  },
+  {
+   "class": "Groups and clusters",
+   "label": "Cluster cores, 7 Chandra clusters: at 0.1 r500",
+   "this model": {
+    "value": 0.9573286602641927,
+    "range": [
+     0.8743107750365379,
+     1.0541670143199142
+    ],
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "groups-clusters/dark_mass_proportion-figdata.json: clusters > ratio, each cluster at 0.1 r500 (logarithmic interpolation in clusters > x), the median of the 7 (printed: groups-clusters/dark_mass_proportion-results.txt line 53)",
+     "range": "the same, the least and the greatest of the 7 (printed: groups-clusters/dark_mass_proportion-results.txt line 53)"
+    }
+   },
+   "the standard model": {
+    "value": 1.0,
+    "range": null,
+    "error": null,
+    "hollow": true,
+    "sources": {
+     "value": "1 by construction: the standard model takes the hydrostatic mass as the cluster's mass"
+    }
+   },
+   "MOND": {
+    "value": 0.2525175871955788,
+    "range": null,
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: clusters > median > mond_efe at 0.1 r500, a point of clusters > xs (printed: accounts/mond_lenses_groups_clusters-results.txt line 29)"
+    }
+   }
+  },
+  {
+   "class": "Groups and clusters",
+   "label": "Cluster outskirts: at r500",
+   "this model": {
+    "value": 1.0113383789327932,
+    "range": [
+     0.8527032022994823,
+     1.1141689587801824
+    ],
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "groups-clusters/dark_mass_proportion-figdata.json: clusters > ratio, each cluster at 1 r500 (logarithmic interpolation in clusters > x), the median of the 7 (printed: groups-clusters/dark_mass_proportion-results.txt line 53)",
+     "range": "the same, the least and the greatest of the 7 (printed: groups-clusters/dark_mass_proportion-results.txt line 53)"
+    }
+   },
+   "the standard model": {
+    "value": 1.0,
+    "range": null,
+    "error": null,
+    "hollow": true,
+    "sources": {
+     "value": "1 by construction: the standard model takes the hydrostatic mass as the cluster's mass"
+    }
+   },
+   "MOND": {
+    "value": 0.5865877882845677,
+    "range": null,
+    "error": null,
+    "hollow": false,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: clusters > median > mond_efe at 1 r500, a point of clusters > xs (printed: accounts/mond_lenses_groups_clusters-results.txt line 29)"
+    }
+   }
+  },
+  {
+   "class": "Large-scale structure",
+   "label": "Lensing of the microwave background, Planck 2018",
+   "this model": {
+    "value": 1.0005784839770022,
+    "range": null,
+    "error": 0.02602725902969822,
+    "hollow": false,
+    "sources": {
+     "value": "web/web_model-figdata.json: curves > point-wise > stats > pl_alpha, its inverse (printed: web/web_model-results.txt line 16)",
+     "error": "runs/base/halos/checkpoints/stage5.json: fixed > gal13:point-wise|0.5 > pl_err over the square of pl_alpha"
+    }
+   },
+   "the standard model": {
+    "value": 0.9982458873862892,
+    "range": null,
+    "error": 0.025959701671048933,
+    "hollow": false,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > standard > pl_alpha, its inverse (printed: accounts/mond_lenses_groups_clusters-results.txt line 182)",
+     "error": "accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > standard > pl_err over the square of pl_alpha (printed: accounts/mond_lenses_groups_clusters-results.txt line 182)"
+    }
+   },
+   "MOND": {
+    "value": 7.31355455844503,
+    "range": [
+     4.3432928171143645,
+     12.315098827458048
+    ],
+    "error": 0.21992033126050883,
+    "hollow": false,
+    "sources": {
+     "range": "accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > MOND, rms field and MOND, per scale > pl_alpha, their inverses (printed: accounts/mond_lenses_groups_clusters-results.txt line 185, accounts/mond_lenses_groups_clusters-results.txt line 186)",
+     "value": "the geometric mean of the range",
+     "error": "accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > MOND, rms field and MOND, per scale: the mean of pl_err over the square of pl_alpha"
+    }
+   }
+  },
+  {
+   "class": "Large-scale structure",
+   "label": "Lensing of the microwave background, ACT DR6",
+   "this model": {
+    "value": 0.9949095054551278,
+    "range": null,
+    "error": 0.025164259366742457,
+    "hollow": false,
+    "sources": {
+     "value": "web/web_model-figdata.json: curves > point-wise > stats > act_alpha, its inverse (printed: web/web_model-results.txt line 16)",
+     "error": "runs/base/halos/checkpoints/stage5.json: fixed > gal13:point-wise|0.5 > act_err over the square of act_alpha"
+    }
+   },
+   "the standard model": {
+    "value": 0.9921453723508048,
+    "range": null,
+    "error": 0.02508905174863227,
+    "hollow": false,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > standard > act_alpha, its inverse (printed: accounts/mond_lenses_groups_clusters-results.txt line 182)",
+     "error": "accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > standard > act_err over the square of act_alpha (printed: accounts/mond_lenses_groups_clusters-results.txt line 182)"
+    }
+   },
+   "MOND": {
+    "value": 6.713647179756355,
+    "range": [
+     4.067431309810178,
+     11.081455351326866
+    ],
+    "error": 0.19220795698620993,
+    "hollow": false,
+    "sources": {
+     "range": "accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > MOND, rms field and MOND, per scale > act_alpha, their inverses (printed: accounts/mond_lenses_groups_clusters-results.txt line 185, accounts/mond_lenses_groups_clusters-results.txt line 186)",
+     "value": "the geometric mean of the range",
+     "error": "accounts/mond_lenses_groups_clusters-figdata.json: lss > cmb > MOND, rms field and MOND, per scale: the mean of act_err over the square of act_alpha"
+    }
+   }
+  },
+  {
+   "class": "Large-scale structure",
+   "label": "Cosmic shear, KiDS-1000",
+   "this model": {
+    "value": 1.6828405511785371,
+    "range": null,
+    "error": 0.09471322684785143,
+    "hollow": false,
+    "sources": {
+     "value": "web/web_model-figdata.json: curves > point-wise > stats > sh_alpha, its inverse (printed: web/web_model-results.txt line 16)",
+     "error": "accounts/mond_lenses_groups_clusters-results.txt line 196: the relative error of the shear amplitude of the reference of halo_model.py, 0.05655, times the shear of the halo model's fit, 1.6748 (runs/base/halos/checkpoints/stage5.json: fixed > gal13:point-wise|0.5 > sh_alpha, its inverse)"
+    }
+   },
+   "the standard model": {
+    "value": 1.4696431856557641,
+    "range": null,
+    "error": 0.0832521667211323,
+    "hollow": false,
+    "sources": {
+     "value": "accounts/mond_lenses_groups_clusters-figdata.json: lss > shear > standard > alpha, its inverse (printed: accounts/mond_lenses_groups_clusters-results.txt line 191)",
+     "error": "accounts/mond_lenses_groups_clusters-results.txt line 196: the error of the standard template's amplitude over its square"
+    }
+   },
+   "MOND": {
+    "value": 59.6152636469544,
+    "range": [
+     14.40452123522745,
+     246.72667710776332
+    ],
+    "error": 3.377078134816744,
+    "hollow": false,
+    "sources": {
+     "range": "accounts/mond_lenses_groups_clusters-figdata.json: lss > shear > MOND, rms field and MOND, per scale > alpha, their inverses (printed: accounts/mond_lenses_groups_clusters-results.txt line 194, accounts/mond_lenses_groups_clusters-results.txt line 195)",
+     "value": "the geometric mean of the range",
+     "error": "accounts/mond_lenses_groups_clusters-results.txt line 196: the standard template's relative error of the shear amplitude, 0.05665, times the geometric mean of the range"
+    }
+   }
+  }
+ ]
+}

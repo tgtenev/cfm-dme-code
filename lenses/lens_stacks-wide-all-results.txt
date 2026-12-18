@@ -1,0 +1,45 @@
+The lens sample wide-all under the rule of gathered mass (lens_stacks.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; the rule's drive, the drive on the field of gathered mass, its median ambient field 4.05e-05 of 1.2e-10 m/s^2, no cap on the stretch; the catalogue of satellites z0.2-L300-N384-s1, its hosts under the same drive (satellite_hosts.py); the baryons round a lens that are not its own on the capped pattern; the loss of the region in the gathered mass alone; a share of the mass round the lens in the law's source inside the edge
+
+The mass of the wide bin from the bins inside 0.3 Mpc with the adopted edge, chi2 by log10 of the mass: 10.55: 73.7, 10.60: 61.9, 10.65: 51.0, 10.70: 41.4, 10.75: 33.2, 10.80: 26.9, 10.85: 23.0, 10.90: 22.0, 10.95: 24.5, 11.00: 31.3, 11.05: 43.4, 11.10: 61.7, 11.15: 87.5
+mass taken: 10^10.90 solar masses
+
+The lenses: baryonic mass and halo mass in solar masses; in physical Mpc at the lens redshift the sphere of the baryons,
+the Lagrangian radius and the median binding radius; and the share of the baryons of the Lagrangian sphere that the lens holds
+   10^10.90  10^12.60   baryons' sphere  1.21   Lagrangian  2.40   binding  2.20   share 0.127
+
+15 points, 8 inside 0.3 Mpc and 7 beyond it. Each cell: chi2 on every point, inside 0.3 Mpc, beyond it,
+and the model over the data beyond 0.3 Mpc with the amplitude fitted there. Columns: the share of the satellites kept.
+edge                                                                                      none                           0.125                            0.18                            0.25
+the binding radius, the adopted edge                                50.6   22.0    28.7  1.008      55.8   17.9    38.0  1.181      60.2   16.7    43.5  1.224      72.6   15.8    56.8  1.290
+0.75 binding radii                                                  48.2   21.9    26.4  0.908      34.6   17.8    16.8  1.072      35.4   16.7    18.7  1.116      41.3   15.8    25.5  1.180
+1.25 binding radii                                                 102.0   22.0    80.1  1.178     120.2   17.9   102.3  1.343     126.8   16.7   110.1  1.383     143.5   15.8   127.7  1.446
+one Lagrangian radius                                               49.5   22.0    27.6  0.998      53.7   17.9    35.8  1.172      57.9   16.7    41.1  1.215      69.9   15.8    54.1  1.282
+0.75 Lagrangian radii                                               48.2   21.9    26.3  0.898      33.4   17.9    15.5  1.062      33.9   16.7    17.2  1.107      39.3   15.8    23.6  1.171
+1.5 Lagrangian radii                                                91.8   22.0    69.8  1.142     107.7   17.9    89.8  1.310     113.9   16.8    97.1  1.351     129.8   15.8   114.0  1.415
+2 Lagrangian radii                                                  86.4   22.0    64.4  1.122     101.0   17.9    83.1  1.292     107.0   16.8    90.2  1.333     122.5   15.8   106.7  1.398
+the sphere of the lens's baryons at the mean baryon density         86.3   21.7    64.6  0.852      48.0   17.7    30.3  0.991      43.8   16.6    27.1  1.034      40.9   15.7    25.2  1.093
+no loss and no end of the boost                                     80.4   22.0    58.4  1.100      93.6   17.9    75.7  1.272      99.3   16.8    82.6  1.314     114.4   15.8    98.5  1.379
+no loss, the boost ended abruptly at the binding radius             77.9   22.0    55.9  1.119      93.7   17.9    75.8  1.288     100.0   16.8    83.2  1.329     115.9   15.8   100.1  1.394
+the standard halo with mean relations                              167.3  121.3    46.0  0.880
+the standard halo, satellites with their own halos                                        n.a.     178.0  150.7    27.3  1.079     192.8  162.8    30.0  1.136     213.3  175.1    38.2  1.215
+the standard halo, satellites with their stars alone                                      n.a.     120.0   95.8    24.2  1.017     111.4   88.7    22.7  1.053     101.7   78.8    23.0  1.107
+
+A share of the mass round the lens in the law's source, with the adopted edge: the cells as above
+all the dark sessile mass round the lens in the source            3921.6   23.2  3898.4  5.398    3842.9   18.8  3824.1  5.182    3802.4   17.5  3784.9  5.112    3770.0   16.5  3753.6  5.038
+a share of 0.03 of that dark sessile mass in the source            118.8   22.1    96.6  1.241     135.3   18.0   117.3  1.389     141.3   16.8   124.5  1.424     157.3   15.9   141.5  1.482
+all the baryons round the lens in the source                       644.8   22.7   622.1  2.323     682.0   18.3   663.7  2.354     688.4   17.1   671.3  2.356     709.6   16.1   693.5  2.376
+a share of 0.3 of those baryons in the source                      195.0   22.3   172.7  1.450     218.7   18.1   200.6  1.574     225.6   16.9   208.7  1.603     243.8   15.9   227.9  1.653
+a share of 0.1 of those baryons in the source                       88.0   22.1    65.9  1.144     100.4   18.0    82.4  1.302     105.8   16.8    89.0  1.341     120.5   15.8   104.7  1.403
+
+The drive on the whole field, with no cap and its ambient field of 0.01 in the drive, with the adopted edge: the cells as above
+the drive on the whole field                                        32.6   21.8    10.8  0.847      20.0   17.8     2.2  1.027      21.1   16.7     4.4  1.074      27.3   15.7    11.6  1.143
+
+Dark sessile mass at the density of turnaround round each lens, unboosted, every lens a central: chi2 on every point against
+the published profiles and against those divided by 1.3 beyond 0.3 Mpc, and the model over the published data beyond 0.3 Mpc
+no sphere, the adopted edge                                         50.6      89.5   1.008
+a sphere to 2 r_200 with half the region's dark mass                58.3     163.4   1.184
+a sphere to 2 r_200 with all the region's dark mass                 99.5     294.1   1.372
+
+the data over the model beyond 0.3 Mpc, the adopted edge, every lens a central: 0.99 +- 0.05

@@ -34,9 +34,9 @@ THE VARIATION OF THE FIELD FROM THE UNEVEN EXCESS OF THE LAYERS
    the crossover | 1.6e-05, 1.52e-15 m/s^2 | 9.0e-05, 8.75e-15 m/s^2 | 0.70 percent | 4.9e-05 | 15, a margin of 400
    boost 10 | 3.1e-06, 3.66e-17 m/s^2 | 1.5e-04, 1.75e-15 m/s^2 | 1.17 percent | 1.4e-04 | 42, a margin of 144
    boost 30 | 1.0e-06, 3.81e-18 m/s^2 | 1.6e-04, 5.84e-16 m/s^2 | 1.25 percent | 1.6e-04 | 48, a margin of 127
-3c. the values that Papers I and II quote
+3c. the values that Paper I quotes
    Paper I's window, catchment length 30 pc: a ring at the Sun's radius holds 1717 catchment lengths and its mean is off by 0.011 percent; across a pair 1e4 AU apart a sharp-edged window gives at most 5.3e-14 m/s^2, 6.0e-04 of the internal acceleration at 1.5 solar masses and 9.0e-04 at 1 solar mass
    Paper I's window, catchment length 200 pc: a ring at the Sun's radius holds 258 catchment lengths and its mean is off by 0.029 percent; across a pair 1e4 AU apart a sharp-edged window gives at most 2.1e-14 m/s^2, 2.3e-04 of the internal acceleration at 1.5 solar masses and 3.5e-04 at 1 solar mass
    in the limit of a large boost the noise of one volume tends to 1 over the root of 6050, 1.29 percent, 0.0055 dex
-   a domain as thick as it is wide is at most 0.0549 of a catchment length across, 3.2 to 11.0 pc in the tightened window; at the rod's amplification of 57 a volume one catchment length across holds at least 6498 domains
+   a domain as thick as it is wide is at most 0.0549 of a catchment length across, 3.2 to 11.0 pc in the tightened window
    at the Sun the mean excess is 0.44, the mean number of roughenings 2.3, and the share of layers with no excess 0.30

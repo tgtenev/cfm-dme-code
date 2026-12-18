@@ -1,0 +1,26 @@
+The two lightest GAMA group bins as bodies below the mass threshold under the rule (light_groups.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the drive on the field of gathered mass, its median ambient field 4.05e-05 of 1.2e-10 m/s^2, a Maxwell distribution over 41 quantiles
+
+L1: redshift 0.117, M_500c 7.58e+12 and M_200c 1.07e+13 solar masses, baryons within r_200c (0.45 Mpc) 1.1e+12; the median binding radius 4.93 Mpc
+   surroundings inside 0.3, 1 and 3 Mpc: 0.1, 1.5, 21.1 times the bin's baryons
+   chi2 on the 12 points:
+      the rule's body: the gathered mass boosted, ended at the binding radius, the surroundings unboosted     16.0
+      the same body with the stack's standard two-halo term in place of the surroundings                      17.0
+      the baryons boosted with no loss and no end, the surroundings unboosted                                  14.7
+      a dark mass at 6.6 times the baryons in the fitted halo's shape, unboosted                                4.5
+      the law on all the baryons, no dark mass                                                                 14.7
+   the rule's body over the data in the bands 0.1 to 0.3, 0.3 to 1 and 1 to 3 Mpc: 0.77, 1.25, 1.66
+
+M1: redshift 0.120, M_500c 5.27e+12 and M_200c 7.41e+12 solar masses, baryons within r_200c (0.40 Mpc) 9.2e+11; the median binding radius 4.68 Mpc
+   surroundings inside 0.3, 1 and 3 Mpc: 0.1, 1.7, 23.5 times the bin's baryons
+   chi2 on the 12 points:
+      the rule's body: the gathered mass boosted, ended at the binding radius, the surroundings unboosted     14.8
+      the same body with the stack's standard two-halo term in place of the surroundings                      15.2
+      the baryons boosted with no loss and no end, the surroundings unboosted                                  14.3
+      a dark mass at 6.6 times the baryons in the fitted halo's shape, unboosted                                8.6
+      the law on all the baryons, no dark mass                                                                 14.4
+   the rule's body over the data in the bands 0.1 to 0.3, 0.3 to 1 and 1 to 3 Mpc: 0.53, 1.38, 1.58
+
+Known answers returned: the dark mass at 6.6 gives 4.5 for L1 and 8.6 for M1, and the law on all the baryons 14.7 and 14.4,
+as dark_mass_proportion-results.txt gives them.

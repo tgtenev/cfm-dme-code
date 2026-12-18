@@ -1,0 +1,95 @@
+The groups and the clusters when the boost acts on the baryons in excess of the cosmic proportion to the dark mass (cores.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; cosmic proportion of the dark sessile mass 5.36; ambient field 0.01 of 1.2e-10 m/s^2 in the drive on the whole field
+
+Known answers for the six stacks: the law off 63.5 at 6.59 and 88.7 at the cosmic proportion; with the proportion p taken to infinity, the law on all the baryons 135.3 with no dark mass and 120.5 at 1.69
+
+1. The groups under the rule. Six validated stacks, 72 points, and all eleven bins, 132 points. The dark mass has the shape of each bin's
+   fitted halo, continued beyond r200c, at c times the baryons within r200c.
+   the drive on the whole field:
+      six stacks: at the cosmic proportion 89.3 (bands 0.97, 0.86, 0.76); at 6.6 63.5; best common proportion 6.59 (6.34 to 6.83) at 63.5 (bands 1.15, 1.02, 0.90)
+      eleven bins: at the cosmic proportion 174.3; at 6.6 142.1; best common proportion 6.38 (6.21 to 6.56) at 140.6
+   the rule's drive:
+      six stacks: at the cosmic proportion 92.1 (bands 0.97, 0.85, 0.76); at 6.6 63.5; best common proportion 6.59 (6.34 to 6.83) at 63.5 (bands 1.15, 1.02, 0.90)
+      eleven bins: at the cosmic proportion 176.8; at 6.6 141.6; best common proportion 6.45 (6.26 to 6.58) at 140.3
+   for comparison, the law off: six stacks 88.7 at the cosmic proportion and 63.5 at 6.6; eleven bins 174.4 and 142.2
+
+2. The gathered mass that the rule leaves in a group, at the cosmic proportion and at 6.6: the radius at which it ends, its largest
+   amount over the baryons within r200c and over the stars there, and the mass that its boost adds within r200c over the baryons
+   the dark mass at 5.36 times the baryons
+      M2  (M500c 1.32e+13 Msun, r200c 0.54 Mpc): the gathered mass ends at   536.1 kpc = 1.00 r200c; its largest amount 0.024 of the baryons, 0.07 of the stars; boost adds 0.007 (whole field) and 0.210 (rule's drive) of the baryons
+      L2  (M500c 2.21e+13 Msun, r200c 0.63 Mpc): the gathered mass ends at   632.9 kpc = 1.00 r200c; its largest amount 0.017 of the baryons, 0.07 of the stars; boost adds 0.003 (whole field) and 0.129 (rule's drive) of the baryons
+      M3  (M500c 2.71e+13 Msun, r200c 0.68 Mpc): the gathered mass ends at   673.5 kpc = 1.00 r200c; its largest amount 0.013 of the baryons, 0.05 of the stars; boost adds 0.008 (whole field) and 0.169 (rule's drive) of the baryons
+      L3  (M500c 2.87e+13 Msun, r200c 0.68 Mpc): the gathered mass ends at   680.6 kpc = 1.00 r200c; its largest amount 0.013 of the baryons, 0.05 of the stars; boost adds 0.010 (whole field) and 0.231 (rule's drive) of the baryons
+      L4  (M500c 4.85e+13 Msun, r200c 0.80 Mpc): the gathered mass ends at   803.4 kpc = 1.00 r200c; its largest amount 0.008 of the baryons, 0.03 of the stars; boost adds 0.005 (whole field) and 0.172 (rule's drive) of the baryons
+      M4  (M500c 5.46e+13 Msun, r200c 0.84 Mpc): the gathered mass ends at   846.1 kpc = 1.00 r200c; its largest amount 0.007 of the baryons, 0.03 of the stars; boost adds 0.002 (whole field) and 0.097 (rule's drive) of the baryons
+      M1  (M500c 5.27e+12 Msun, r200c 0.40 Mpc): the gathered mass ends at   396.9 kpc = 1.00 r200c; its largest amount 0.049 of the baryons, 0.10 of the stars; boost adds 0.002 (whole field) and 0.106 (rule's drive) of the baryons
+      L1  (M500c 7.58e+12 Msun, r200c 0.45 Mpc): the gathered mass ends at   449.5 kpc = 1.00 r200c; its largest amount 0.040 of the baryons, 0.12 of the stars; boost adds 0.004 (whole field) and 0.144 (rule's drive) of the baryons
+      L5  (M500c 1.00e+14 Msun, r200c 1.02 Mpc): the gathered mass ends at  1019.8 kpc = 1.00 r200c; its largest amount 0.004 of the baryons, 0.02 of the stars; boost adds 0.005 (whole field) and 0.142 (rule's drive) of the baryons
+      M5  (M500c 1.10e+14 Msun, r200c 1.05 Mpc): the gathered mass ends at  1052.0 kpc = 1.00 r200c; its largest amount 0.003 of the baryons, 0.01 of the stars; boost adds 0.006 (whole field) and 0.177 (rule's drive) of the baryons
+      L6  (M500c 1.77e+14 Msun, r200c 1.22 Mpc): the gathered mass ends at  1216.4 kpc = 1.00 r200c; its largest amount 0.002 of the baryons, 0.01 of the stars; boost adds 0.005 (whole field) and 0.140 (rule's drive) of the baryons
+   the dark mass at 6.60 times the baryons
+      M2  (M500c 1.32e+13 Msun, r200c 0.54 Mpc): the gathered mass ends at    53.1 kpc = 0.10 r200c; its largest amount 0.021 of the baryons, 0.06 of the stars; boost adds -0.000 (whole field) and -0.000 (rule's drive) of the baryons
+      L2  (M500c 2.21e+13 Msun, r200c 0.63 Mpc): the gathered mass ends at    49.9 kpc = 0.08 r200c; its largest amount 0.014 of the baryons, 0.06 of the stars; boost adds -0.000 (whole field) and -0.000 (rule's drive) of the baryons
+      M3  (M500c 2.71e+13 Msun, r200c 0.68 Mpc): the gathered mass ends at    47.8 kpc = 0.07 r200c; its largest amount 0.011 of the baryons, 0.04 of the stars; boost adds 0.000 (whole field) and 0.000 (rule's drive) of the baryons
+      L3  (M500c 2.87e+13 Msun, r200c 0.68 Mpc): the gathered mass ends at    48.3 kpc = 0.07 r200c; its largest amount 0.011 of the baryons, 0.04 of the stars; boost adds 0.000 (whole field) and 0.000 (rule's drive) of the baryons
+      L4  (M500c 4.85e+13 Msun, r200c 0.80 Mpc): the gathered mass ends at    43.1 kpc = 0.05 r200c; its largest amount 0.007 of the baryons, 0.03 of the stars; boost adds 0.000 (whole field) and 0.000 (rule's drive) of the baryons
+      M4  (M500c 5.46e+13 Msun, r200c 0.84 Mpc): the gathered mass ends at    41.8 kpc = 0.05 r200c; its largest amount 0.006 of the baryons, 0.02 of the stars; boost adds 0.000 (whole field) and 0.000 (rule's drive) of the baryons
+      M1  (M500c 5.27e+12 Msun, r200c 0.40 Mpc): the gathered mass ends at    62.7 kpc = 0.16 r200c; its largest amount 0.042 of the baryons, 0.09 of the stars; boost adds -0.000 (whole field) and -0.000 (rule's drive) of the baryons
+      L1  (M500c 7.58e+12 Msun, r200c 0.45 Mpc): the gathered mass ends at    58.3 kpc = 0.13 r200c; its largest amount 0.035 of the baryons, 0.10 of the stars; boost adds -0.000 (whole field) and -0.000 (rule's drive) of the baryons
+      L5  (M500c 1.00e+14 Msun, r200c 1.02 Mpc): the gathered mass ends at    36.2 kpc = 0.04 r200c; its largest amount 0.003 of the baryons, 0.02 of the stars; boost adds -0.000 (whole field) and -0.000 (rule's drive) of the baryons
+      M5  (M500c 1.10e+14 Msun, r200c 1.05 Mpc): the gathered mass ends at    36.5 kpc = 0.03 r200c; its largest amount 0.003 of the baryons, 0.01 of the stars; boost adds 0.000 (whole field) and 0.000 (rule's drive) of the baryons
+      L6  (M500c 1.77e+14 Msun, r200c 1.22 Mpc): the gathered mass ends at    32.9 kpc = 0.03 r200c; its largest amount 0.002 of the baryons, 0.01 of the stars; boost adds -0.000 (whole field) and -0.000 (rule's drive) of the baryons
+
+3. The proportion that each bin asks for under the rule, the drive on the whole field, with its chi2 on 12 points; the law alone (no dark mass)
+   and the law off at 6.6 beside it
+      M2  (M500c 1.32e+13 Msun): asks for  7.00 (6.17 to 7.83) at   9.1; the law alone  17.6; the law off at 6.6   9.3; under the rule at the cosmic proportion  13.6
+      L2  (M500c 2.21e+13 Msun): asks for  6.92 (6.17 to 7.68) at   5.5; the law alone  11.8; the law off at 6.6   5.6; under the rule at the cosmic proportion   9.7
+      M3  (M500c 2.71e+13 Msun): asks for  6.04 (5.49 to 6.57) at  14.8; the law alone  19.8; the law off at 6.6  15.9; under the rule at the cosmic proportion  16.4
+      L3  (M500c 2.87e+13 Msun): asks for  7.67 (6.82 to 8.53) at  10.8; the law alone  12.1; the law off at 6.6  12.4; under the rule at the cosmic proportion  18.2
+      L4  (M500c 4.85e+13 Msun): asks for  6.57 (6.03 to 7.11) at  12.1; the law alone  33.9; the law off at 6.6  12.1; under the rule at the cosmic proportion  17.2
+      M4  (M500c 5.46e+13 Msun): asks for  6.46 (6.03 to 6.89) at   7.9; the law alone  40.1; the law off at 6.6   8.0; under the rule at the cosmic proportion  14.3
+      M1  (M500c 5.27e+12 Msun): asks for  6.35 (4.31 to 8.21) at   8.4; the law alone  14.4; the law off at 6.6   8.6; under the rule at the cosmic proportion   9.0
+      L1  (M500c 7.58e+12 Msun): asks for  7.63 (6.69 to 8.56) at   3.3; the law alone  14.7; the law off at 6.6   4.5; under the rule at the cosmic proportion   8.8
+      L5  (M500c 1.00e+14 Msun): asks for  6.49 (6.04 to 6.94) at  16.5; the law alone  64.0; the law off at 6.6  16.6; under the rule at the cosmic proportion  22.8
+      M5  (M500c 1.10e+14 Msun): asks for  6.22 (5.78 to 6.66) at  26.0; the law alone  65.9; the law off at 6.6  26.7; under the rule at the cosmic proportion  29.7
+      L6  (M500c 1.77e+14 Msun): asks for  5.12 (4.91 to 5.64) at  14.4; the law alone  23.2; the law off at 6.6  22.4; under the rule at the cosmic proportion  14.7
+
+4. The passage from the law to the law off as the dark mass grows, the drive on the whole field: chi2 of the six stacks, of the two lightest bins
+   (24 points) and of the eleven bins against the proportion c, with the share of the baryons within r200c that is gathered
+      c = 0.00: six stacks  135.3; two lightest bins  29.1; eleven bins  317.5; gathered 1.00 to 1.00 of the baryons within r200c
+      c = 1.00: six stacks  109.9; two lightest bins  19.3; eleven bins  270.8; gathered 0.81 to 0.81 of the baryons within r200c
+      c = 2.00: six stacks   95.1; two lightest bins  15.6; eleven bins  239.2; gathered 0.63 to 0.63 of the baryons within r200c
+      c = 3.00: six stacks  128.5; two lightest bins  19.5; eleven bins  283.7; gathered 0.44 to 0.44 of the baryons within r200c
+      c = 4.00: six stacks  128.3; two lightest bins  20.1; eleven bins  263.1; gathered 0.25 to 0.25 of the baryons within r200c
+      c = 5.00: six stacks  105.2; two lightest bins  18.2; eleven bins  199.7; gathered 0.07 to 0.07 of the baryons within r200c
+      c = 5.36: six stacks   89.3; two lightest bins  17.8; eleven bins  174.3; gathered 0.00 to 0.00 of the baryons within r200c
+      c = 6.00: six stacks   69.5; two lightest bins  14.8; eleven bins  145.5; gathered 0.00 to 0.00 of the baryons within r200c
+      c = 6.60: six stacks   63.5; two lightest bins  13.0; eleven bins  142.1; gathered 0.00 to 0.00 of the baryons within r200c
+      c = 8.00: six stacks   97.2; two lightest bins  12.7; eleven bins  224.5; gathered 0.00 to 0.00 of the baryons within r200c
+
+5. The same with the proportion of the rule taken as the system's own, so that the gathered mass within r200c is zero whatever c is
+   the drive on the whole field: six stacks at 6.6 64.3; best 6.58 at 64.3; eleven bins at 6.6 142.8
+   the rule's drive: six stacks at 6.6 68.0; best 6.56 at 67.9; eleven bins at 6.6 147.3
+
+6. The hot gas taken lighter or heavier, the stars kept, with the dark mass at the cosmic proportion of the baryons so changed (six stacks)
+   the law off: the gas scale that the stacks select 1.27 (1.22 to 1.32) at 63.5; at the adopted gas 88.7
+   the rule, the drive on the whole field: the gas scale that the stacks select 1.27 (1.22 to 1.33) at 63.8; at the adopted gas 89.3
+   the rule, the rule's drive: the gas scale that the stacks select 1.27 (1.22 to 1.33) at 66.1; at the adopted gas 92.1
+
+7. The seven clusters under the rule: the median rms of log10(predicted over hydrostatic mass) at 0.05 to 1 r500, in dex, with the predicted
+   over the hydrostatic mass at 0.1, 0.3, 0.5 and 1 r500 in parentheses and at 0.05 and 0.1 r500 after them. The proportion is counted within r500.
+   the law off: best proportion 6.57 at 0.050 dex; at the cosmic proportion 0.112 dex (0.80, 0.79, 0.78, 0.85); cores 1.05, 0.80
+   the rule, the drive on the whole field: at the cosmic proportion 0.112 dex (0.80, 0.79, 0.78, 0.85); cores 1.05, 0.80; best proportion 6.57 at 0.050 dex (0.95, 0.95, 0.93, 1.01)
+   the rule, the rule's drive: at the cosmic proportion 0.112 dex (0.80, 0.79, 0.78, 0.85); cores 1.05, 0.80; best proportion 6.57 at 0.050 dex (0.95, 0.95, 0.93, 1.01)
+   the gathered mass that the rule leaves in a cluster at the cosmic proportion, as a share of the baryons within each radius (0.05, 0.1, 0.3, 1 r500), medians: 0.00, 0.00, 0.00, 0.00
+
+8. The cores of the clusters, inside the smallest radius of the hydrostatic profiles, 0.05 r500. The central galaxy is the assumed
+   10^12 solar masses of stars in a Hernquist profile with the half-mass radius given, the other stars follow the halo, and the gas
+   continues inward as the power law that it has between 0.05 and 0.1 r500. Medians over the seven clusters, with the range in
+   parentheses: the radius within which the baryons exceed the cosmic proportion to the dark mass, the largest gathered mass, the total
+   field and the stretch at half that radius, and the mass that the boost of the gathered mass adds within 0.05 r500, over the mass there.
+   half-mass radius 20 kpc, dark mass at 5.36: the gathered mass ends at 44.5 (37.5 to 49.9) kpc; its largest amount 0.267 (0.228 to 0.366) x 10^12 solar masses; field 4.72 (3.03 to 6.16) a0 and stretch 1.15 (1.1 to 1.27); the boost adds 0 (-1.11e-14 to 2.6) percent at 0.05 r500
+   half-mass radius 20 kpc, dark mass at 6.57: the gathered mass ends at 36.6 (30.9 to 49.9) kpc; its largest amount 0.231 (0.192 to 0.327) x 10^12 solar masses; field 5.83 (3.45 to 7.65) a0 and stretch 1.11 (1.07 to 1.23); the boost adds 0 (0 to 0.885) percent at 0.05 r500
+   half-mass radius 40 kpc, dark mass at 5.36: the gathered mass ends at 30.8 (24.4 to 49.9) kpc; its largest amount 0.0806 (0.0537 to 0.164) x 10^12 solar masses; field 4.48 (2.58 to 5.87) a0 and stretch 1.16 (1.11 to 1.34); the boost adds 0 (-2.22e-14 to 0.584) percent at 0.05 r500
+   half-mass radius 40 kpc, dark mass at 6.57: the gathered mass ends at 24.4 (18.4 to 43.9) kpc; its largest amount 0.0566 (0.0335 to 0.129) x 10^12 solar masses; field 5.49 (3.12 to 7.2) a0 and stretch 1.12 (1.08 to 1.26); the boost adds 0 (-2.22e-14 to 2.22e-14) percent at 0.05 r500

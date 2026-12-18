@@ -1,0 +1,87 @@
+The inherent curvature in numbers (sessile_mass_numbers.py)
+Planck 2018 background: H0 = 67.36 km/s/Mpc, ombh2 = 0.02237, omch2 = 0.12; Omega_b = 0.04930, Omega_c = 0.26447, p = omch2/ombh2 = 5.3643; today unless a redshift is given
+
+1. The amounts in the cosmic proportion
+   part                                  share of critical   density, kg/m^3   Msun/kpc^3   16 pi G rho/c^2, m^-2   radius of the sphere with that curvature   eV per photon
+   the dark sessile mass                   0.2645            2.254e-27          33.30      8.414e-53                 8.65 Gpc =  28.2 billion light-years         3.078
+   the baryons in the cosmic proportion    0.0493            4.202e-28           6.21      1.568e-53                20.04 Gpc =  65.4 billion light-years         0.574
+   both, mass in the cosmic proportion     0.3138            2.674e-27          39.51      9.982e-53                 7.95 Gpc =  25.9 billion light-years         3.652
+   critical density 8.5227e-27 kg/m^3; mass in the cosmic proportion holds 1.60 proton masses per m^3; photons of the microwave background 4.1073e+08 per m^3 at 2.7255 K.
+   share of mass in the cosmic proportion that the dark sessile mass holds, p/(1+p) = 0.8429; the baryons' share 1/(1+p) = 0.1571.
+   The amounts in the cosmic proportion thin as the cube of the scale factor: their curvature at redshift 0.2: 1.725e-52 m^-2, 1: 7.986e-52 m^-2, 1090: 1.296e-43 m^-2.
+
+   Their curvature today on a length r: the product R r^2, and the fractional volume deficit of a ball of radius r, R r^2 / 30
+   a cell of the order of the Planck length, 1.6e-35 m   R r^2 = 2.61e-122   volume deficit 8.69e-124
+   1 m                                                   R r^2 =  9.98e-53   volume deficit  3.33e-54
+   1 AU                                                  R r^2 =  2.23e-30   volume deficit  7.45e-32
+   a catchment length of 58 pc                           R r^2 =  3.20e-16   volume deficit  1.07e-17
+   a catchment length of 200 pc                          R r^2 =  3.80e-15   volume deficit  1.27e-16
+   30 kpc                                                R r^2 =  8.55e-11   volume deficit  2.85e-12
+   1 Mpc                                                 R r^2 =  9.50e-08   volume deficit  3.17e-09
+   100 Mpc                                               R r^2 =  9.50e-04   volume deficit  3.17e-05
+   the Hubble radius, c/H0                               R r^2 =  1.88e+00   volume deficit  6.28e-02
+
+2. The share of the scalar curvature that the lattice holds inside a sphere, static idealization, the pattern at its mean
+   the body or system, inside the sphere                            cosmic proportion, Msun    the body's baryons, Msun   the lattice's share   the bend's share
+   the Earth, inside its own sphere of 6,371 km                        1.457e-36                  3.003e-06                4.850e-31          1.000e+00
+   the Sun, inside its own sphere of 696,000 km                        1.897e-30                  1.000e+00                1.897e-30          1.000e+00
+   the Sun, inside the sphere of the Earth's orbit, 1 AU               1.886e-23                  1.000e+00                1.886e-23          1.000e+00
+   the Sun, inside the sphere of Neptune's orbit, 30 AU                5.128e-19                  1.000e+00                5.128e-19          1.000e+00
+   the Sun, inside 1 pc, about the outer reach of the Oort cloud       1.655e-07                  1.000e+00                1.655e-07          1.000e+00
+   a dwarf galaxy of 1e8 solar masses, inside 5 kpc                    2.069e+04                  1.000e+08                2.068e-04          9.998e-01
+   the Milky Way, inside the Sun's orbit, 8.2 kpc                      9.125e+04                  5.000e+10                1.825e-06          1.000e+00
+   the Milky Way, inside 30 kpc                                        4.469e+06                  6.000e+10                7.447e-05          9.999e-01
+   the Milky Way, inside 300 kpc                                       4.469e+09                  6.000e+10                6.932e-02          9.307e-01
+   the Local Group, inside 1 Mpc                                       1.655e+11                  2.000e+11                4.528e-01          5.472e-01
+   a rich cluster of 1e14 solar masses of baryons, inside 2 Mpc        1.324e+12                  1.000e+14                1.307e-02          9.869e-01
+   an isolated body of 6e+10 solar masses, inside its binding radius, 2.54 Mpc  2.705e+12                  6.000e+10                9.783e-01          2.170e-02
+   an isolated body of 1e+14 solar masses, inside its binding radius, 16.35 Mpc  7.236e+14                  1.000e+14                8.786e-01          1.214e-01
+   The shares set the amounts in the cosmic proportion inside the sphere against those amounts with the body's baryons. Inside
+   a binding radius the loss of Paper II's Eq. (7) balances the body's baryons, so the bend there holds an excess and an equal deficit.
+   A system whose dark mass stands at k times its baryons in the shape of its halo: the lattice holds
+      k =  5.36: 1.0000 of the scalar curvature; the baryons stand at 1.000 of the cosmic proportion, none in excess, a shortfall of 0.000
+      k =  6.60: 1.0000 of the scalar curvature; the baryons stand at 0.813 of the cosmic proportion, none in excess, a shortfall of 0.187
+      k =  7.60: 1.0000 of the scalar curvature; the baryons stand at 0.706 of the cosmic proportion, none in excess, a shortfall of 0.294
+
+3. The rms contrast of the pattern of the dark sessile mass under a top-hat of comoving radius R: linear, and under the cap of one
+   R, Mpc       z = 0: linear   capped      z = 0.2: linear   capped      rms curvature of space at z = 0, capped, m^-2
+      1.00          2.8499       2.0234            2.5632        1.9308           2.02e-52
+      2.00          2.1569       1.7829            1.9399        1.6806           1.78e-52
+      5.00          1.3800       1.3299            1.2412        1.2178           1.33e-52
+     11.88          0.8111       0.8095            0.7295        0.7286           8.08e-53
+     20.00          0.5507       0.5504            0.4953        0.4951           5.49e-53
+     50.00          0.2390       0.2390            0.2149        0.2149           2.39e-53
+    100.00          0.1098       0.1098            0.0987        0.0987           1.10e-53
+    300.00          0.0236       0.0236            0.0212        0.0212           2.35e-54
+   1000.00          0.0031       0.0031            0.0028        0.0028           3.08e-55
+   Known answer: the rms linear contrast in spheres of 8 Mpc/h today is 0.811.
+
+4. A deficit under a body
+   Gauss's expression for a radial height equals (2/r^2) d(r w'^2)/dr: largest relative difference on three heights 5.5e-16.
+   With U = w'^2/2 = G M_g(<r)/(c^2 r) the bend's scalar curvature is 16 pi G rho_g/c^2, of either sign, and the bend
+   exists only where the gathered mass within r is not negative.
+   body of 6e+10 solar masses of baryons, uniform loss inside its binding radius of 2.54 Mpc: the loss is 5.932e-29 kg/m^3, 0.141 of the baryons in the cosmic proportion at the mean and 0.0222 of mass in the cosmic proportion;
+      the bend's scalar curvature in the loss zone -2.214e-54 m^-2, the lattice's 9.982e-53 m^-2, their sum 9.761e-53 m^-2; the bend's volumetric strain stays positive, 5.66e-08 at 51 kpc falling to zero at the edge.
+   body of 1e+14 solar masses of baryons, uniform loss inside its binding radius of 16.35 Mpc: the loss is 3.696e-28 kg/m^3, 0.880 of the baryons in the cosmic proportion at the mean and 0.1382 of mass in the cosmic proportion;
+      the bend's scalar curvature in the loss zone -1.380e-53 m^-2, the lattice's 9.982e-53 m^-2, their sum 8.603e-53 m^-2; the bend's volumetric strain stays positive, 1.46e-05 at 327 kpc falling to zero at the edge.
+
+5. The temperature of a region's gas at the mass threshold, in the law's own field
+   The deep regime gives the flat speed v^4 = (delta/lambda) a0 G M_b, and gas in that field has k T = mu m_p v^2 / 2 with mu = 0.6.
+   a system of 10^12.8 solar masses at 7.6 times its baryons: baryons 8.30e+11 solar masses, v =   329 km/s, T = 3.94e+06 K, k T = 0.339 keV
+   a system of 10^12.8 solar masses at the cosmic proportion: baryons 9.91e+11 solar masses, v =   344 km/s, T = 4.30e+06 K, k T = 0.371 keV
+   a system of 10^13.0 solar masses at 7.6 times its baryons: baryons 1.32e+12 solar masses, v =   369 km/s, T = 4.96e+06 K, k T = 0.427 keV
+   a system of 10^13.0 solar masses at the cosmic proportion: baryons 1.57e+12 solar masses, v =   386 km/s, T = 5.42e+06 K, k T = 0.467 keV
+   This is a temperature only. Whether gas at that temperature cools within a free-fall time needs a cooling function and
+   the gas density, and the script does not compute it.
+
+6. A cluster's shortfall of baryons against the cosmic proportion, inside the half-mass radius of an ultra-diffuse member
+   With the cluster's dark mass at k times its baryons, the baryons stand at p/k of the cosmic proportion. By Paper II's Eq. (6) the shortfall
+   inside a member's half-mass radius R counts against the member's gathered mass there, half its stars less its loss.
+   The cluster's mass within R is s M_sys (R/r)^3 / 3 at the distance r, from the beta models of groups-clusters/cluster_udgs.py.
+   Perseus, 5 galaxies: the cluster's mass within R is 0.051 to 0.232 of half the member's stars;
+      at k = 6.6: the shortfall is 0.0303 of the cluster's mass there, 1.55e-03 to 7.03e-03 of half the member's stars
+      at k = 7.6: the shortfall is 0.0485 of the cluster's mass there, 2.48e-03 to 1.12e-02 of half the member's stars
+   Coma, 11 galaxies: the cluster's mass within R is 0.086 to 2.175 of half the member's stars;
+      at k = 6.6: the shortfall is 0.0303 of the cluster's mass there, 2.61e-03 to 6.59e-02 of half the member's stars
+      at k = 7.6: the shortfall is 0.0485 of the cluster's mass there, 4.18e-03 to 1.05e-01 of half the member's stars
+   In the deep regime the boosted field goes as the root of the gathered mass and the dispersion as its fourth root.

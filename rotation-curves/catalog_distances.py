@@ -1,5 +1,5 @@
 """The catalog-distance check of the two-constant fit: the saved ladders of catalog_distances_nodes.py analyzed (Paper I
-section 4.2, Paper II section 6.1).
+§5.1).
 
 The law is the boost law of Paper I, Eq. (8) (code T3 in refit_core.py). For each case of catalog_distances_common.py
 (input sparc or model, model full or rel, q fit or 1) the script prints the chi^2 curve over the free volume delta
@@ -11,12 +11,12 @@ equals 1, and the cost of moving there with its galaxy-clustered SD from a galax
 refitted along its stored a0 profiles, as refit_core.py's bootstrap does).
 
 The numbers of the papers, by case of the results file:
-  Paper I section 4.2 and Paper II section 6.1, catalog distances and inclinations held fixed: the full solution no
+  Paper I §5.1, catalog distances and inclinations held fixed: the full solution no
   longer pays a penalty against the algebraic relation, chi^2 6678.68 at the minimum of sparc-full-q1 against
   6704.83 at that of sparc-rel-q1.
-  Paper II section 6.1, the full solution on SPARC's field with q profiled (sparc-full-qfit): the minimum at the
-  scan's lowest node, delta = 0.003, the bootstrap span of 0.003 to 0.15 (16 to 84 percent) and D ln(1 + delta),
-  kappa_dS, of 0.027 and 0.030 at delta = 0.005.
+  Paper I §5.1, the full solution on SPARC's field with q profiled (sparc-full-qfit): the product D ln(1 + delta),
+  kappa_dS, falls to about 0.02 at the minimum, the scan's lowest node, delta = 0.003 (the line "at the minimum"),
+  with the bootstrap span of 0.003 to 0.15 (16 to 84 percent).
 
 Input: the saved ladders in rotation-curves/catalog-distances-nodes/, written by catalog_distances_nodes.py (not
 deposited; its header gives the runs). Output: rotation-curves/catalog_distances-results.txt. A line

@@ -1,6 +1,6 @@
 """The equality of the two potentials: the reweighted Hamiltonian constraint, derived by counting paths of the flux.
 
-1. The identity. With Paper II's phantom density in its source, the Hamiltonian constraint is solved by Psi = Phi for any
+1. The identity. With Paper I's phantom density in its source, the Hamiltonian constraint is solved by Psi = Phi for any
    conductivity C^ij(x). Checked symbolically for a general symmetric C^ij in three dimensions.
 2. The shortfall without it. If the bend follows the baryons alone, an observer who assumes General Relativity infers a
    lensing mass (1 + 1/nu)/2 of the dynamical one, evaluated on Paper I's law at a free volume of 0.19.
@@ -14,8 +14,8 @@
    constraint left as it is, the phantom has no energy density and a stress whose trace is rho_ph c^2, so its radial
    pressure approaches rho_ph c^2 in the deep regime. With the reweighted constraint it is a density without stress.
 
-Supports Paper II sections 3.3 and 7.3 and Appendix A.4 (Psi = Phi for any conductivity; without the reweighting
-the lensing mass falls toward 0.515 of the dynamical mass, about half) and Paper I section 5.2 (lensing would
+Supports Paper I §§3.4 and 6.2 and Appendix A.3 (Psi = Phi for any conductivity; without the reweighting
+the lensing mass falls toward 0.515 of the dynamical mass, about half) and §3.4 (lensing would
 underestimate dynamical masses by 0.20 dex at g_bar = 1e-11 m/s^2 and by 0.29 dex at 1e-13 m/s^2).
 
 Inputs: none. Output: field/two_potentials_checks-results.txt. Needs sympy.
@@ -37,7 +37,7 @@ for i in range(3):
 dPhi = [sp.diff(Phi, v) for v in x]
 flux = [sum(C[i][j] * dPhi[j] for j in range(3)) for i in range(3)]
 rho_hat = sum(sp.diff(flux[i], x[i]) for i in range(3)) / (4 * sp.pi * G)          # Paper I's Eq. (6), solved for the source
-rho_ph = sum(sp.diff(dPhi[i] - flux[i], x[i]) for i in range(3)) / (4 * sp.pi * G)  # Paper II's phantom density
+rho_ph = sum(sp.diff(dPhi[i] - flux[i], x[i]) for i in range(3)) / (4 * sp.pi * G)  # Paper I's phantom density, Eq. (14)
 lap = sum(sp.diff(Phi, v, 2) for v in x)
 resid = sp.simplify(lap - 4 * sp.pi * G * (rho_hat + rho_ph))
 print('1. lap(Phi) - 4 pi G (rho_hat + rho_ph) =', resid,

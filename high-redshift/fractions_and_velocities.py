@@ -1,8 +1,8 @@
 """The law against the dark-matter fractions and the circular velocities of disks at redshift 0.5 to 2.5.
 
 RESULTS SUPPORTED
-  Paper I, Sect. 4.3 and Tables 2 and 5: the dark-matter fractions within the effective radius lie 0.07 to 0.08 above
-  the law's in the 33 RC100 disks at redshift 0.6 to 1.2, at 2.6 to 3.5 standard errors, and 0.05 to 0.08 above in the
+  Paper I §5.3: the dark-matter fractions within the effective radius lie 0.07 to 0.08 above
+  the law's in the 33 RC100 disks at redshift 0.6 to 1.2, at 2.7 to 3.6 standard errors, and 0.05 to 0.08 above in the
   67 beyond, at 2.6 to 4.6 (part 1, the three forms of the baryons); the Tully-Fisher velocities of the KMOS3D survey
   at redshift 0.9 lie 0.07 to 0.09 dex above the law's (part 3, thin and thick disk); in the disks of the MSA-3D survey
   the excess of the fraction is 0.20 +- 0.03 against that paper's decomposition (part 2, 0.203 in the golden sample

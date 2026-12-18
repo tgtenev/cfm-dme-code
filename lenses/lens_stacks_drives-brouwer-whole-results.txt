@@ -1,0 +1,48 @@
+The lens sample brouwer under the rule of gathered mass (lens_stacks.py, through lens_stacks_drives.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the pattern of the dark sessile mass under a cap of 1 on its contrast, with none gathered round a body; the drive on the whole field, its median ambient field 0.01 of 1.2e-10 m/s^2; the catalogue of satellites z0.2-L300-N384-s1, its hosts under the same drive (satellite_hosts.py); the baryons round a lens that are not its own on the capped pattern; the loss of the region in the gathered mass alone; a share of the mass round the lens in the law's source inside the edge
+lens_stacks_drives.py: the drive on the whole field; the satellites' hosts under the same drive (catalogues -whole); the catalogues' kept shares match the GAMA shares of photometrically isolated lenses
+   G3C, hosts of 3+ only: kept shares by bin 0.193, 0.323, 0.41, 0.6; satellite share in the photometric selection: bin 1 0.150 of 159268, bin 2 0.170 of 45886, bin 3 0.172 of 24061, bin 4 0.163 of 12585
+   G3C, every satellite: kept shares by bin 0.38, 0.58, 0.76, 1; satellite share in the photometric selection: bin 1 0.244 of 156497, bin 2 0.261 of 44488, bin 3 0.258 of 23134, bin 4 0.233 of 12169
+
+
+The lenses: baryonic mass and halo mass in solar masses; in physical Mpc at the lens redshift the sphere of the baryons,
+the Lagrangian radius and the median binding radius; and the share of the baryons of the Lagrangian sphere that the lens holds
+   10^10.14  10^11.56   baryons' sphere  0.67   Lagrangian  1.08   binding  1.11   share 0.241
+   10^10.57  10^11.96   baryons' sphere  0.94   Lagrangian  1.47   binding  1.58   share 0.260
+   10^10.78  10^12.30   baryons' sphere  1.10   Lagrangian  1.91   binding  1.86   share 0.192
+   10^10.96  10^12.78   baryons' sphere  1.27   Lagrangian  2.75   binding  2.15   share 0.098
+
+60 points, 28 inside 0.3 Mpc and 32 beyond it. Each cell: chi2 on every point, inside 0.3 Mpc, beyond it,
+and the model over the data beyond 0.3 Mpc with the amplitude fitted there. Columns: the share of the satellites kept.
+edge                                                                                      none                           0.125                            0.18                            0.25           G3C, hosts of 3+ only            G3C, every satellite
+the binding radius, the adopted edge                               264.3   77.5   187.6  0.645     166.8   73.0    94.2  0.805     154.6   72.1    82.7  0.861     147.3   70.5    77.0  0.927     116.8   68.6    48.2  1.006     144.1   68.4    75.6  1.146
+one Lagrangian radius                                              269.9   77.5   193.1  0.662     171.3   73.0    98.7  0.816     159.2   72.1    87.3  0.871     150.7   70.5    80.4  0.934     123.6   68.6    55.0  1.016     150.1   68.4    81.6  1.154
+Known answers returned: none 264.3 and 0.645; 0.125 166.8 and 0.805; 0.18 154.6 and 0.861; 0.25 147.3 and 0.927, as lens_stacks.py under DRIVE=whole gives them.
+the standard halo with mean relations                              453.7  124.3   329.6  0.829
+
+A share of the mass round the lens in the law's source, with the adopted edge: the cells as above
+
+
+Dark sessile mass at the density of turnaround round each lens, unboosted, every lens a central: chi2 on every point against
+the published profiles and against those divided by 1.3 beyond 0.3 Mpc, and the model over the published data beyond 0.3 Mpc
+no sphere, the adopted edge                                        264.3     172.9   0.645
+
+the data over the model beyond 0.3 Mpc, the adopted edge, every lens a central: 1.55 +- 0.05
+Known answers returned with every lens a central: 269.9 at one Lagrangian radius and 264.3 at the binding radius.
+
+The 8 points beyond the adopted edge of their lens: the model over the data there, by the share of the satellites kept
+     none    0.45
+    0.125    0.76
+     0.18    0.85
+     0.25    0.97
+   G3C, hosts of 3+ only    0.96
+   G3C, every satellite    1.15
+
+A common shift of the lenses' baryonic masses, in dex, with the halo of each lens kept: the cells as above, the adopted edge
+shift                                                                                     none                           0.125                            0.18                            0.25           G3C, hosts of 3+ only            G3C, every satellite
+none                                                               264.3   77.5   187.6  0.645     166.8   73.0    94.2  0.805     154.6   72.1    82.7  0.861     147.3   70.5    77.0  0.927     116.8   68.6    48.2  1.006     144.1   68.4    75.6  1.146
+Known answer returned: a shift of +0.10 dex with 0.125 kept gives 124.2, as lens_stacks.py under DRIVE=whole gives it.
++0.10                                                              191.5   64.9   127.1  0.735     124.2   60.0    64.3  0.892     120.6   59.0    61.6  0.946     122.9   57.6    65.3  1.010     107.5   53.9    53.6  1.088     153.3   53.2   100.1  1.223
+masses moved to Mistele et al.'s convention, H0 70                 185.4   80.8   104.8  0.813     120.7   72.1    48.7  0.950     117.9   69.6    48.3  0.999     119.5   67.2    52.4  1.055     123.9   60.3    63.6  1.143     169.2   55.8   113.4  1.267
+the same with Mistele et al.'s H0 of 73                            198.6   75.7   123.3  0.772     123.1   67.8    55.5  0.911     117.4   65.7    51.7  0.961     115.7   63.4    52.4  1.019     114.0   58.2    55.8  1.107     153.4   54.7    98.7  1.234

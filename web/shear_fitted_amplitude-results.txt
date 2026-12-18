@@ -1,0 +1,119 @@
+The KiDS-1000 shear's chi2 at the best amplitude, from each run's own model vector (shear_fitted_amplitude.py)
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; every run rebuilt at its stored fixed point with its own cap, baryons and grid of ambient fields (under the rule's drive the extended grid); KiDS-1000, 225 points, intrinsic alignment off; 66 readings, 0.1 min
+
+Known answers
+  the standard model in the same machinery: 274.59 at the best amplitude a* = 0.6825 (the value expected: 274.59): yes
+  every rebuilt power against the stored statistics: the six within 0.0e+00 (relative), and the chi2 at a = 1 within 0.0e+00: yes
+  the closed form against Brent's minimization over the amplitude: largest difference 1.1e-13 in chi2: yes
+  the relation with each shape's own kappa against the exact value: largest difference 1.4e-11, so its error is the asymmetry of W alone: yes
+  every printed row returned by the run it is taken from, to the rounding of the print: 68 of 68: yes
+  every known answer met: yes
+
+d W d = 588.10; the standard model's kappa = +0.00604.
+Columns: model over data and chi2 at the Planck amplitude as printed; the chi2 at the best amplitude by the relation on the printed
+numbers, with the standard model's kappa; the exact value; the relation's error, relation less exact; the best amplitude a*,
+the factor on the model's shear that fits the data best; the shape's own kappa; the run (common/runs.py).
+
+web/web_edges-results.txt
+  bodies below 10^13 ended at 0.75 binding radii                      1.643     406.9    282.5   282.905    -0.43  a* 0.61073  kappa +0.00706  edges
+  bodies below 10^13 ended at 1 binding radii                         1.835     493.8    285.8   287.953    -2.14  a* 0.54698  kappa +0.00767  edges
+  bodies below 10^13 ended at 1.25 binding radii                      2.079     631.0    303.6   293.885    +9.72  a* 0.48298  kappa +0.00804  edges
+  the same ended at one Lagrangian radius                             1.668     416.7    282.3   282.764    -0.49  a* 0.60157  kappa +0.00716  lagrangian-edges
+  the same ended at 1.5 Lagrangian radii                              1.999     582.8    208.8   290.697   -81.87  a* 0.50225  kappa +0.00787  lagrangian-edges
+  every system a body, ended at 0.75 binding radii                    4.058    2572.9    348.3   347.713    +0.59  a* 0.24737  kappa +0.00792  edges
+  every system a body, ended at 1 binding radii                       5.891    5532.8    370.7   370.540    +0.20  a* 0.17033  kappa +0.00664  edges
+  every system a body, ended at 1.25 binding radii                    7.879    9875.0    386.2   386.316    -0.12  a* 0.12727  kappa +0.00547  edges
+  standard halos for every body                                       1.429     330.6    273.9   273.766    +0.17  a* 0.70174  kappa +0.00570  edges
+  the pattern alone, no bodies                                        1.289     433.9    420.3   419.417    +0.84  a* 0.77366  kappa -0.00501  edges
+
+web/web_model-results.txt
+  the run edges, standard halos above the threshold                   1.835     493.8    285.8   287.953    -2.14  a* 0.54698  kappa +0.00767  edges
+  no boost in the system                                              1.683     420.9    278.7   279.533    -0.83  a* 0.59637  kappa +0.00729  web-model
+  the excess boosted, the drive on the whole field                    1.683     420.9    278.7   279.533    -0.83  a* 0.59638  kappa +0.00729  web-model
+  the excess boosted, the rule's drive                                1.683     420.8    278.5   279.534    -1.02  a* 0.59640  kappa +0.00729  web-model
+  standard halos for every body                                       1.424     329.0    273.6   273.716    -0.12  a* 0.70448  kappa +0.00566  web-model
+  the pattern alone, no bodies                                        1.303     438.5    423.8   423.073    +0.73  a* 0.76556  kappa -0.00526  web-model
+
+web/web_model-standard-results.txt
+  the run edges, standard halos above the threshold                   1.835     493.8    285.8   287.953    -2.14  a* 0.54698  kappa +0.00767  edges
+  no boost in the system                                              1.821     486.6    285.0   287.343    -2.30  a* 0.55127  kappa +0.00760  web-model-standard
+  the excess boosted, the drive on the whole field                    1.821     486.6    285.0   287.343    -2.30  a* 0.55127  kappa +0.00760  web-model-standard
+  the excess boosted, the rule's drive                                1.821     486.6    285.0   287.342    -2.30  a* 0.55128  kappa +0.00760  web-model-standard
+  standard halos for every body                                       1.424     329.0    273.6   273.716    -0.12  a* 0.70448  kappa +0.00566  web-model-standard
+  the pattern alone, no bodies                                        1.303     438.5    423.8   423.073    +0.73  a* 0.76556  kappa -0.00526  web-model-standard
+
+web/web_model-cosmic-results.txt
+  the run edges, standard halos above the threshold                   1.835     493.8    285.8   287.953    -2.14  a* 0.54698  kappa +0.00767  edges
+  no boost in the system                                              1.466     339.9    272.7   272.673    +0.03  a* 0.68408  kappa +0.00618  web-model-cosmic
+  the excess boosted, the drive on the whole field                    1.466     339.9    272.7   272.675    +0.02  a* 0.68410  kappa +0.00617  web-model-cosmic
+  the excess boosted, the rule's drive                                1.466     339.9    272.7   272.679    +0.02  a* 0.68415  kappa +0.00616  web-model-cosmic
+  standard halos for every body                                       1.424     329.0    273.6   273.716    -0.12  a* 0.70448  kappa +0.00566  web-model-cosmic
+  the pattern alone, no bodies                                        1.303     438.5    423.8   423.073    +0.73  a* 0.76556  kappa -0.00526  web-model-cosmic
+
+web/web_model-cap0.8-results.txt
+  the run edges, standard halos above the threshold                   1.835     493.8    285.8   287.953    -2.14  a* 0.54698  kappa +0.00767  edges
+  no boost in the system                                              1.628     398.1    277.5   278.129    -0.62  a* 0.61647  kappa +0.00720  web-model-cap0.8
+  the excess boosted, the drive on the whole field                    1.628     398.1    277.5   278.129    -0.62  a* 0.61648  kappa +0.00719  web-model-cap0.8
+  the excess boosted, the rule's drive                                1.628     398.1    277.5   278.131    -0.62  a* 0.61650  kappa +0.00719  web-model-cap0.8
+  standard halos for every body                                       1.393     321.5    274.0   273.892    +0.13  a* 0.71990  kappa +0.00558  web-model-cap0.8
+  the pattern alone, no bodies                                        1.342     456.0    439.0   438.088    +0.88  a* 0.74309  kappa -0.00626  web-model-cap0.8
+
+web/web_model-cap1.2-results.txt
+  the run edges, standard halos above the threshold                   1.835     493.8    285.8   287.953    -2.14  a* 0.54698  kappa +0.00767  edges
+  no boost in the system                                              1.721     438.0    280.3   280.961    -0.70  a* 0.58309  kappa +0.00743  web-model-cap1.2
+  the excess boosted, the drive on the whole field                    1.721     438.0    280.3   280.961    -0.70  a* 0.58310  kappa +0.00743  web-model-cap1.2
+  the excess boosted, the rule's drive                                1.721     437.9    280.1   280.962    -0.90  a* 0.58312  kappa +0.00742  web-model-cap1.2
+  standard halos for every body                                       1.442     334.1    273.9   273.769    +0.15  a* 0.69536  kappa +0.00577  web-model-cap1.2
+  the pattern alone, no bodies                                        1.270     425.4    413.0   412.266    +0.73  a* 0.78559  kappa -0.00455  web-model-cap1.2
+
+web/web_model-linear-baryons-results.txt
+  the run edges, standard halos above the threshold                   1.835     493.8    285.8   287.953    -2.14  a* 0.54698  kappa +0.00767  edges
+  no boost in the system                                              1.697     426.9    278.9   280.105    -1.24  a* 0.59158  kappa +0.00736  web-model-linear-baryons
+  the excess boosted, the drive on the whole field                    1.697     426.9    278.9   280.105    -1.24  a* 0.59159  kappa +0.00736  web-model-linear-baryons
+  the excess boosted, the rule's drive                                1.697     426.9    278.9   280.107    -1.25  a* 0.59161  kappa +0.00735  web-model-linear-baryons
+  standard halos for every body                                       1.429     330.6    273.9   273.766    +0.17  a* 0.70174  kappa +0.00570  web-model-linear-baryons
+  the pattern alone, no bodies                                        1.289     433.9    420.3   419.417    +0.84  a* 0.77366  kappa -0.00501  web-model-linear-baryons
+
+web/web_threshold-mass-results.txt
+  log M 12.45                                                         1.654     410.6    281.4   281.983    -0.57  a* 0.60674  kappa +0.00702  web-threshold-mass
+  log M 12.95                                                         1.821     486.6    285.0   287.343    -2.30  a* 0.55127  kappa +0.00760  web-threshold-mass
+  log M 13.45                                                         2.810    1197.4    316.8   315.254    +1.52  a* 0.35739  kappa +0.00847  web-threshold-mass
+  standard halos for every body                                       1.424     329.0    273.6   273.716    -0.12  a* 0.70448  kappa +0.00566  web-threshold-mass
+  the pattern alone, no bodies                                        1.303     438.5    423.8   423.073    +0.73  a* 0.76556  kappa -0.00526  web-threshold-mass
+
+web/web_threshold-contrast-results.txt
+  contrast 1.4                                                        1.835     492.3    281.0   283.653    -2.64  a* 0.54709  kappa +0.00824  web-threshold-contrast
+  contrast 1.45                                                       1.776     463.4    281.0   282.922    -1.90  a* 0.56526  kappa +0.00797  web-threshold-contrast
+  contrast 1.5                                                        1.736     444.9    280.8   282.497    -1.72  a* 0.57841  kappa +0.00778  web-threshold-contrast
+  standard halos for every body                                       1.424     329.0    273.6   273.716    -0.12  a* 0.70448  kappa +0.00566  web-threshold-contrast
+  the pattern alone, no bodies                                        1.303     438.5    423.8   423.073    +0.73  a* 0.76556  kappa -0.00526  web-threshold-contrast
+
+web/web_model-whole-field-results.txt
+  the run edges-whole-field, standard halos above the threshold       1.587     383.2    278.1   278.716    -0.59  a* 0.63241  kappa +0.00686  edges-whole-field
+  no boost in the system                                              1.456     336.5    272.0   272.142    -0.11  a* 0.68898  kappa +0.00640  web-model-whole-field
+  the excess boosted, the drive on the whole field                    1.456     336.5    272.0   272.142    -0.11  a* 0.68899  kappa +0.00640  web-model-whole-field
+  the excess boosted, the rule's drive                                1.456     336.5    272.0   272.144    -0.11  a* 0.68901  kappa +0.00640  web-model-whole-field
+  standard halos for every body                                       1.424     329.0    273.6   273.716    -0.12  a* 0.70448  kappa +0.00566  web-model-whole-field
+  the pattern alone, no bodies                                        1.303     438.5    423.8   423.073    +0.73  a* 0.76556  kappa -0.00526  web-model-whole-field
+
+web/web_model-standard-whole-field-results.txt
+  the run edges-whole-field, standard halos above the threshold       1.587     383.2    278.1   278.716    -0.59  a* 0.63241  kappa +0.00686  edges-whole-field
+  no boost in the system                                              1.577     379.6    278.1   278.398    -0.32  a* 0.63625  kappa +0.00680  web-model-standard-whole-field
+  the excess boosted, the drive on the whole field                    1.577     379.6    278.1   278.397    -0.32  a* 0.63626  kappa +0.00680  web-model-standard-whole-field
+  the excess boosted, the rule's drive                                1.577     379.6    278.1   278.396    -0.32  a* 0.63627  kappa +0.00680  web-model-standard-whole-field
+  standard halos for every body                                       1.424     329.0    273.6   273.716    -0.12  a* 0.70448  kappa +0.00566  web-model-standard-whole-field
+  the pattern alone, no bodies                                        1.303     438.5    423.8   423.073    +0.73  a* 0.76556  kappa -0.00526  web-model-standard-whole-field
+
+web/web_bodies-lagrangian-results.txt
+  law below 1e13, standard halos above, edge at 1.5 Lagrangian radii  1.999     582.8    208.8   290.697   -81.87  a* 0.50225  kappa +0.00787  lagrangian-edges
+  law below 1e13, standard halos above, edge at 1 Lagrangian radius   1.668     416.7    282.3   282.764    -0.49  a* 0.60157  kappa +0.00716  lagrangian-edges
+  law on every body, edge at 1.5 Lagrangian radii                     6.960    7849.6    376.2   376.247    -0.02  a* 0.14411  kappa +0.00594  lagrangian-edges
+  law on every body, edge at 1 Lagrangian radius                      4.211    2814.6    346.9   346.326    +0.54  a* 0.23837  kappa +0.00771  lagrangian-edges
+  law on every body, edge at 0.75 Lagrangian radii                    2.939    1310.1    323.2   321.839    +1.36  a* 0.34170  kappa +0.00840  lagrangian-edges
+  the pattern alone, no bodies                                        1.289     433.9    420.3   419.417    +0.84  a* 0.77366  kappa -0.00501  lagrangian-edges
+  standard halos on every body                                        1.429     330.6    273.9   273.766    +0.17  a* 0.70174  kappa +0.00570  lagrangian-edges
+
+The cost of the bodies below 10^13 solar masses, ended at one binding radius, to the shear: the chi2 with standard halos above the
+threshold and no boost in them, less that of standard halos on every body, at the Planck amplitude and at the best amplitude
+  the rule's drive (run web-model-standard)                            157.6    13.63
+  the drive on the whole field (run web-model-standard-whole-field)     50.6     4.68

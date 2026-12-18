@@ -1,0 +1,58 @@
+Satellites among the lenses that the surveys call isolated: the catalogue (satellite_catalogue.py), with the hosts under the rule of gathered mass (satellite_hosts.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; box of 300 Mpc/h with 384^3 cells at z = 0.2, seed 1; 0.18 of the satellites of the unevolved subhalo function kept; isolation within 4 h70^-1 Mpc; bins of log10 of the stars 9.5, 10.39, 10.73, 11.06, 11.48
+   [28 s] 1146119 halos from 10^11.1 solar masses and 159723 satellites above 10^9.2 solar masses of stars
+   the catalogue: 913389 galaxies, 0.175 of them satellites; r_sat = 3.36 Mpc/h comoving; the error along the line of sight is 64.9 Mpc/h, and sqrt(2 pi) times the error of a separation is 230 Mpc/h
+   [48 s] the selections are made
+   the share of the lenses of 10^10 to 10^11 solar masses of stars that each selection calls isolated (Brouwer et al. find 32 to 37 percent):
+      all                                      1.000
+      true, neighbours above 10^10             0.095
+      spectroscopic, neighbours above 10^10    0.092
+      photometric, neighbours above 10^10      0.099
+      true, neighbours above 10^9.5            0.035
+      spectroscopic, neighbours above 10^9.5   0.033
+      photometric, neighbours above 10^9.5     0.030
+   the share that each selection calls isolated, by bin:
+      all                                      1.000, 1.000, 1.000, 1.000
+      true, neighbours above 10^10             0.113, 0.096, 0.056, 0.005
+      spectroscopic, neighbours above 10^10    0.108, 0.092, 0.057, 0.012
+      photometric, neighbours above 10^10      0.099, 0.097, 0.094, 0.131
+      true, neighbours above 10^9.5            0.038, 0.035, 0.034, 0.005
+      spectroscopic, neighbours above 10^9.5   0.036, 0.033, 0.034, 0.012
+      photometric, neighbours above 10^9.5     0.019, 0.024, 0.062, 0.131
+   the share of satellites among all lenses of each bin (true masses): 0.163, 0.137, 0.099, 0.046
+   the hosts under the rule: at 10^12 solar masses the binding radius is 2.14 Mpc at an ambient field of 4.05e-05; above 10^13 the hosts hold 7.6 times their baryons
+   [59 s] the hosts' profiles are ready (ambient field 0.0000 of 1.2e-10 m/s^2)
+   bin 1, log10 of the stars 9.5 to 10.39:
+      all                                        525893 lenses, satellites 0.163; of those in hosts below 10^13 0.47, median host 10^13.0, median distance 0.19 Mpc; bias of the centrals' halos 0.82, of the hosts 1.54; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.34e+13, 3.32e+13, 5.34e+13 solar masses
+      true, neighbours above 10^10                59185 lenses, satellites 0.001; of those in hosts below 10^13 1.00, median host 10^11.6, median distance 0.06 Mpc; bias of the centrals' halos 0.82, of the hosts 0.82; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.52e+12, 2.62e+12, 1.27e-05 solar masses
+      spectroscopic, neighbours above 10^10       56886 lenses, satellites 0.018; of those in hosts below 10^13 0.28, median host 10^13.3, median distance 0.24 Mpc; bias of the centrals' halos 0.82, of the hosts 1.56; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.36e+13, 2.91e+13, 3.90e+13 solar masses
+      photometric, neighbours above 10^10         51282 lenses, satellites 0.132; of those in hosts below 10^13 0.59, median host 10^12.8, median distance 0.15 Mpc; bias of the centrals' halos 0.82, of the hosts 1.27; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 9.27e+12, 1.82e+13, 2.31e+13 solar masses
+      true, neighbours above 10^9.5               19991 lenses, satellites 0.000; of those in hosts below 10^13 0.00, median host 10^nan, median distance 0.00 Mpc; bias of the centrals' halos 0.82, of the hosts 0.00; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 0.00e+00, 0.00e+00, 0.00e+00 solar masses
+      spectroscopic, neighbours above 10^9.5      18870 lenses, satellites 0.014; of those in hosts below 10^13 0.30, median host 10^13.2, median distance 0.23 Mpc; bias of the centrals' halos 0.82, of the hosts 1.55; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.39e+13, 2.93e+13, 4.15e+13 solar masses
+      photometric, neighbours above 10^9.5         9594 lenses, satellites 0.124; of those in hosts below 10^13 0.60, median host 10^12.8, median distance 0.16 Mpc; bias of the centrals' halos 0.82, of the hosts 1.25; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 9.08e+12, 1.76e+13, 2.19e+13 solar masses
+   bin 2, log10 of the stars 10.39 to 10.73:
+      all                                        131682 lenses, satellites 0.137; of those in hosts below 10^13 0.30, median host 10^13.3, median distance 0.24 Mpc; bias of the centrals' halos 0.92, of the hosts 1.73; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.67e+13, 4.19e+13, 6.73e+13 solar masses
+      true, neighbours above 10^10                12592 lenses, satellites 0.000; of those in hosts below 10^13 0.00, median host 10^nan, median distance 0.00 Mpc; bias of the centrals' halos 0.92, of the hosts 0.00; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 0.00e+00, 0.00e+00, 0.00e+00 solar masses
+      spectroscopic, neighbours above 10^10       12157 lenses, satellites 0.022; of those in hosts below 10^13 0.19, median host 10^13.4, median distance 0.28 Mpc; bias of the centrals' halos 0.92, of the hosts 1.66; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.57e+13, 3.50e+13, 4.61e+13 solar masses
+      photometric, neighbours above 10^10         13276 lenses, satellites 0.091; of those in hosts below 10^13 0.40, median host 10^13.1, median distance 0.20 Mpc; bias of the centrals' halos 0.91, of the hosts 1.42; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.19e+13, 2.31e+13, 2.91e+13 solar masses
+      true, neighbours above 10^9.5                4651 lenses, satellites 0.000; of those in hosts below 10^13 0.00, median host 10^nan, median distance 0.00 Mpc; bias of the centrals' halos 0.92, of the hosts 0.00; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 0.00e+00, 0.00e+00, 0.00e+00 solar masses
+      spectroscopic, neighbours above 10^9.5       4400 lenses, satellites 0.019; of those in hosts below 10^13 0.25, median host 10^13.3, median distance 0.29 Mpc; bias of the centrals' halos 0.92, of the hosts 1.59; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.42e+13, 3.30e+13, 4.30e+13 solar masses
+      photometric, neighbours above 10^9.5         3330 lenses, satellites 0.088; of those in hosts below 10^13 0.43, median host 10^13.0, median distance 0.19 Mpc; bias of the centrals' halos 0.92, of the hosts 1.38; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.06e+13, 2.00e+13, 2.66e+13 solar masses
+   bin 3, log10 of the stars 10.73 to 11.06:
+      all                                         56001 lenses, satellites 0.099; of those in hosts below 10^13 0.06, median host 10^13.7, median distance 0.31 Mpc; bias of the centrals' halos 1.13, of the hosts 2.07; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 2.31e+13, 6.01e+13, 9.61e+13 solar masses
+      true, neighbours above 10^10                 3155 lenses, satellites 0.000; of those in hosts below 10^13 0.00, median host 10^nan, median distance 0.00 Mpc; bias of the centrals' halos 1.08, of the hosts 0.00; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 0.00e+00, 0.00e+00, 0.00e+00 solar masses
+      spectroscopic, neighbours above 10^10        3183 lenses, satellites 0.028; of those in hosts below 10^13 0.04, median host 10^13.5, median distance 0.29 Mpc; bias of the centrals' halos 1.09, of the hosts 1.71; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.69e+13, 3.51e+13, 4.18e+13 solar masses
+      photometric, neighbours above 10^10          5957 lenses, satellites 0.063; of those in hosts below 10^13 0.16, median host 10^13.4, median distance 0.28 Mpc; bias of the centrals' halos 1.07, of the hosts 1.64; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.55e+13, 3.27e+13, 4.14e+13 solar masses
+      true, neighbours above 10^9.5                1878 lenses, satellites 0.000; of those in hosts below 10^13 0.00, median host 10^nan, median distance 0.00 Mpc; bias of the centrals' halos 1.10, of the hosts 0.00; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 0.00e+00, 0.00e+00, 0.00e+00 solar masses
+      spectroscopic, neighbours above 10^9.5       1916 lenses, satellites 0.032; of those in hosts below 10^13 0.03, median host 10^13.5, median distance 0.27 Mpc; bias of the centrals' halos 1.11, of the hosts 1.66; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.67e+13, 3.16e+13, 3.54e+13 solar masses
+      photometric, neighbours above 10^9.5         3930 lenses, satellites 0.061; of those in hosts below 10^13 0.17, median host 10^13.4, median distance 0.30 Mpc; bias of the centrals' halos 1.09, of the hosts 1.65; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 1.55e+13, 3.31e+13, 4.30e+13 solar masses
+   bin 4, log10 of the stars 11.06 to 11.48:
+      all                                          6387 lenses, satellites 0.046; of those in hosts below 10^13 0.00, median host 10^14.2, median distance 0.48 Mpc; bias of the centrals' halos 1.83, of the hosts 2.98; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 3.79e+13, 1.17e+14, 2.12e+14 solar masses
+      true, neighbours above 10^10                   34 lenses, satellites 0.000; of those in hosts below 10^13 0.00, median host 10^nan, median distance 0.00 Mpc; bias of the centrals' halos 1.62, of the hosts 0.00; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 0.00e+00, 0.00e+00, 0.00e+00 solar masses
+      spectroscopic, neighbours above 10^10          78 lenses, satellites 0.026; of those in hosts below 10^13 0.00, median host 10^14.1, median distance 0.30 Mpc; bias of the centrals' halos 1.69, of the hosts 2.45; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 4.61e+13, 1.02e+14, 1.21e+14 solar masses
+      photometric, neighbours above 10^10          1346 lenses, satellites 0.033; of those in hosts below 10^13 0.02, median host 10^13.8, median distance 0.36 Mpc; bias of the centrals' halos 1.54, of the hosts 2.13; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 2.39e+13, 6.27e+13, 9.25e+13 solar masses
+      true, neighbours above 10^9.5                  34 lenses, satellites 0.000; of those in hosts below 10^13 0.00, median host 10^nan, median distance 0.00 Mpc; bias of the centrals' halos 1.62, of the hosts 0.00; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 0.00e+00, 0.00e+00, 0.00e+00 solar masses
+      spectroscopic, neighbours above 10^9.5         78 lenses, satellites 0.026; of those in hosts below 10^13 0.00, median host 10^14.1, median distance 0.30 Mpc; bias of the centrals' halos 1.69, of the hosts 2.45; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 4.61e+13, 1.02e+14, 1.21e+14 solar masses
+      photometric, neighbours above 10^9.5         1346 lenses, satellites 0.033; of those in hosts below 10^13 0.02, median host 10^13.8, median distance 0.36 Mpc; bias of the centrals' halos 1.54, of the hosts 2.13; the hosts' mass round a satellite inside 0.5, 1 and 2 Mpc 2.39e+13, 6.27e+13, 9.25e+13 solar masses
+[61 s]

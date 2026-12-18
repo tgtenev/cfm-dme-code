@@ -1,0 +1,296 @@
+The lensing profiles of the GAMA groups stacked from the public KiDS-1000 shear, and the law against them
+data folder: data
+geometry: flat, Omega_m = 0.3152, H0 = 67.36 km/s/Mpc; radii physical (Mpc); ESD in Msun/pc^2; masses in Msun unless h^-1 units are stated
+
+1. The data
+  sources: KiDS-1000 gold, 21,262,011 with weight > 0 and 0.1 < Z_B <= 1.2; in the GAMA source boxes G09 1,241,996, G12 2,309,556, G15 2,225,487
+  additive bias removed per tomographic bin (weighted mean over KiDS-North), e1, e2: bin 1 -0.00059, +0.00044; bin 2 +0.00024, +0.00093; bin 3 +0.00079, +0.00072; bin 4 +0.00054, +0.00074; bin 5 -0.00006, +0.00128
+  multiplicative bias per bin (Asgari et al. 2021, Table 1): -0.009+-0.019, -0.011+-0.020, -0.015+-0.017, +0.002+-0.012, +0.007+-0.010
+  SOM n(z) means per bin: 0.257, 0.403, 0.564, 0.792, 0.984
+  lenses: G3C v10, Nfof >= 5, z >= 0.02, BCG in G09/G12/G15: 2751; random points: 55020
+  source cut Z_B > z_l + 0.1; shear convention: B (mean ESD at 0.1-1 Mpc over all lenses, Msun/pc^2: A -0.31, B 32.22; the other convention mirrors the RA axis and cancels the signal)
+
+2. The measured profiles (BCG centre; boost and random subtraction applied; jackknife errors over 60 patches)
+  L1: 1048 lenses, 20863 randoms, mean z 0.117, mean log LumB 10.76 (h^-2 Lsun), median log MassA 13.12 (h^-1 Msun)
+    R (Mpc)         0.061   0.086   0.120   0.169   0.238   0.334   0.471   0.662   0.931   1.309   1.842   2.590
+    ESD             56.67   56.88   47.33   23.14   21.93   13.25   15.06    8.42    5.99    4.02    2.64    1.71
+    error           23.98   19.35   13.87    9.97    7.89    5.46    4.36    3.15    1.83    1.46    1.05    0.74
+    cross           -3.82   -2.12  -20.05    8.94    1.29   -1.88   -1.93   -0.74    1.35   -0.67   -0.76    0.99
+    random term      0.33    3.87    1.31    5.83   -0.07   -1.13   -0.89    0.47   -0.25    0.44   -0.44   -0.05
+    boost           0.864   0.923   0.984   1.011   1.010   1.012   0.995   1.003   0.998   1.002   1.006   1.007
+    ESD, Z_B        55.89   54.93   45.97   23.37   21.38   12.55   15.03    8.10    5.75    3.86    2.58    1.69
+    signal-to-noise 8.7; logarithmic slope of the measured ESD at 1 to 3 Mpc -1.26 +- 0.73
+  L2: 502 lenses, 10171 randoms, mean z 0.178, mean log LumB 11.14 (h^-2 Lsun), median log MassA 13.57 (h^-1 Msun)
+    R (Mpc)         0.061   0.086   0.120   0.169   0.238   0.334   0.470   0.662   0.931   1.308   1.842   2.591
+    ESD             71.36  106.49   44.21   44.31   39.71   32.02   20.44   18.23   16.66    8.14    5.56    3.40
+    error           43.39   35.09   23.65   18.18   14.02    9.99    6.23    4.76    3.41    2.65    1.53    1.25
+    cross          -36.87  -17.02   10.02  -20.74   -4.72    1.10   -2.88   -0.20    3.75    0.25    0.48   -1.34
+    random term     -8.52   -3.25   -9.28    4.43    6.18    3.29   -1.52   -0.11    0.80    0.21    0.11    0.18
+    boost           0.872   0.970   1.026   1.071   1.053   1.041   1.012   1.030   1.026   1.013   1.006   1.012
+    ESD, Z_B        66.62  100.00   40.07   43.64   38.98   30.70   20.06   17.25   15.69    7.91    5.10    3.11
+    signal-to-noise 10.3; logarithmic slope of the measured ESD at 1 to 3 Mpc -1.25 +- 0.76
+  L3: 345 lenses, 6774 randoms, mean z 0.215, mean log LumB 11.31 (h^-2 Lsun), median log MassA 13.81 (h^-1 Msun)
+    R (Mpc)         0.061   0.086   0.121   0.169   0.238   0.334   0.470   0.661   0.930   1.310   1.841   2.590
+    ESD             67.78  172.06   45.84   88.94   44.78   24.12   31.33   27.68   20.87   11.35   10.57    5.65
+    error           56.23   58.95   34.62   26.23   22.91   13.63    9.14    6.28    5.51    3.32    2.51    1.63
+    cross           -8.80   -1.02    3.62    4.22  -20.18    0.91   -4.10   -0.51   -6.40    0.47    2.17   -1.03
+    random term     -1.74   -0.41   13.65   -3.82   -2.99    2.08   -0.42   -0.01   -0.39   -0.31    0.14   -0.50
+    boost           1.005   1.128   1.103   1.193   1.139   1.135   1.082   1.064   1.047   1.029   1.020   1.017
+    ESD, Z_B        62.00  161.37   41.36   80.57   41.44   23.68   29.83   25.92   19.22   10.53   10.24    5.19
+    signal-to-noise 8.2; logarithmic slope of the measured ESD at 1 to 3 Mpc -1.09 +- 0.54
+  L4: 452 lenses, 9117 randoms, mean z 0.250, mean log LumB 11.49 (h^-2 Lsun), median log MassA 14.03 (h^-1 Msun)
+    R (Mpc)         0.061   0.085   0.120   0.169   0.238   0.334   0.470   0.662   0.931   1.309   1.841   2.590
+    ESD            322.87  146.26   83.49   77.24   75.10   40.20   36.25   33.38   26.86   16.32    8.03    7.05
+    error           72.79   50.90   29.49   25.82   16.86   13.93    9.40    5.03    4.71    3.53    2.37    1.80
+    cross          108.64   10.30   42.86  -22.11   -9.50    7.64   15.58    1.61   -3.49    0.43   -0.33   -1.07
+    random term      9.31   -7.09    0.26   -0.95    4.66    0.16   -0.39    3.01   -0.19   -0.77    0.43   -0.32
+    boost           1.077   0.995   0.991   1.033   1.114   1.072   1.056   1.043   1.030   1.016   1.016   1.010
+    ESD, Z_B       316.40  142.14   83.08   70.61   71.05   34.87   33.75   30.41   24.52   15.17    7.36    6.57
+    signal-to-noise 12.4; logarithmic slope of the measured ESD at 1 to 3 Mpc -1.31 +- 0.48
+  L5: 276 lenses, 5613 randoms, mean z 0.263, mean log LumB 11.74 (h^-2 Lsun), median log MassA 14.35 (h^-1 Msun)
+    R (Mpc)         0.061   0.086   0.121   0.169   0.238   0.334   0.471   0.661   0.931   1.309   1.841   2.589
+    ESD            130.03  241.35  198.82   70.42  140.89  106.15   57.89   46.76   28.31   29.01   15.59   14.47
+    error           98.88   67.92   43.92   35.19   23.14   15.71   12.36    8.92    6.26    4.70    3.44    2.30
+    cross           -1.74   -9.16   20.21   41.65   -8.41  -23.90   -4.35  -16.82  -14.96    1.97   -1.91    1.62
+    random term     44.46   10.39  -18.16   -3.64   -7.05    1.61   -3.43    0.41   -1.72   -0.78    0.54    0.26
+    boost           0.896   1.177   1.065   1.229   1.142   1.145   1.113   1.067   1.065   1.053   1.040   1.027
+    ESD, Z_B       130.74  229.74  189.18   65.30  138.48  101.21   54.49   43.56   27.27   25.95   14.37   13.59
+    signal-to-noise 14.2; logarithmic slope of the measured ESD at 1 to 3 Mpc -1.07 +- 0.37
+  L6: 128 lenses, 2482 randoms, mean z 0.313, mean log LumB 12.10 (h^-2 Lsun), median log MassA 14.79 (h^-1 Msun)
+    R (Mpc)         0.060   0.085   0.121   0.168   0.237   0.335   0.469   0.662   0.930   1.306   1.840   2.590
+    ESD            273.69  145.36  146.12   30.06  147.58  120.92   80.51   68.38   47.27   34.06   29.07   31.39
+    error          170.34  109.40   87.43   59.78   52.89   33.39   23.35   19.34   11.00    8.10    6.63    4.87
+    cross         -131.82    0.83  -90.70  -22.87    6.30  -10.88   -4.29    4.69  -11.67   -9.49    2.25    2.09
+    random term    -78.91   34.83  -11.90  -20.79   -4.81   -2.34   -8.19   -3.32    1.92   -1.33   -0.18   -1.33
+    boost           0.792   1.374   1.119   1.210   1.304   1.155   1.093   1.055   1.049   1.038   1.011   1.023
+    ESD, Z_B       229.86  151.10  148.89   29.66  125.90  111.55   73.58   63.49   41.37   29.97   28.05   29.59
+    signal-to-noise 9.6; logarithmic slope of the measured ESD at 1 to 3 Mpc -0.13 +- 0.43
+  M1: 353 lenses, 7022 randoms, mean z 0.120, mean log LumB 10.79 (h^-2 Lsun), median log MassA 12.82 (h^-1 Msun)
+    R (Mpc)         0.061   0.085   0.121   0.169   0.238   0.334   0.471   0.661   0.931   1.310   1.841   2.590
+    ESD             99.44   26.98   67.91   -2.47   28.74   13.84   10.47    4.92    5.66    0.90    3.42    1.48
+    error           46.00   37.03   25.61   16.30   11.30    7.56    7.52    5.39    2.90    2.23    1.87    1.30
+    cross          -27.38   -1.28  -28.26    8.61   -1.25   -8.85   -1.34   -7.04    2.62   -0.64   -1.19   -0.31
+    random term     -4.44   -2.12    3.06   10.25   -0.30    0.29    0.07    0.74    0.34   -0.60   -0.79    0.23
+    boost           0.907   0.895   0.977   1.007   1.003   1.001   1.009   1.011   0.992   1.004   1.005   0.997
+    ESD, Z_B        97.11   26.27   65.96   -2.29   29.06   13.57   10.11    4.63    5.78    0.94    3.24    1.56
+    signal-to-noise 5.4; logarithmic slope of the measured ESD at 1 to 3 Mpc -1.55 +- 2.80
+  M2: 677 lenses, 13484 randoms, mean z 0.145, mean log LumB 10.99 (h^-2 Lsun), median log MassA 13.29 (h^-1 Msun)
+    R (Mpc)         0.060   0.086   0.120   0.169   0.238   0.334   0.471   0.662   0.931   1.309   1.842   2.591
+    ESD             20.21   85.21   77.27   45.93   31.42   14.65   19.55   14.95    8.25    6.77    2.98    3.16
+    error           33.46   30.84   21.57   14.84   11.22    7.18    6.18    3.37    3.11    2.12    1.37    0.96
+    cross          -39.84  -46.35  -25.20    2.33   15.20   -8.78   -1.03    0.70   -2.50   -0.07    0.61    1.89
+    random term      2.76    7.73   -9.58    2.34    2.45    0.56   -1.91   -0.56   -0.68    0.47    0.12    0.11
+    boost           0.868   0.987   1.035   1.057   1.037   1.038   1.021   1.022   1.028   1.019   1.019   1.020
+    ESD, Z_B        23.24   81.16   73.86   45.12   29.40   13.71   19.31   14.39    7.83    6.55    2.84    3.06
+    signal-to-noise 9.5; logarithmic slope of the measured ESD at 1 to 3 Mpc -1.12 +- 0.64
+  M3: 796 lenses, 15968 randoms, mean z 0.179, mean log LumB 11.20 (h^-2 Lsun), median log MassA 13.73 (h^-1 Msun)
+    R (Mpc)         0.061   0.086   0.120   0.169   0.238   0.334   0.470   0.662   0.930   1.309   1.842   2.591
+    ESD             97.26  108.42   13.32   55.29   38.13   32.70   23.15   17.83   16.89    9.25    6.53    4.42
+    error           40.80   29.22   19.60   16.73   12.28    8.28    5.60    3.74    2.73    2.38    1.43    0.85
+    cross           13.00  -10.18   38.01   -3.49  -17.04   -1.25   -6.34    1.60   -0.71   -1.35    1.77   -0.61
+    random term     -7.68   -5.54    4.44    3.71    2.73   -0.21   -0.40    0.66   -0.24    0.12   -0.17   -0.06
+    boost           0.927   0.949   1.004   1.064   1.064   1.059   1.019   1.021   1.008   1.001   1.002   1.009
+    ESD, Z_B        89.24  104.78   11.61   52.73   37.31   30.89   23.02   16.79   15.75    8.84    6.31    4.11
+    signal-to-noise 12.5; logarithmic slope of the measured ESD at 1 to 3 Mpc -1.08 +- 0.52
+  M4: 524 lenses, 10497 randoms, mean z 0.225, mean log LumB 11.51 (h^-2 Lsun), median log MassA 14.20 (h^-1 Msun)
+    R (Mpc)         0.061   0.086   0.120   0.169   0.238   0.335   0.471   0.662   0.930   1.309   1.842   2.590
+    ESD            179.01  206.11   96.05   70.99   80.93   57.01   46.55   31.22   25.98   20.64    9.12    6.97
+    error           61.77   53.90   26.87   23.18   17.72   14.69    7.09    5.06    3.78    2.76    2.02    1.40
+    cross           84.08   17.33   -5.94  -29.57   -8.52   24.20    2.14    1.14   -4.54    5.21   -1.52   -0.45
+    random term     17.56   -1.52   -1.91   -3.95   -0.39    1.69   -2.45    1.19    0.63   -0.11    0.11   -0.39
+    boost           0.889   1.069   1.004   1.080   1.112   1.109   1.058   1.053   1.046   1.024   1.009   1.005
+    ESD, Z_B       193.43  200.68   97.43   69.17   79.65   53.12   43.34   28.92   24.55   19.10    8.58    6.46
+    signal-to-noise 14.7; logarithmic slope of the measured ESD at 1 to 3 Mpc -1.59 +- 0.39
+  M5: 239 lenses, 4787 randoms, mean z 0.267, mean log LumB 11.82 (h^-2 Lsun), median log MassA 14.72 (h^-1 Msun)
+    R (Mpc)         0.060   0.086   0.121   0.169   0.238   0.334   0.469   0.661   0.930   1.309   1.840   2.589
+    ESD            327.45  180.90  177.46   93.96  197.22  101.92   64.54   68.22   30.48   21.96   20.55   21.14
+    error          104.59   70.94   50.95   38.16   34.28   21.73   12.50   10.15    5.82    5.36    3.33    3.09
+    cross          -52.03    1.70   -0.10   45.66  -23.05   -2.76    4.29   -2.05  -10.93   -2.90   -2.54    1.85
+    random term    -24.79    7.09  -18.11    3.10   -7.71    0.78   -5.79   -0.07   -0.85   -0.78    0.19   -0.44
+    boost           0.862   1.148   1.126   1.225   1.175   1.106   1.087   1.057   1.049   1.047   1.035   1.030
+    ESD, Z_B       283.87  168.00  169.06   79.90  182.85   96.40   62.18   63.34   28.14   19.62   19.59   20.26
+    signal-to-noise 15.7; logarithmic slope of the measured ESD at 1 to 3 Mpc -0.03 +- 0.39
+
+3. The validation against Viola et al. (2015)
+  the Hankel route over the direct projection for a truncated NFW (it is used only for the miscentring difference and the two-halo term): 1.000, 1.000, 1.000, 1.000, 1.000, 1.001, 0.998, 1.003, 0.996, 1.009, 0.992, 1.040
+  the fit as Viola et al. fit: their f_c, p_off, R_off and A_P held ({'f_c': 0.84, 'p_off': 0.38, 'R_off': 0.79, 'A_P': 2.06}); P(M | L) a log-normal of 0.74 dex around M~
+  times the Tinker et al. (2008) mass function; their tabulated mass is the mean <M> over P. The single-mass fit is given beside it.
+  bin  N     z      single-mass log M200m  -> Viola def. (h^-1), sigma   |  distribution: log M~   log <M>   -> Viola def. (h^-1)       Viola et al. (h^-1)   sigma  | chi2 single, dist / dof | cross chi2/12 | random/signal
+  L1  1048  0.117  13.087 +0.093/-0.097   12.915, -1.33         |  13.992            13.292     13.120 +0.080/-0.093     13.15 +0.13/-0.15   -0.18  |   5.2,   2.1 / 11   |     4.8       | 0.074
+  L2   502  0.178  13.593 +0.057/-0.073   13.421, -0.61         |  14.668            13.732     13.560 +0.061/-0.074     13.52 +0.13/-0.15   +0.27  |  10.3,   5.4 / 11   |     5.9       | 0.119
+  L3   345  0.215  13.708 +0.082/-0.118   13.536, -2.02         |  14.913            13.861     13.689 +0.086/-0.094     13.83 +0.11/-0.12   -0.96  |  10.2,   7.4 / 11   |     3.5       | 0.082
+  L4   452  0.250  13.946 +0.054/-0.056   13.774, +0.13         |  15.327            14.061     13.890 +0.054/-0.058     13.76 +0.10/-0.12   +1.12  |   6.7,   6.8 / 11   |     6.1       | 0.026
+  L5   276  0.263  14.282 +0.048/-0.052   14.110, -0.18         |  15.489            14.132     13.961 +0.000/-0.009     14.13 +0.09/-0.10   -1.69  |  27.6,  42.9 / 11   |    16.3       | 0.055
+  L6   128  0.313  14.523 +0.066/-0.084   14.352, -1.65         |  15.489            14.108     13.936 +0.000/-0.018     14.55 +0.10/-0.10   -6.14  |  22.4,  38.8 / 11   |     7.5       | 0.083
+  the distribution read with 0.74 in ln M (0.32 dex): L1 log <M> 12.971 h^-1 (-1.04 sigma, chi2 4.0); L2 log <M> 13.459 h^-1 (-0.37 sigma, chi2 8.9); L3 log <M> 13.578 h^-1 (-1.68 sigma, chi2 9.0); L4 log <M> 13.810 h^-1 (+0.43 sigma, chi2 6.5); L5 log <M> 14.153 h^-1 (+0.22 sigma, chi2 26.3); L6 log <M> 14.407 h^-1 (-1.13 sigma, chi2 19.8)
+  luminosity bins: matched to Viola et al.'s group fractions, log LumB edges 9.400, 11.044, 11.238, 11.383, 11.619, 11.898, 12.700
+  bins beyond 2 sigma: 1 in the validation test (one NFW halo with the Duffy concentration and miscentring); 1 with P(M | L) of 0.74 dex; 0 with 0.32 dex. Validation passed (more than one bin beyond 2 sigma fails)
+  Z_B check: log <M> L1 13.271, L2 13.683, L3 13.815, L4 14.008, L5 14.132, L6 14.108
+  the mass-proxy bins (cross-check): M1 N 353, z 0.120, single log M200m 12.989 (+0.141/-0.189), log <M> 13.207, median log MassA 12.82 h^-1; M2 N 677, z 0.145, single log M200m 13.398 (+0.072/-0.078), log <M> 13.586, median log MassA 13.29 h^-1; M3 N 796, z 0.179, single log M200m 13.706 (+0.053/-0.057), log <M> 13.820, median log MassA 13.73 h^-1; M4 N 524, z 0.225, single log M200m 14.015 (+0.035/-0.035), log <M> 14.118, median log MassA 14.20 h^-1; M5 N 239, z 0.267, single log M200m 14.318 (+0.041/-0.039), log <M> 14.130, median log MassA 14.72 h^-1
+
+4. The law and the standard profile: model over data in the bands from an amplitude fit with the jackknife covariance
+  (Hartlap-corrected), +- its error, and the chi-square of each model as computed for the band's radial bins.
+  Baryons from each bin's own G3C v10 groups: stars 2 times the mean LumB (h^-2 Lsun), the BCG 2 times the mean BCG luminosity (its share of the members' r-band flux times the TotRmag luminosity,
+  M_sun,r = 4.65), hot gas of Lovisari et al. (2015) at the M500c of the bin's fitted halo [range over f_gas 0.5 to 2].
+  The halo is refitted with the bin's own BCG in the point mass (A_P = 2.06 held). The law: every baryon boosted with the
+  ambient field of a drive on the whole field; continuous and point-wise: its boost held beyond or ended at the binding radius;
+  no end; at the floor: the binding radius at the de Sitter floor of the expansion rate.
+  standard: the fitted halo model with the mass distribution of Viola et al.; standard 1: the single-mass fit.
+  L1: 1048 groups, mean z 0.117; refitted log M200m 13.155 (+0.075/-0.095; stage 3 13.087), M500c 7.58e+12 Msun (1e13-1e14: no), r500c 0.295 Mpc; log <M200m> 13.337
+    own baryons: <LumB> 6.474e+10 h^-2 Lsun, <L_BCG> 2.086e+10 h^-2 Lsun (median BCG share 0.41), stars 2.85e+11 Msun, BCG 9.19e+10 Msun; f_gas 0.056; binding radius 5.4 Mpc (at the floor 6.5)
+    0.1-0.3 law continuous 0.784+-0.142 [0.689,0.952] chi2     2.5/3 | point-wise 0.784+-0.142 chi2 2.5 | no end 0.784 | at the floor 0.784 | standard 0.965+-0.174 chi2 1.0 | standard 1 1.115 chi2 1.4 | law + capped pattern + baryon 2-halo 0.786 chi2 2.5 | law, Giodini stars 1.040
+    0.3-1   law continuous 1.252+-0.213 [1.024,1.622] chi2     2.5/4 | point-wise 1.252+-0.213 chi2 2.5 | no end 1.252 | at the floor 1.252 | standard 1.087+-0.186 chi2 1.1 | standard 1 1.118 chi2 1.9 | law + capped pattern + baryon 2-halo 1.268 chi2 2.8 | law, Giodini stars 1.613
+    1-3     law continuous 1.539+-0.422 [1.285,1.969] chi2     4.0/3 | point-wise 1.545+-0.423 chi2 4.1 | no end 1.539 | at the floor 1.539 | standard 0.925+-0.253 chi2 0.2 | standard 1 0.698 chi2 1.3 | law + capped pattern + baryon 2-halo 1.654 chi2 6.0 | law, Giodini stars 1.939
+    all     law continuous 1.179+-0.142 [0.983,1.509] chi2    10.0/12 | point-wise 1.181+-0.143 chi2 10.1 | no end 1.179 | at the floor 1.179 | standard 0.991+-0.115 chi2 2.1 | standard 1 1.034 chi2 4.4 | law + capped pattern + baryon 2-halo 1.227 chi2 12.5 | law, Giodini stars 1.504
+    fgas1|stars0.25|r200c  0.1-0.3 0.587  0.3-1 1.069  1-3 1.348  all 1.009
+    fgas1|stars0.5|r200c   0.1-0.3 0.658  0.3-1 1.133  1-3 1.413  all 1.067
+    fgas1|stars2|r200c     0.1-0.3 0.994  0.3-1 1.466  1-3 1.770  all 1.384
+    fgas1|stars1|r500      0.1-0.3 0.800  0.3-1 1.083  1-3 1.268  all 1.023
+    fgas1|stars1|3r500     0.1-0.3 0.779  0.3-1 1.486  1-3 2.175  all 1.560
+    the mass beyond the law's field, (M_data - M_law)/M_b at 0.1, 0.3, 1 r500 (0.029, 0.088, 0.295 Mpc): +3.55, +4.73, +0.82 [fit mass range: +3.21 to +3.84, +3.73 to +5.59, -0.67 to +2.16]; f_gas half: +3.84, +6.46, +3.61; f_gas twice: +3.06, +2.71, -1.26; Giodini stars: +2.35, +1.86, -1.39; M_data, M_law, M_b at r500: 7.77e+12, 7.19e+12, 7.09e+11 Msun
+    slope of the ESD at 1-3 Mpc: data -1.26+-0.73; law continuous -0.96, point-wise -0.95, no end -0.96; law + capped pattern + baryon 2-halo -0.86; baryons alone, Newtonian -2.00; standard -1.49 (one-halo and point mass alone -1.83)
+  L2: 502 groups, mean z 0.178; refitted log M200m 13.624 (+0.046/-0.064; stage 3 13.593), M500c 2.21e+13 Msun (1e13-1e14: yes), r500c 0.412 Mpc; log <M200m> 13.762
+    own baryons: <LumB> 1.394e+11 h^-2 Lsun, <L_BCG> 3.144e+10 h^-2 Lsun (median BCG share 0.33), stars 6.14e+11 Msun, BCG 1.39e+11 Msun; f_gas 0.066; binding radius 7.6 Mpc (at the floor 9.3)
+    0.1-0.3 law continuous 0.710+-0.129 [0.608,0.879] chi2     2.6/3 | point-wise 0.710+-0.129 chi2 2.6 | no end 0.710 | at the floor 0.710 | standard 1.079+-0.195 chi2 0.3 | standard 1 1.212 chi2 1.5 | law + capped pattern + baryon 2-halo 0.712 chi2 2.6 | law, Giodini stars 0.873
+    0.3-1   law continuous 0.978+-0.157 [0.768,1.295] chi2     1.4/4 | point-wise 0.978+-0.157 chi2 1.4 | no end 0.978 | at the floor 0.978 | standard 1.033+-0.166 chi2 1.4 | standard 1 1.144 chi2 2.2 | law + capped pattern + baryon 2-halo 0.989 chi2 1.4 | law, Giodini stars 1.165
+    1-3     law continuous 1.326+-0.250 [1.046,1.741] chi2     3.1/3 | point-wise 1.327+-0.250 chi2 3.1 | no end 1.326 | at the floor 1.326 | standard 1.038+-0.196 chi2 0.2 | standard 1 0.871 chi2 1.0 | law + capped pattern + baryon 2-halo 1.411 chi2 5.0 | law, Giodini stars 1.558
+    all     law continuous 1.007+-0.102 [0.801,1.320] chi2     9.6/12 | point-wise 1.007+-0.102 chi2 9.6 | no end 1.007 | at the floor 1.007 | standard 1.017+-0.100 chi2 4.0 | standard 1 1.064 chi2 7.5 | law + capped pattern + baryon 2-halo 1.052 chi2 11.0 | law, Giodini stars 1.194
+    fgas1|stars0.25|r200c  0.1-0.3 0.553  0.3-1 0.874  1-3 1.196  all 0.899
+    fgas1|stars0.5|r200c   0.1-0.3 0.609  0.3-1 0.909  1-3 1.241  all 0.935
+    fgas1|stars2|r200c     0.1-0.3 0.883  0.3-1 1.105  1-3 1.482  all 1.144
+    fgas1|stars1|r500      0.1-0.3 0.716  0.3-1 0.863  1-3 1.039  all 0.846
+    fgas1|stars1|3r500     0.1-0.3 0.708  0.3-1 0.932  1-3 1.941  all 1.354
+    the mass beyond the law's field, (M_data - M_law)/M_b at 0.1, 0.3, 1 r500 (0.041, 0.124, 0.412 Mpc): +5.11, +6.35, +2.41 [fit mass range: +4.78 to +5.35, +5.59 to +6.94, +1.41 to +3.19]; f_gas half: +5.84, +9.58, +6.35; f_gas twice: +4.06, +3.43, -0.12; Giodini stars: +3.64, +3.58, +0.48; M_data, M_law, M_b at r500: 2.24e+13, 1.74e+13, 2.08e+12 Msun
+    slope of the ESD at 1-3 Mpc: data -1.25+-0.76; law continuous -1.01, point-wise -1.01, no end -1.01; law + capped pattern + baryon 2-halo -0.93; baryons alone, Newtonian -2.00; standard -1.50 (one-halo and point mass alone -1.70)
+  L3: 345 groups, mean z 0.215; refitted log M200m 13.735 (+0.085/-0.105; stage 3 13.708), M500c 2.87e+13 Msun (1e13-1e14: yes), r500c 0.443 Mpc; log <M200m> 13.890
+    own baryons: <LumB> 2.045e+11 h^-2 Lsun, <L_BCG> 3.610e+10 h^-2 Lsun (median BCG share 0.30), stars 9.01e+11 Msun, BCG 1.59e+11 Msun; f_gas 0.069; binding radius 8.4 Mpc (at the floor 10.4)
+    0.1-0.3 law continuous 0.559+-0.138 [0.480,0.673] chi2     4.8/3 | point-wise 0.559+-0.138 chi2 4.8 | no end 0.559 | at the floor 0.559 | standard 0.887+-0.219 chi2 1.9 | standard 1 0.961 chi2 1.7 | law + capped pattern + baryon 2-halo 0.561 chi2 4.8 | law, Giodini stars 0.653
+    0.3-1   law continuous 0.818+-0.129 [0.655,1.038] chi2     1.8/4 | point-wise 0.818+-0.129 chi2 1.8 | no end 0.818 | at the floor 0.818 | standard 0.999+-0.160 chi2 1.4 | standard 1 1.070 chi2 2.0 | law + capped pattern + baryon 2-halo 0.827 chi2 1.7 | law, Giodini stars 0.939
+    1-3     law continuous 0.947+-0.174 [0.750,1.203] chi2     0.8/3 | point-wise 0.949+-0.175 chi2 0.8 | no end 0.947 | at the floor 0.947 | standard 0.859+-0.159 chi2 1.9 | standard 1 0.733 chi2 4.5 | law + capped pattern + baryon 2-halo 1.003 chi2 0.9 | law, Giodini stars 1.068
+    all     law continuous 0.902+-0.121 [0.719,1.146] chi2    11.9/12 | point-wise 0.904+-0.121 chi2 11.9 | no end 0.902 | at the floor 0.902 | standard 0.994+-0.128 chi2 7.0 | standard 1 1.038 chi2 9.1 | law + capped pattern + baryon 2-halo 0.940 chi2 12.6 | law, Giodini stars 1.023
+    fgas1|stars0.25|r200c  0.1-0.3 0.430  0.3-1 0.712  1-3 0.846  all 0.801
+    fgas1|stars0.5|r200c   0.1-0.3 0.477  0.3-1 0.749  1-3 0.881  all 0.835
+    fgas1|stars2|r200c     0.1-0.3 0.700  0.3-1 0.945  1-3 1.068  all 1.029
+    fgas1|stars1|r500      0.1-0.3 0.563  0.3-1 0.773  1-3 0.739  all 0.770
+    fgas1|stars1|3r500     0.1-0.3 0.558  0.3-1 0.799  1-3 1.356  all 1.217
+    the mass beyond the law's field, (M_data - M_law)/M_b at 0.1, 0.3, 1 r500 (0.044, 0.133, 0.443 Mpc): +5.19, +6.07, +2.38 [fit mass range: +4.65 to +5.66, +4.90 to +7.09, +0.89 to +3.75]; f_gas half: +6.01, +9.16, +5.97; f_gas twice: +4.19, +3.54, +0.21; Giodini stars: +4.00, +3.98, +0.95; M_data, M_law, M_b at r500: 2.90e+13, 2.22e+13, 2.89e+12 Msun
+    slope of the ESD at 1-3 Mpc: data -1.09+-0.54; law continuous -1.02, point-wise -1.01, no end -1.02; law + capped pattern + baryon 2-halo -0.93; baryons alone, Newtonian -2.00; standard -1.49 (one-halo and point mass alone -1.66)
+  L4: 452 groups, mean z 0.250; refitted log M200m 13.964 (+0.045/-0.055; stage 3 13.946), M500c 4.85e+13 Msun (1e13-1e14: yes), r500c 0.521 Mpc; log <M200m> 14.078
+    own baryons: <LumB> 3.155e+11 h^-2 Lsun, <L_BCG> 4.203e+10 h^-2 Lsun (median BCG share 0.28), stars 1.39e+12 Msun, BCG 1.85e+11 Msun; f_gas 0.075; binding radius 9.6 Mpc (at the floor 12.5)
+    0.1-0.3 law continuous 0.491+-0.085 [0.414,0.587] chi2     8.7/3 | point-wise 0.491+-0.085 chi2 8.7 | no end 0.491 | at the floor 0.491 | standard 0.829+-0.144 chi2 1.2 | standard 1 0.902 chi2 0.5 | law + capped pattern + baryon 2-halo 0.492 chi2 8.7 | law, Giodini stars 0.553
+    0.3-1   law continuous 0.790+-0.097 [0.620,0.989] chi2     3.3/4 | point-wise 0.791+-0.097 chi2 3.3 | no end 0.790 | at the floor 0.790 | standard 1.004+-0.124 chi2 1.2 | standard 1 1.096 chi2 2.4 | law + capped pattern + baryon 2-halo 0.801 chi2 3.1 | law, Giodini stars 0.874
+    1-3     law continuous 1.153+-0.194 [0.900,1.439] chi2     2.0/3 | point-wise 1.156+-0.195 chi2 2.1 | no end 1.153 | at the floor 1.153 | standard 1.105+-0.186 chi2 1.6 | standard 1 1.022 chi2 1.5 | law + capped pattern + baryon 2-halo 1.222 chi2 3.1 | law, Giodini stars 1.259
+    all     law continuous 0.849+-0.073 [0.667,1.060] chi2    22.2/12 | point-wise 0.851+-0.073 chi2 22.3 | no end 0.849 | at the floor 0.849 | standard 0.977+-0.081 chi2 11.1 | standard 1 1.000 chi2 10.3 | law + capped pattern + baryon 2-halo 0.885 chi2 22.6 | law, Giodini stars 0.936
+    fgas1|stars0.25|r200c  0.1-0.3 0.388  0.3-1 0.702  1-3 1.043  all 0.761
+    fgas1|stars0.5|r200c   0.1-0.3 0.424  0.3-1 0.732  1-3 1.081  all 0.791
+    fgas1|stars2|r200c     0.1-0.3 0.606  0.3-1 0.898  1-3 1.286  all 0.960
+    fgas1|stars1|r500      0.1-0.3 0.493  0.3-1 0.737  1-3 0.889  all 0.748
+    fgas1|stars1|3r500     0.1-0.3 0.490  0.3-1 0.738  1-3 1.656  all 1.093
+    the mass beyond the law's field, (M_data - M_law)/M_b at 0.1, 0.3, 1 r500 (0.052, 0.156, 0.521 Mpc): +6.02, +6.41, +2.82 [fit mass range: +5.69 to +6.30, +5.79 to +6.95, +2.05 to +3.50]; f_gas half: +7.27, +10.14, +6.71; f_gas twice: +4.77, +3.87, +0.74; Giodini stars: +4.86, +4.73, +1.71; M_data, M_law, M_b at r500: 4.89e+13, 3.47e+13, 5.04e+12 Msun
+    slope of the ESD at 1-3 Mpc: data -1.31+-0.48; law continuous -1.03, point-wise -1.02, no end -1.03; law + capped pattern + baryon 2-halo -0.95; baryons alone, Newtonian -2.00; standard -1.45 (one-halo and point mass alone -1.60)
+  L5: 276 groups, mean z 0.263; refitted log M200m 14.288 (+0.052/-0.048; stage 3 14.282), M500c 1.00e+14 Msun (1e13-1e14: no), r500c 0.660 Mpc; log <M200m> 14.132
+    own baryons: <LumB> 5.576e+11 h^-2 Lsun, <L_BCG> 5.015e+10 h^-2 Lsun (median BCG share 0.23), stars 2.46e+12 Msun, BCG 2.21e+11 Msun; f_gas 0.084; binding radius 9.4 Mpc (at the floor 16.1)
+    0.1-0.3 law continuous 0.347+-0.052 [0.283,0.410] chi2    24.2/3 | point-wise 0.347+-0.052 chi2 24.2 | no end 0.347 | at the floor 0.347 | standard 0.522+-0.078 chi2 15.3 | standard 1 0.694 chi2 9.3 | law + capped pattern + baryon 2-halo 0.348 chi2 24.1 | law, Giodini stars 0.376
+    0.3-1   law continuous 0.782+-0.108 [0.599,0.955] chi2    18.9/4 | point-wise 0.782+-0.108 chi2 18.9 | no end 0.782 | at the floor 0.782 | standard 0.769+-0.098 chi2 11.1 | standard 1 1.171 chi2 11.7 | law + capped pattern + baryon 2-halo 0.795 chi2 18.9 | law, Giodini stars 0.835
+    1-3     law continuous 0.887+-0.087 [0.677,1.080] chi2     2.7/3 | point-wise 0.887+-0.087 chi2 2.7 | no end 0.886 | at the floor 0.886 | standard 0.627+-0.062 chi2 17.1 | standard 1 0.971 chi2 3.8 | law + capped pattern + baryon 2-halo 0.933 chi2 1.8 | law, Giodini stars 0.938
+    all     law continuous 0.796+-0.063 [0.606,0.972] chi2    49.6/12 | point-wise 0.797+-0.063 chi2 49.6 | no end 0.796 | at the floor 0.796 | standard 0.631+-0.047 chi2 48.4 | standard 1 0.953 chi2 30.8 | law + capped pattern + baryon 2-halo 0.834 chi2 48.5 | law, Giodini stars 0.843
+    fgas1|stars0.25|r200c  0.1-0.3 0.286  0.3-1 0.712  1-3 0.817  all 0.738
+    fgas1|stars0.5|r200c   0.1-0.3 0.307  0.3-1 0.736  1-3 0.841  all 0.757
+    fgas1|stars2|r200c     0.1-0.3 0.417  0.3-1 0.870  1-3 0.973  all 0.872
+    fgas1|stars1|r500      0.1-0.3 0.348  0.3-1 0.792  1-3 0.673  all 0.645
+    fgas1|stars1|3r500     0.1-0.3 0.346  0.3-1 0.726  1-3 1.142  all 0.988
+    the mass beyond the law's field, (M_data - M_law)/M_b at 0.1, 0.3, 1 r500 (0.066, 0.198, 0.660 Mpc): +7.20, +6.66, +3.23 [fit mass range: +6.86 to +7.58, +6.13 to +7.26, +2.59 to +3.96]; f_gas half: +9.38, +11.28, +7.53; f_gas twice: +5.60, +4.23, +1.34; Giodini stars: +6.13, +5.49, +2.49; M_data, M_law, M_b at r500: 1.01e+14, 6.55e+13, 1.09e+13 Msun
+    slope of the ESD at 1-3 Mpc: data -1.07+-0.37; law continuous -1.05, point-wise -1.05, no end -1.05; law + capped pattern + baryon 2-halo -0.97; baryons alone, Newtonian -2.00; standard -1.43 (one-halo and point mass alone -1.57)
+  L6: 128 groups, mean z 0.313; refitted log M200m 14.537 (+0.073/-0.087; stage 3 14.523), M500c 1.77e+14 Msun (1e13-1e14: no), r500c 0.783 Mpc; log <M200m> 14.108
+    own baryons: <LumB> 1.382e+12 h^-2 Lsun, <L_BCG> 6.329e+10 h^-2 Lsun (median BCG share 0.19), stars 6.09e+12 Msun, BCG 2.79e+11 Msun; f_gas 0.092; binding radius 10.8 Mpc (at the floor 15.9)
+    0.1-0.3 law continuous 0.534+-0.196 [0.446,0.586] chi2     4.4/3 | point-wise 0.534+-0.196 chi2 4.4 | no end 0.534 | at the floor 0.534 | standard 0.689+-0.258 chi2 3.7 | standard 1 1.097 chi2 3.0 | law + capped pattern + baryon 2-halo 0.536 chi2 4.4 | law, Giodini stars 0.525
+    0.3-1   law continuous 0.639+-0.098 [0.503,0.716] chi2     8.3/4 | point-wise 0.639+-0.098 chi2 8.3 | no end 0.639 | at the floor 0.639 | standard 0.534+-0.080 chi2 10.2 | standard 1 1.081 chi2 1.9 | law + capped pattern + baryon 2-halo 0.649 chi2 8.1 | law, Giodini stars 0.630
+    1-3     law continuous 0.781+-0.104 [0.604,0.880] chi2     8.1/3 | point-wise 0.782+-0.104 chi2 8.0 | no end 0.781 | at the floor 0.781 | standard 0.391+-0.055 chi2 29.2 | standard 1 0.968 chi2 8.9 | law + capped pattern + baryon 2-halo 0.812 chi2 6.6 | law, Giodini stars 0.772
+    all     law continuous 0.752+-0.087 [0.585,0.845] chi2    20.9/12 | point-wise 0.752+-0.087 chi2 20.9 | no end 0.752 | at the floor 0.752 | standard 0.530+-0.064 chi2 38.9 | standard 1 1.087 chi2 20.5 | law + capped pattern + baryon 2-halo 0.777 chi2 19.4 | law, Giodini stars 0.743
+    fgas1|stars0.25|r200c  0.1-0.3 0.418  0.3-1 0.556  1-3 0.703  all 0.670
+    fgas1|stars0.5|r200c   0.1-0.3 0.459  0.3-1 0.584  1-3 0.730  all 0.698
+    fgas1|stars2|r200c     0.1-0.3 0.658  0.3-1 0.728  1-3 0.862  all 0.839
+    fgas1|stars1|r500      0.1-0.3 0.535  0.3-1 0.676  1-3 0.588  all 0.642
+    fgas1|stars1|3r500     0.1-0.3 0.533  0.3-1 0.621  1-3 0.863  all 0.812
+    the mass beyond the law's field, (M_data - M_law)/M_b at 0.1, 0.3, 1 r500 (0.078, 0.235, 0.783 Mpc): +6.66, +5.61, +2.87 [fit mass range: +6.09 to +7.16, +4.81 to +6.32, +1.91 to +3.76]; f_gas half: +8.90, +9.32, +6.25; f_gas twice: +5.67, +4.31, +1.82; Giodini stars: +6.90, +5.83, +3.01; M_data, M_law, M_b at r500: 1.78e+14, 1.13e+14, 2.25e+13 Msun
+    slope of the ESD at 1-3 Mpc: data -0.13+-0.43; law continuous -1.07, point-wise -1.07, no end -1.07; law + capped pattern + baryon 2-halo -1.00; baryons alone, Newtonian -2.00; standard -1.46 (one-halo and point mass alone -1.61)
+  M1: 353 groups, mean z 0.120; refitted log M200m 12.992 (+0.148/-0.182; stage 3 12.989), M500c 5.27e+12 Msun (1e13-1e14: no), r500c 0.261 Mpc; log <M200m> 13.209
+    own baryons: <LumB> 7.688e+10 h^-2 Lsun, <L_BCG> 2.070e+10 h^-2 Lsun (median BCG share 0.39), stars 3.39e+11 Msun, BCG 9.12e+10 Msun; f_gas 0.053; binding radius 5.1 Mpc (at the floor 6.1)
+    0.1-0.3 law continuous 0.876+-0.311 [0.793,0.991] chi2     6.2/3 | point-wise 0.876+-0.311 chi2 6.2 | no end 0.876 | at the floor 0.876 | standard 0.909+-0.322 chi2 6.2 | standard 1 1.031 chi2 6.2 | law + capped pattern + baryon 2-halo 0.878 chi2 6.2 | law, Giodini stars 1.036
+    0.3-1   law continuous 1.397+-0.395 [1.205,1.648] chi2     2.2/4 | point-wise 1.398+-0.395 chi2 2.3 | no end 1.397 | at the floor 1.397 | standard 1.080+-0.305 chi2 0.3 | standard 1 1.063 chi2 0.6 | law + capped pattern + baryon 2-halo 1.412 chi2 2.4 | law, Giodini stars 1.607
+    1-3     law continuous 2.054+-1.250 [1.799,2.404] chi2     4.4/3 | point-wise 2.066+-1.256 chi2 4.5 | no end 2.054 | at the floor 2.054 | standard 1.138+-0.751 chi2 1.8 | standard 1 0.805 chi2 1.9 | law + capped pattern + baryon 2-halo 2.179 chi2 5.2 | law, Giodini stars 2.325
+    all     law continuous 1.309+-0.296 [1.140,1.537] chi2    10.9/12 | point-wise 1.313+-0.297 chi2 11.0 | no end 1.309 | at the floor 1.309 | standard 0.976+-0.214 chi2 7.8 | standard 1 1.004 chi2 8.7 | law + capped pattern + baryon 2-halo 1.351 chi2 11.7 | law, Giodini stars 1.499
+    fgas1|stars0.25|r200c  0.1-0.3 0.615  0.3-1 1.097  1-3 1.679  all 1.045
+    fgas1|stars0.5|r200c   0.1-0.3 0.711  0.3-1 1.205  1-3 1.816  all 1.138
+    fgas1|stars2|r200c     0.1-0.3 1.084  0.3-1 1.580  1-3 2.276  all 1.480
+    fgas1|stars1|r500      0.1-0.3 0.905  0.3-1 1.213  1-3 1.729  all 1.149
+    fgas1|stars1|3r500     0.1-0.3 0.869  0.3-1 1.571  1-3 2.817  all 1.606
+    the mass beyond the law's field, (M_data - M_law)/M_b at 0.1, 0.3, 1 r500 (0.026, 0.078, 0.261 Mpc): +2.71, +2.82, -0.79 [fit mass range: +2.24 to +3.14, +1.42 to +4.14, -2.96 to +1.43]; f_gas half: +2.87, +3.64, +0.53; f_gas twice: +2.50, +1.93, -1.79; Giodini stars: +2.11, +1.48, -1.79; M_data, M_law, M_b at r500: 5.46e+12, 5.95e+12, 6.16e+11 Msun
+    slope of the ESD at 1-3 Mpc: data -1.55+-2.80; law continuous -0.94, point-wise -0.93, no end -0.94; law + capped pattern + baryon 2-halo -0.84; baryons alone, Newtonian -2.00; standard -1.48 (one-halo and point mass alone -1.92)
+  M2: 677 groups, mean z 0.145; refitted log M200m 13.398 (+0.072/-0.078; stage 3 13.398), M500c 1.32e+13 Msun (1e13-1e14: yes), r500c 0.351 Mpc; log <M200m> 13.588
+    own baryons: <LumB> 1.187e+11 h^-2 Lsun, <L_BCG> 2.613e+10 h^-2 Lsun (median BCG share 0.36), stars 5.23e+11 Msun, BCG 1.15e+11 Msun; f_gas 0.061; binding radius 6.7 Mpc (at the floor 7.9)
+    0.1-0.3 law continuous 0.593+-0.096 [0.519,0.713] chi2     7.7/3 | point-wise 0.593+-0.096 chi2 7.7 | no end 0.593 | at the floor 0.593 | standard 0.801+-0.129 chi2 2.6 | standard 1 0.891 chi2 1.7 | law + capped pattern + baryon 2-halo 0.594 chi2 7.6 | law, Giodini stars 0.724
+    0.3-1   law continuous 1.147+-0.197 [0.940,1.459] chi2     1.4/4 | point-wise 1.147+-0.197 chi2 1.4 | no end 1.147 | at the floor 1.147 | standard 1.152+-0.200 chi2 2.2 | standard 1 1.194 chi2 3.3 | law + capped pattern + baryon 2-halo 1.158 chi2 1.6 | law, Giodini stars 1.368
+    1-3     law continuous 1.372+-0.313 [1.125,1.740] chi2     3.7/3 | point-wise 1.378+-0.315 chi2 3.8 | no end 1.372 | at the floor 1.372 | standard 0.966+-0.222 chi2 1.3 | standard 1 0.719 chi2 2.7 | law + capped pattern + baryon 2-halo 1.461 chi2 5.1 | law, Giodini stars 1.611
+    all     law continuous 1.023+-0.118 [0.842,1.299] chi2    15.0/12 | point-wise 1.025+-0.118 chi2 15.0 | no end 1.023 | at the floor 1.023 | standard 0.990+-0.111 chi2 10.8 | standard 1 1.010 chi2 12.8 | law + capped pattern + baryon 2-halo 1.054 chi2 15.8 | law, Giodini stars 1.214
+    fgas1|stars0.25|r200c  0.1-0.3 0.444  0.3-1 0.971  1-3 1.189  all 0.876
+    fgas1|stars0.5|r200c   0.1-0.3 0.498  0.3-1 1.032  1-3 1.253  all 0.925
+    fgas1|stars2|r200c     0.1-0.3 0.753  0.3-1 1.350  1-3 1.586  all 1.202
+    fgas1|stars1|r500      0.1-0.3 0.600  0.3-1 1.016  1-3 1.097  all 0.883
+    fgas1|stars1|3r500     0.1-0.3 0.590  0.3-1 1.180  1-3 1.966  all 1.302
+    the mass beyond the law's field, (M_data - M_law)/M_b at 0.1, 0.3, 1 r500 (0.035, 0.105, 0.351 Mpc): +4.04, +5.00, +1.23 [fit mass range: +3.71 to +4.35, +4.17 to +5.81, +0.09 to +2.40]; f_gas half: +4.46, +7.03, +3.97; f_gas twice: +3.40, +2.92, -0.71; Giodini stars: +2.95, +2.74, -0.41; M_data, M_law, M_b at r500: 1.34e+13, 1.18e+13, 1.33e+12 Msun
+    slope of the ESD at 1-3 Mpc: data -1.12+-0.64; law continuous -1.00, point-wise -0.99, no end -1.00; law + capped pattern + baryon 2-halo -0.91; baryons alone, Newtonian -2.00; standard -1.50 (one-halo and point mass alone -1.75)
+  M3: 796 groups, mean z 0.179; refitted log M200m 13.715 (+0.045/-0.065; stage 3 13.706), M500c 2.71e+13 Msun (1e13-1e14: yes), r500c 0.441 Mpc; log <M200m> 13.825
+    own baryons: <LumB> 1.912e+11 h^-2 Lsun, <L_BCG> 3.385e+10 h^-2 Lsun (median BCG share 0.32), stars 8.43e+11 Msun, BCG 1.49e+11 Msun; f_gas 0.068; binding radius 8.3 Mpc (at the floor 10.2)
+    0.1-0.3 law continuous 0.900+-0.210 [0.777,1.082] chi2     3.0/3 | point-wise 0.900+-0.210 chi2 3.0 | no end 0.900 | at the floor 0.900 | standard 1.355+-0.318 chi2 5.3 | standard 1 1.538 chi2 8.2 | law + capped pattern + baryon 2-halo 0.902 chi2 3.0 | law, Giodini stars 1.057
+    0.3-1   law continuous 1.053+-0.134 [0.833,1.351] chi2     2.0/4 | point-wise 1.053+-0.134 chi2 2.0 | no end 1.053 | at the floor 1.053 | standard 1.096+-0.139 chi2 2.4 | standard 1 1.242 chi2 5.9 | law + capped pattern + baryon 2-halo 1.065 chi2 2.1 | law, Giodini stars 1.209
+    1-3     law continuous 1.265+-0.161 [1.004,1.614] chi2     4.4/3 | point-wise 1.270+-0.161 chi2 4.6 | no end 1.265 | at the floor 1.265 | standard 0.959+-0.122 chi2 0.8 | standard 1 0.858 chi2 3.1 | law + capped pattern + baryon 2-halo 1.347 chi2 7.6 | law, Giodini stars 1.436
+    all     law continuous 1.163+-0.097 [0.927,1.483] chi2    15.5/12 | point-wise 1.166+-0.097 chi2 15.7 | no end 1.163 | at the floor 1.163 | standard 1.032+-0.085 chi2 9.4 | standard 1 1.070 chi2 15.9 | law + capped pattern + baryon 2-halo 1.222 chi2 19.7 | law, Giodini stars 1.322
+    fgas1|stars0.25|r200c  0.1-0.3 0.686  0.3-1 0.930  1-3 1.132  all 1.034
+    fgas1|stars0.5|r200c   0.1-0.3 0.763  0.3-1 0.972  1-3 1.178  all 1.078
+    fgas1|stars2|r200c     0.1-0.3 1.132  0.3-1 1.202  1-3 1.426  all 1.322
+    fgas1|stars1|r500      0.1-0.3 0.905  0.3-1 0.946  1-3 0.990  all 0.935
+    fgas1|stars1|3r500     0.1-0.3 0.898  0.3-1 0.991  1-3 1.832  all 1.571
+    the mass beyond the law's field, (M_data - M_law)/M_b at 0.1, 0.3, 1 r500 (0.044, 0.132, 0.441 Mpc): +5.20, +6.09, +2.28 [fit mass range: +4.86 to +5.45, +5.34 to +6.63, +1.32 to +3.00]; f_gas half: +6.01, +9.19, +5.86; f_gas twice: +4.18, +3.50, +0.08; Giodini stars: +3.94, +3.88, +0.78; M_data, M_law, M_b at r500: 2.74e+13, 2.13e+13, 2.70e+12 Msun
+    slope of the ESD at 1-3 Mpc: data -1.08+-0.52; law continuous -1.02, point-wise -1.01, no end -1.02; law + capped pattern + baryon 2-halo -0.94; baryons alone, Newtonian -2.00; standard -1.49 (one-halo and point mass alone -1.68)
+  M4: 524 groups, mean z 0.225; refitted log M200m 14.021 (+0.039/-0.041; stage 3 14.015), M500c 5.46e+13 Msun (1e13-1e14: yes), r500c 0.547 Mpc; log <M200m> 14.122
+    own baryons: <LumB> 3.814e+11 h^-2 Lsun, <L_BCG> 4.315e+10 h^-2 Lsun (median BCG share 0.28), stars 1.68e+12 Msun, BCG 1.90e+11 Msun; f_gas 0.077; binding radius 8.4 Mpc (at the floor 13.1)
+    0.1-0.3 law continuous 0.493+-0.079 [0.417,0.580] chi2    10.4/3 | point-wise 0.493+-0.079 chi2 10.4 | no end 0.493 | at the floor 0.493 | standard 0.824+-0.132 chi2 1.7 | standard 1 0.902 chi2 0.8 | law + capped pattern + baryon 2-halo 0.494 chi2 10.4 | law, Giodini stars 0.542
+    0.3-1   law continuous 0.846+-0.097 [0.662,1.043] chi2     8.1/4 | point-wise 0.846+-0.097 chi2 8.1 | no end 0.846 | at the floor 0.846 | standard 0.995+-0.110 chi2 0.9 | standard 1 1.097 chi2 1.6 | law + capped pattern + baryon 2-halo 0.858 chi2 8.0 | law, Giodini stars 0.913
+    1-3     law continuous 1.051+-0.107 [0.823,1.289] chi2     3.7/3 | point-wise 1.054+-0.108 chi2 3.8 | no end 1.050 | at the floor 1.050 | standard 1.006+-0.102 chi2 2.3 | standard 1 0.978 chi2 1.5 | law + capped pattern + baryon 2-halo 1.106 chi2 5.0 | law, Giodini stars 1.127
+    all     law continuous 0.910+-0.066 [0.716,1.116] chi2    25.8/12 | point-wise 0.912+-0.066 chi2 25.9 | no end 0.910 | at the floor 0.910 | standard 0.975+-0.068 chi2 9.4 | standard 1 0.997 chi2 7.2 | law + capped pattern + baryon 2-halo 0.951 chi2 26.9 | law, Giodini stars 0.980
+    fgas1|stars0.25|r200c  0.1-0.3 0.386  0.3-1 0.755  1-3 0.946  all 0.814
+    fgas1|stars0.5|r200c   0.1-0.3 0.424  0.3-1 0.786  1-3 0.982  all 0.846
+    fgas1|stars2|r200c     0.1-0.3 0.612  0.3-1 0.958  1-3 1.178  all 1.029
+    fgas1|stars1|r500      0.1-0.3 0.495  0.3-1 0.760  1-3 0.809  all 0.760
+    fgas1|stars1|3r500     0.1-0.3 0.492  0.3-1 0.763  1-3 1.444  all 1.209
+    the mass beyond the law's field, (M_data - M_law)/M_b at 0.1, 0.3, 1 r500 (0.055, 0.164, 0.547 Mpc): +6.04, +6.19, +2.66 [fit mass range: +5.79 to +6.28, +5.74 to +6.64, +2.10 to +3.23]; f_gas half: +7.34, +9.79, +6.32; f_gas twice: +4.84, +3.88, +0.79; Giodini stars: +5.06, +4.85, +1.80; M_data, M_law, M_b at r500: 5.50e+13, 3.94e+13, 5.86e+12 Msun
+    slope of the ESD at 1-3 Mpc: data -1.59+-0.39; law continuous -1.03, point-wise -1.02, no end -1.03; law + capped pattern + baryon 2-halo -0.96; baryons alone, Newtonian -2.00; standard -1.41 (one-halo and point mass alone -1.53)
+  M5: 239 groups, mean z 0.267; refitted log M200m 14.327 (+0.032/-0.048; stage 3 14.318), M500c 1.10e+14 Msun (1e13-1e14: no), r500c 0.679 Mpc; log <M200m> 14.130
+    own baryons: <LumB> 7.946e+11 h^-2 Lsun, <L_BCG> 5.497e+10 h^-2 Lsun (median BCG share 0.24), stars 3.50e+12 Msun, BCG 2.42e+11 Msun; f_gas 0.086; binding radius 9.8 Mpc (at the floor 16.8)
+    0.1-0.3 law continuous 0.292+-0.040 [0.245,0.330] chi2    33.8/3 | point-wise 0.292+-0.040 chi2 33.8 | no end 0.292 | at the floor 0.292 | standard 0.424+-0.058 chi2 25.2 | standard 1 0.574 chi2 16.9 | law + capped pattern + baryon 2-halo 0.292 chi2 33.7 | law, Giodini stars 0.300
+    0.3-1   law continuous 0.734+-0.084 [0.575,0.858] chi2    18.2/4 | point-wise 0.734+-0.084 chi2 18.2 | no end 0.734 | at the floor 0.734 | standard 0.699+-0.077 chi2 13.4 | standard 1 1.107 chi2 8.1 | law + capped pattern + baryon 2-halo 0.745 chi2 18.0 | law, Giodini stars 0.752
+    1-3     law continuous 0.880+-0.085 [0.683,1.031] chi2     8.4/3 | point-wise 0.880+-0.085 chi2 8.4 | no end 0.880 | at the floor 0.880 | standard 0.598+-0.060 chi2 28.7 | standard 1 1.016 chi2 14.4 | law + capped pattern + baryon 2-halo 0.916 chi2 6.7 | law, Giodini stars 0.899
+    all     law continuous 0.814+-0.057 [0.634,0.953] chi2    51.7/12 | point-wise 0.814+-0.057 chi2 51.7 | no end 0.814 | at the floor 0.814 | standard 0.615+-0.042 chi2 59.4 | standard 1 0.992 chi2 35.5 | law + capped pattern + baryon 2-halo 0.847 chi2 49.9 | law, Giodini stars 0.832
+    fgas1|stars0.25|r200c  0.1-0.3 0.228  0.3-1 0.647  1-3 0.794  all 0.733
+    fgas1|stars0.5|r200c   0.1-0.3 0.251  0.3-1 0.676  1-3 0.824  all 0.760
+    fgas1|stars2|r200c     0.1-0.3 0.363  0.3-1 0.839  1-3 0.985  all 0.915
+    fgas1|stars1|r500      0.1-0.3 0.292  0.3-1 0.715  1-3 0.669  all 0.652
+    fgas1|stars1|3r500     0.1-0.3 0.291  0.3-1 0.692  1-3 1.039  all 0.963
+    the mass beyond the law's field, (M_data - M_law)/M_b at 0.1, 0.3, 1 r500 (0.068, 0.204, 0.679 Mpc): +6.57, +5.95, +2.84 [fit mass range: +6.26 to +6.79, +5.47 to +6.29, +2.25 to +3.26]; f_gas half: +8.45, +9.75, +6.41; f_gas twice: +5.39, +4.17, +1.41; Giodini stars: +6.19, +5.54, +2.58; M_data, M_law, M_b at r500: 1.10e+14, 7.36e+13, 1.29e+13 Msun
+    slope of the ESD at 1-3 Mpc: data -0.03+-0.39; law continuous -1.05, point-wise -1.05, no end -1.05; law + capped pattern + baryon 2-halo -0.98; baryons alone, Newtonian -2.00; standard -1.43 (one-halo and point mass alone -1.56)
+
+5. The results in numbers: the 6 bins with the fitted M500c in 1e13 to 1e14 Msun (L2, L3, L4, M2, M3, M4)
+  0.1-0.3 law, held beyond the binding radius: median 0.576, bins 0.491 to 0.900, over f_gas 0.5-2 0.414 to 1.082; summed chi2 37.3 for 18 points
+  0.1-0.3 law, ended at the binding radius   : median 0.576, bins 0.491 to 0.900, over f_gas 0.5-2 0.414 to 1.082; summed chi2 37.3 for 18 points
+  0.1-0.3 standard        : median 0.858, bins 0.801 to 1.355; summed chi2 12.9 for 18 points
+  0.3-1   law, held beyond the binding radius: median 0.912, bins 0.790 to 1.147, over f_gas 0.5-2 0.620 to 1.459; summed chi2 18.0 for 24 points
+  0.3-1   law, ended at the binding radius   : median 0.912, bins 0.791 to 1.147, over f_gas 0.5-2 0.620 to 1.459; summed chi2 18.0 for 24 points
+  0.3-1   standard        : median 1.019, bins 0.995 to 1.152; summed chi2 9.6 for 24 points
+  1-3     law, held beyond the binding radius: median 1.209, bins 0.947 to 1.372, over f_gas 0.5-2 0.750 to 1.741; summed chi2 17.8 for 18 points
+  1-3     law, ended at the binding radius   : median 1.213, bins 0.949 to 1.378, over f_gas 0.5-2 0.754 to 1.747; summed chi2 18.2 for 18 points
+  1-3     standard        : median 0.986, bins 0.859 to 1.105; summed chi2 8.1 for 18 points
+  the mass beyond the law's field over the baryons at 0.1, 0.3, 1 r500: median +5.20, +6.14, +2.39; bins +4.04 to +6.04; +5.00 to +6.41; +1.23 to +2.82
+  the baryons' Newtonian excess surface density over the measured, summed over the radii at 0.1 to 1 and 1 to 3 Mpc: median 0.124 and 0.068; bins 0.107 to 0.167 and 0.053 to 0.087
+  the mass beyond the baryons over the baryons, (M_data - M_b)/M_b at 0.1, 0.3, 1 r500: median 7.58, 10.05, 9.09; bins 6.38 to 8.37; 9.43 to 10.69; 8.38 to 9.77
+  slope at 1-3 Mpc: data, weighted mean -1.30 +- 0.21; law continuous median -1.02, point-wise -1.01; standard median -1.49; chi2 of the data slopes against the law (continuous) 2.5, against the standard 2.0, for 6 bins

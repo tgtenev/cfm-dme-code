@@ -1,0 +1,200 @@
+MOND ON THE ISOLATED LENSES, THE GROUPS, THE CLUSTERS AND THE WEB, COMPUTED AS THE SCRIPTS COMPUTE THE LAW
+==============================================================================================================
+data folder: data
+MOND: the simple interpolation function at a_MOND = 1.2e-10 m/s^2, the external field through the QUMOND monopole
+(law_common.qumond_monopole). Every comparison mirrors the script that computes the law, named in its section.
+
+0. THE MOND FUNCTIONS AND THEIR CHECKS
+--------------------------------------------------------------------------------------------------------------
+MOND: nu(y) = 1/2 + sqrt(1/4 + 1/y), the simple function mu(x) = x/(1 + x), at a_MOND = 1.2e-10 m/s^2.
+  the monopole with nu passed as an argument, given the boost law, against law_common.qumond_monopole: largest relative difference 0.0e+00 over g_N = 1e-15 to 1e-8 m/s^2
+  the inverse of the simple relation: largest relative error 4.4e-16
+  the deep and Newtonian limits: g/sqrt(g_N a0) at g_N = 1e-16 m/s^2 is 1.00046; g/g_N at g_N = 1e-7 m/s^2 is 1.00120
+  the ambient field at isolated lenses (Paper II §3.1, z = 0.25): the baryons alone, Newtonian 0.0016 a_MOND, boosted
+  to 0.04 a_MOND by MOND's simple function at a_MOND (lenses/structure_field.py, 0.0402 a_MOND; law_common.E_AS_WRITTEN).
+  MOND has no matter beyond the baryons, so that boosted field is
+  MOND's own ambient field, and it is used here: e = 0.04 a_MOND, Newtonian equivalent 0.00154 a_MOND.
+  From the rounded Newtonian 0.0016 a_MOND the simple function gives 0.0408 a_MOND and the boost law 0.0384 a_MOND.
+  MOND's ambient field is 1.67 times the ceiling of 0.024 a_MOND for flatness to 300 kpc and 3.64 times the 0.011 a_MOND ceiling for flatness to 1 Mpc
+
+1. THE SEVEN CHANDRA CLUSTERS
+--------------------------------------------------------------------------------------------------------------
+The inputs of chandra_clusters.py: Vikhlinin et al. (2006) gas models and temperature profile, the Giodini stars;
+model over the hydrostatic field, g/g_HSE, at x = r/r500, median of the seven clusters.
+  x = r/r500                                              0.05    0.10    0.20    0.30    0.50    0.75    1.00
+  chandra_clusters-figdata.json, mond_simple             0.324   0.253   0.264   0.309   0.406   0.480   0.587
+  chandra_clusters.py's formula, recomputed              0.324   0.253   0.264   0.309   0.406   0.480   0.587
+  this script, algebraic MOND                            0.324   0.253   0.264   0.309   0.406   0.480   0.587
+  this script, the monopole with no external field       0.324   0.253   0.264   0.309   0.406   0.480   0.587
+  MOND with the external field 0.040 a_MOND              0.324   0.253   0.264   0.309   0.406   0.480   0.587
+  the boost law on every baryon, no dark mass            0.302   0.236   0.247   0.289   0.380   0.450   0.550
+  largest difference from chandra_clusters-figdata.json over the seven radii: 0.0e+00. MOND gives 0.25, 0.31 and 0.59 of the hydrostatic field at 0.1, 0.3 and 1 r500.
+  Per cluster, MOND at 0.1, 0.3 and 1 r500: A133 0.309, 0.336, 0.622; A383 0.266, 0.323, 0.684; A478 0.242, 0.281, 0.581; A907 0.253, 0.309, 0.642; A1413 0.258, 0.292, 0.570; A1795 0.241, 0.334, 0.554; A2029 0.208, 0.297, 0.587
+
+2. THE KiDS-1000 ISOLATED LENSES (Brouwer et al. 2021) AND THE GAMA ISOLATED LENSES
+--------------------------------------------------------------------------------------------------------------
+2a. The excess surface density of the four stellar-mass bins of Figure 3 (log M_gal = 10.14, 10.57, 10.78, 10.96 in solar masses), 60 radii from 0.03 to 3 Mpc, the full
+    covariance; lenses at z = 0.2 with the halo model of law_common for the neighbours' baryons (the two-halo term
+    b2h). Columns as galaxies.py: chi2 of all 60 points, chi2 of the 28 inside 0.3 Mpc, and the amplitude
+    alpha = data/model beyond 0.3 Mpc (32 points, its own covariance block), with model/data = 1/alpha beside it.
+  model                                                     chi2 (60)   chi2 < 0.3 Mpc (28)   alpha data/model     model/data
+  the law, no ambient field                                    227.1         78.8           1.434 +/- 0.047     0.697 +/- 0.023
+  the law as written                                           468.6         86.1           1.243 +/- 0.049     0.805 +/- 0.032
+  standard model                                               453.7        124.3           1.206 +/- 0.046     0.829 +/- 0.032
+  MOND, no external field                                      195.6         69.3           1.351 +/- 0.044     0.740 +/- 0.024
+  MOND, no external field, neighbours boosted                 1311.1         70.5           0.450 +/- 0.020     2.220 +/- 0.099
+  MOND, its own external field, neighbours boosted             439.1         74.0           1.106 +/- 0.044     0.904 +/- 0.036
+  MOND, external field, galaxy alone                           643.6         75.7           2.684 +/- 0.102     0.373 +/- 0.014
+  MOND, external field 0.024 (flat to 300 kpc)                 579.6         67.6           0.690 +/- 0.028     1.449 +/- 0.059
+  MOND, external field 0.011 (flat to 1 Mpc)                  1244.6         70.4           0.462 +/- 0.020     2.164 +/- 0.095
+  MOND, external field 0.0100 (a drive on the whole field)    1265.3         70.4           0.458 +/- 0.020     2.181 +/- 0.096
+
+2b. Each bin on its own beyond 0.3 Mpc: model over data (1/alpha) with its
+    error and the chi2 of the bin's 8 points, with the bin's own covariance block.
+  model                                                       log M_gal 10.14           log M_gal 10.57           log M_gal 10.78           log M_gal 10.96         
+  the law, no ambient field                                   0.876 +/- 0.096 (  14.4)  0.680 +/- 0.046 (  46.9)  0.646 +/- 0.035 (  54.2)  0.714 +/- 0.035 (  45.3)
+  the law as written                                          1.540 +/- 0.228 (  64.8)  0.864 +/- 0.078 ( 120.6)  0.653 +/- 0.040 ( 117.5)  0.728 +/- 0.039 ( 113.1)
+  standard model                                              0.539 +/- 0.069 (  49.2)  0.361 +/- 0.026 ( 127.0)  0.468 +/- 0.026 ( 129.9)  1.020 +/- 0.053 (  57.9)
+  MOND, no external field                                     0.930 +/- 0.102 (  13.6)  0.722 +/- 0.049 (  41.5)  0.686 +/- 0.037 (  45.1)  0.758 +/- 0.037 (  35.6)
+  MOND, no external field, neighbours boosted                 4.447 +/- 0.643 ( 617.6)  2.500 +/- 0.245 ( 369.8)  1.705 +/- 0.112 ( 236.7)  1.679 +/- 0.098 ( 271.7)
+  MOND, its own external field, neighbours boosted            1.732 +/- 0.257 (  75.9)  0.971 +/- 0.088 ( 118.5)  0.734 +/- 0.045 ( 104.3)  0.818 +/- 0.044 (  99.4)
+  MOND, external field, galaxy alone                          0.241 +/- 0.034 (  75.5)  0.244 +/- 0.017 ( 155.2)  0.321 +/- 0.020 ( 212.6)  0.435 +/- 0.024 ( 214.5)
+  MOND, external field 0.024 (flat to 300 kpc)                2.817 +/- 0.417 ( 201.8)  1.582 +/- 0.145 ( 160.9)  1.178 +/- 0.073 ( 103.0)  1.268 +/- 0.070 ( 127.9)
+  MOND, external field 0.011 (flat to 1 Mpc)                  4.328 +/- 0.628 ( 575.6)  2.435 +/- 0.237 ( 351.0)  1.673 +/- 0.109 ( 225.4)  1.657 +/- 0.096 ( 262.2)
+  MOND, external field 0.0100 (a drive on the whole field)    4.366 +/- 0.633 ( 588.7)  2.456 +/- 0.240 ( 356.8)  1.683 +/- 0.110 ( 229.0)  1.664 +/- 0.097 ( 265.1)
+
+2c. The radial-acceleration relations of the isolated lenses (Brouwer et al. 2021, Figure 4), 15 bins in g_bar each.
+    g_obs = 4 G Delta Sigma, the release's conversion, read as rar_relations.py reads it (the
+    release's bias column, 1 + K, is not divided out there and is not here; it would raise the data by 1 to 2 percent).
+    Data over model in the three bands of log g_bar (m/s^2) of rar_relations.py, [-15, -13), [-13, -12) and [-12, -11),
+    weighted by the diagonal errors. "Algebraic" is the relation itself with no projection; the other rows project
+    a lens of 10^10.6 solar masses at z = 0.2 (rar_relations.M_REF) through the same conversion. The last columns are
+    data over model in the band 0.3 to 2 Mpc and the chi2 of the 15 points in the release's covariance.
+  GAMA (Fig-4-C1_RAR-GAMA-isolated_Nobins.txt): bands of log g_bar; band 0.3 to 2 Mpc; chi2 (15) without and with the bias divided out
+    the algebraic law, no projection                                       1.06+-0.18  1.60+-0.24  0.96+-0.27   1.01+-0.20      19.2     19.5
+    algebraic MOND, no projection                                          1.00+-0.17  1.51+-0.23  0.91+-0.25   0.95+-0.19      18.0     18.2
+    the law as written                                                     1.25+-0.23  1.63+-0.24  0.94+-0.26   1.49+-0.30      24.4     24.8
+    the law, no ambient field                                              1.06+-0.18  1.59+-0.24  0.94+-0.26   1.00+-0.20      19.1     19.4
+    standard model                                                         2.16+-0.35  1.60+-0.24  0.98+-0.27   2.30+-0.46      27.4     28.0
+    MOND, no external field                                                1.00+-0.17  1.50+-0.23  0.89+-0.25   0.95+-0.19      17.9     18.2
+    MOND, no external field, neighbours boosted                            0.44+-0.09  1.50+-0.23  0.89+-0.25   0.54+-0.12      68.4     66.5
+    MOND, its own external field, neighbours boosted                       1.11+-0.20  1.51+-0.23  0.88+-0.25   1.32+-0.27      22.4     22.7
+    MOND, external field, galaxy alone                                     2.66+-0.45  1.52+-0.23  0.88+-0.25   2.83+-0.61      31.5     32.0
+    MOND, external field 0.024 (flat to 300 kpc)                           0.69+-0.13  1.48+-0.22  0.89+-0.25   0.82+-0.17      29.8     29.5
+    MOND, external field 0.011 (flat to 1 Mpc)                             0.45+-0.09  1.50+-0.23  0.89+-0.25   0.56+-0.12      64.9     63.2
+    MOND, external field 0.0100 (a drive on the whole field)               0.45+-0.09  1.50+-0.23  0.89+-0.25   0.55+-0.12      65.9     64.2
+  KiDS (Fig-4-5-C1_RAR-KiDS-isolated_Nobins.txt): bands of log g_bar; band 0.3 to 2 Mpc; chi2 (15) without and with the bias divided out
+    the algebraic law, no projection                                       1.42+-0.04  1.36+-0.06  1.04+-0.06   1.46+-0.05     142.1    151.5
+    algebraic MOND, no projection                                          1.33+-0.04  1.28+-0.05  0.98+-0.06   1.38+-0.05     108.0    115.9
+    the law as written                                                     1.69+-0.06  1.35+-0.06  1.01+-0.06   2.12+-0.08     345.4    354.1
+    the law, no ambient field                                              1.41+-0.04  1.35+-0.06  1.02+-0.06   1.46+-0.05     140.1    149.2
+    standard model                                                         2.68+-0.09  1.36+-0.06  1.05+-0.06   3.23+-0.11     452.4    462.0
+    MOND, no external field                                                1.33+-0.04  1.27+-0.05  0.96+-0.06   1.38+-0.05     106.9    114.6
+    MOND, no external field, neighbours boosted                            0.62+-0.02  1.28+-0.05  0.96+-0.06   0.79+-0.03     549.8    533.3
+    MOND, its own external field, neighbours boosted                       1.51+-0.05  1.27+-0.05  0.95+-0.06   1.89+-0.07     288.7    296.2
+    MOND, external field, galaxy alone                                     3.10+-0.11  1.27+-0.05  0.95+-0.06   3.95+-0.15     573.4    580.4
+    MOND, external field 0.024 (flat to 300 kpc)                           0.94+-0.03  1.26+-0.05  0.96+-0.06   1.17+-0.04     215.1    216.1
+    MOND, external field 0.011 (flat to 1 Mpc)                             0.64+-0.02  1.28+-0.05  0.96+-0.06   0.81+-0.03     514.4    499.4
+    MOND, external field 0.0100 (a drive on the whole field)               0.63+-0.02  1.28+-0.05  0.96+-0.06   0.80+-0.03     525.3    509.9
+
+3. THE GAMA GROUPS STACKED IN THE KiDS-1000 SHEAR (group_stack.py, the bins matched to Viola et al.)
+--------------------------------------------------------------------------------------------------------------
+Each bin's baryons as group_stack.py builds them (groups_common.baryons at the refitted single-mass halo: the
+bin's own stars and BCG at 2 Msun/Lsun, the hot gas of Lovisari et al. 2015 at the fitted M500c, truncated at
+r200c), boosted by MOND and projected with law_common.esd_from_mass. Model over data from the amplitude fit with the
+jackknife covariance (Hartlap-corrected) in each band, +- its error, and the chi2 of the model as computed for the
+band's radial bins (group_stack.band_stats). The gas fraction is scanned from half to twice the relation.
+  validation: the law with no end, recomputed here, against the bands of group_stack.py with no end: largest difference in model/data 0.0e+00
+
+  bin  M500c (1e13 Msun)  z      in range | 0.1-0.3 Mpc                 | 0.3-1 Mpc                   | 1-3 Mpc                    
+  law (group_stack.py, held beyond the binding radius)
+   L1     0.76           0.117  no      | 0.78 +- 0.14 (  2.5/3)      | 1.25 +- 0.21 (  2.5/4)      | 1.54 +- 0.42 (  4.0/3)     
+   L2     2.21           0.178  yes     | 0.71 +- 0.13 (  2.6/3)      | 0.98 +- 0.16 (  1.4/4)      | 1.33 +- 0.25 (  3.1/3)     
+   L3     2.87           0.215  yes     | 0.56 +- 0.14 (  4.8/3)      | 0.82 +- 0.13 (  1.8/4)      | 0.95 +- 0.17 (  0.8/3)     
+   L4     4.85           0.250  yes     | 0.49 +- 0.09 (  8.7/3)      | 0.79 +- 0.10 (  3.3/4)      | 1.15 +- 0.19 (  2.0/3)     
+   L5    10.03           0.263  no      | 0.35 +- 0.05 ( 24.2/3)      | 0.78 +- 0.11 ( 18.9/4)      | 0.89 +- 0.09 (  2.7/3)     
+   L6    17.74           0.313  no      | 0.53 +- 0.20 (  4.4/3)      | 0.64 +- 0.10 (  8.3/4)      | 0.78 +- 0.10 (  8.1/3)     
+   M1     0.53           0.120  no      | 0.88 +- 0.31 (  6.2/3)      | 1.40 +- 0.40 (  2.2/4)      | 2.05 +- 1.25 (  4.4/3)     
+   M2     1.32           0.145  yes     | 0.59 +- 0.10 (  7.7/3)      | 1.15 +- 0.20 (  1.4/4)      | 1.37 +- 0.31 (  3.7/3)     
+   M3     2.71           0.179  yes     | 0.90 +- 0.21 (  3.0/3)      | 1.05 +- 0.13 (  2.0/4)      | 1.27 +- 0.16 (  4.4/3)     
+   M4     5.46           0.225  yes     | 0.49 +- 0.08 ( 10.4/3)      | 0.85 +- 0.10 (  8.1/4)      | 1.05 +- 0.11 (  3.7/3)     
+   M5    10.96           0.267  no      | 0.29 +- 0.04 ( 33.8/3)      | 0.73 +- 0.08 ( 18.2/4)      | 0.88 +- 0.09 (  8.4/3)     
+  MOND, no external field
+   L1     0.76           0.117  no      | 0.83 +- 0.15 (  1.9/3)      | 1.33 +- 0.23 (  4.1/4)      | 1.60 +- 0.44 (  4.9/3)     
+   L2     2.21           0.178  yes     | 0.76 +- 0.14 (  1.9/3)      | 1.04 +- 0.17 (  1.5/4)      | 1.40 +- 0.26 (  4.7/3)     
+   L3     2.87           0.215  yes     | 0.60 +- 0.15 (  4.3/3)      | 0.87 +- 0.14 (  1.2/4)      | 1.00 +- 0.18 (  0.8/3)     
+   L4     4.85           0.250  yes     | 0.52 +- 0.09 (  7.7/3)      | 0.84 +- 0.10 (  2.1/4)      | 1.22 +- 0.21 (  3.0/3)     
+   L5    10.03           0.263  no      | 0.37 +- 0.06 ( 22.9/3)      | 0.83 +- 0.11 ( 17.9/4)      | 0.94 +- 0.09 (  1.7/3)     
+   L6    17.74           0.313  no      | 0.57 +- 0.21 (  4.1/3)      | 0.68 +- 0.10 (  7.1/4)      | 0.83 +- 0.11 (  7.0/3)     
+   M1     0.53           0.120  no      | 0.93 +- 0.33 (  6.1/3)      | 1.48 +- 0.42 (  3.2/4)      | 2.14 +- 1.31 (  4.9/3)     
+   M2     1.32           0.145  yes     | 0.63 +- 0.10 (  6.5/3)      | 1.22 +- 0.21 (  2.3/4)      | 1.45 +- 0.33 (  4.9/3)     
+   M3     2.71           0.179  yes     | 0.96 +- 0.22 (  2.8/3)      | 1.12 +- 0.14 (  2.7/4)      | 1.34 +- 0.17 (  7.2/3)     
+   M4     5.46           0.225  yes     | 0.53 +- 0.08 (  9.2/3)      | 0.90 +- 0.10 (  7.0/4)      | 1.12 +- 0.11 (  4.7/3)     
+   M5    10.96           0.267  no      | 0.31 +- 0.04 ( 32.3/3)      | 0.78 +- 0.09 ( 16.4/4)      | 0.94 +- 0.09 (  7.4/3)     
+  MOND, its own external field (0.040 a_MOND)
+   L1     0.76           0.117  no      | 0.84 +- 0.15 (  1.9/3)      | 1.35 +- 0.23 (  4.5/4)      | 0.98 +- 0.27 (  0.9/3)     
+   L2     2.21           0.178  yes     | 0.76 +- 0.14 (  1.9/3)      | 1.06 +- 0.17 (  1.5/4)      | 1.21 +- 0.23 (  1.6/3)     
+   L3     2.87           0.215  yes     | 0.60 +- 0.15 (  4.3/3)      | 0.88 +- 0.14 (  1.1/4)      | 0.97 +- 0.18 (  0.9/3)     
+   L4     4.85           0.250  yes     | 0.52 +- 0.09 (  7.7/3)      | 0.85 +- 0.10 (  2.0/4)      | 1.25 +- 0.21 (  3.6/3)     
+   L5    10.03           0.263  no      | 0.37 +- 0.06 ( 22.9/3)      | 0.83 +- 0.12 ( 17.9/4)      | 0.96 +- 0.09 (  1.5/3)     
+   L6    17.74           0.313  no      | 0.57 +- 0.21 (  4.1/3)      | 0.68 +- 0.10 (  7.1/4)      | 0.84 +- 0.11 (  6.7/3)     
+   M1     0.53           0.120  no      | 0.94 +- 0.33 (  6.1/3)      | 1.49 +- 0.42 (  3.4/4)      | 1.39 +- 1.02 (  2.5/3)     
+   M2     1.32           0.145  yes     | 0.63 +- 0.10 (  6.5/3)      | 1.25 +- 0.21 (  2.8/4)      | 1.12 +- 0.26 (  2.4/3)     
+   M3     2.71           0.179  yes     | 0.96 +- 0.22 (  2.8/3)      | 1.13 +- 0.14 (  2.9/4)      | 1.20 +- 0.15 (  3.4/3)     
+   M4     5.46           0.225  yes     | 0.53 +- 0.08 (  9.2/3)      | 0.91 +- 0.10 (  7.1/4)      | 1.15 +- 0.12 (  5.8/3)     
+   M5    10.96           0.267  no      | 0.31 +- 0.04 ( 32.3/3)      | 0.78 +- 0.09 ( 16.4/4)      | 0.95 +- 0.09 (  6.6/3)     
+  MOND, external field 0.0100 a_MOND (the ambient field of the law's group test)
+   L1     0.76           0.117  no      | 0.83 +- 0.15 (  1.9/3)      | 1.33 +- 0.23 (  4.1/4)      | 1.64 +- 0.45 (  5.7/3)     
+   L2     2.21           0.178  yes     | 0.76 +- 0.14 (  1.9/3)      | 1.04 +- 0.17 (  1.5/4)      | 1.41 +- 0.27 (  4.9/3)     
+   L3     2.87           0.215  yes     | 0.60 +- 0.15 (  4.3/3)      | 0.87 +- 0.14 (  1.1/4)      | 1.01 +- 0.19 (  0.8/3)     
+   L4     4.85           0.250  yes     | 0.52 +- 0.09 (  7.7/3)      | 0.84 +- 0.10 (  2.1/4)      | 1.23 +- 0.21 (  3.0/3)     
+   L5    10.03           0.263  no      | 0.37 +- 0.06 ( 22.9/3)      | 0.83 +- 0.11 ( 17.9/4)      | 0.94 +- 0.09 (  1.7/3)     
+   L6    17.74           0.313  no      | 0.57 +- 0.21 (  4.1/3)      | 0.68 +- 0.10 (  7.1/4)      | 0.83 +- 0.11 (  7.0/3)     
+   M1     0.53           0.120  no      | 0.93 +- 0.33 (  6.1/3)      | 1.49 +- 0.42 (  3.2/4)      | 2.18 +- 1.33 (  5.2/3)     
+   M2     1.32           0.145  yes     | 0.63 +- 0.10 (  6.5/3)      | 1.22 +- 0.21 (  2.3/4)      | 1.46 +- 0.33 (  5.2/3)     
+   M3     2.71           0.179  yes     | 0.96 +- 0.22 (  2.8/3)      | 1.12 +- 0.14 (  2.7/4)      | 1.35 +- 0.17 (  7.5/3)     
+   M4     5.46           0.225  yes     | 0.53 +- 0.08 (  9.2/3)      | 0.90 +- 0.10 (  7.0/4)      | 1.12 +- 0.11 (  4.7/3)     
+   M5    10.96           0.267  no      | 0.31 +- 0.04 ( 32.3/3)      | 0.78 +- 0.09 ( 16.4/4)      | 0.94 +- 0.09 (  7.4/3)     
+
+  The results over the 6 bins with M500c of 1e13 to 1e14 Msun (L2, L3, L4, M2, M3, M4):
+  the median model over data, the range over the bins, the range over the gas scan, the summed chi2.
+  law (group_stack.py, held beyond the binding radius)               0.58 (0.49 to 0.90; chi2 37.3/18) | 0.91 (0.79 to 1.15; chi2 18.0/24) | 1.21 (0.95 to 1.37; chi2 17.8/18)
+  standard (group_stack.py)                                          0.86 (0.80 to 1.35; chi2 12.9/18) | 1.02 (1.00 to 1.15; chi2 9.6/24) | 0.99 (0.86 to 1.11; chi2 8.1/18)
+  MOND, no external field                                            0.61 (0.52 to 0.96; gas 0.44 to 1.15; chi2 32.4/18) | 0.97 (0.84 to 1.22; gas 0.66 to 1.55; chi2 16.7/24) | 1.28 (1.00 to 1.45; gas 0.79 to 1.85; chi2 25.1/18)
+  MOND, its own external field (0.040 a_MOND)                        0.61 (0.52 to 0.96; gas 0.44 to 1.15; chi2 32.4/18) | 0.98 (0.85 to 1.25; gas 0.67 to 1.57; chi2 17.4/24) | 1.18 (0.97 to 1.25; gas 0.72 to 1.80; chi2 17.6/18)
+  MOND, external field 0.0100 a_MOND (the ambient field of the law's group test) 0.61 (0.52 to 0.96; gas 0.44 to 1.15; chi2 32.4/18) | 0.97 (0.84 to 1.22; gas 0.66 to 1.55; chi2 16.7/24) | 1.29 (1.01 to 1.46; gas 0.80 to 1.85; chi2 26.1/18)
+
+  The logarithmic slope of the ESD at 1 to 3 Mpc, median over the same bins (the data, the law, the standard profile
+  and the baryons alone in group_stack-results.txt, section 5): MOND, no external field -1.03; MOND, its own external field (0.040 a_MOND) -1.50; MOND, external field 0.0100 a_MOND (the ambient field of the law's group test) -1.01
+
+4. THE LENSING OF THE WEB: THE BARYONS' FIELD OF STRUCTURE UNDER AN ALGEBRAIC LAW (structure.py's prescriptions)
+--------------------------------------------------------------------------------------------------------------
+The lensing contrast is f_b nu_b(k, z) delta_m, the baryons tracing the standard field of the Planck 2018 template on
+the Planck 2018 background (Omega_m = 0.3152), with nu_b the boost of the baryons' own Newtonian field: per scale, or
+the rms field smoothed at 2 Mpc acting as an external field with the QUMOND response (the rms field).
+The law is the boost law at the working pair, a0 = 9.76e-11 m/s^2; MOND the simple function at 1.2e-10 m/s^2.
+  the per-scale baryon boost at k = 0.03 /Mpc: law z = 0.5: 26.8, z = 2.0: 18.3; MOND z = 0.5: 28.5, z = 2.0: 19.4
+  the external-field boost (k-independent): law z = 0.0: 22.22, z = 0.5: 17.05, z = 2.0: 11.68; MOND z = 0.0: 23.60, z = 0.5: 18.11, z = 2.0: 12.41
+
+  CMB lensing: the amplitude of the data relative to the model (data = alpha x model), its error, chi2 at alpha = 1;
+  model over data in power = 1/alpha, and in the lensing amplitude (the boost of the contrast) = 1/sqrt(alpha).
+  model           Planck alpha        chi2 (9)    1/alpha  1/sqrt   ACT alpha           chi2 (10)   1/alpha  1/sqrt
+  standard         1.0018 +/- 0.0261         9.0     1.00    1.00    1.0079 +/- 0.0255        13.8     0.99    1.00
+  law, rms field   0.2599 +/- 0.0068     11879.1     3.85    1.96    0.2776 +/- 0.0070     10535.0     3.60    1.90
+  law, per scale   0.0916 +/- 0.0024    140320.7    10.92    3.30    0.1018 +/- 0.0026    121060.4     9.83    3.13
+  MOND, rms field  0.2302 +/- 0.0060     16368.6     4.34    2.08    0.2459 +/- 0.0062     14624.0     4.07    2.02
+  MOND, per scale  0.0812 +/- 0.0022    182486.2    12.32    3.51    0.0902 +/- 0.0023    157915.5    11.08    3.33
+
+  KiDS-1000 cosmic shear, 225 points of xi+ and xi-, survey cuts, intrinsic alignment off: alpha = data/model
+  (the amplitude of xi), chi2 at alpha = 1 and at the best alpha, model over data = 1/alpha.
+  model           alpha       chi2 at 1        chi2 at best   1/alpha
+  standard          0.6804           342.4       274.6       1.47
+  law, rms field    0.0783         42475.9       280.7      12.77
+  law, per scale    0.0046       7003104.2       438.6     219.11
+  MOND, rms field   0.0694         55006.2       280.7      14.40
+  MOND, per scale   0.0041       8891600.3       438.5     246.73
+  the error of alpha, 1/sqrt(v C^-1 v): standard 0.038545327029897 at alpha 0.6804372719584949; the reference of halo_model.py (the pattern at its amplitude and the template's nonlinear excess) 0.03965943115332196 at alpha 0.7013066068843161
+
+  MOND over the law in the lensing power (the ratio of the alphas, law/MOND): CMB Planck rms field: 1.129, per scale: 1.128; ACT rms field: 1.129, per scale: 1.128; shear rms field: 1.128, per scale: 1.126
+
+figure data: mond_lenses_groups_clusters-figdata.json

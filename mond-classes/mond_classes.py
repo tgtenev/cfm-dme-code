@@ -2,7 +2,7 @@ r"""A MOND-type algebraic law against the data of the cluster cores, the groups 
 
 The law is MOND's simple interpolation function at a0 = 1.2e-10 m/s^2 (mond_law.py). The script computes the
 entries of Paper I's Table 1, last column, for the groups and clusters and for the large-scale structure, on
-which the features listed below the table in Paper I's Section 2.4 rest:
+which the features listed below the table in Paper I's §1 rest:
   1. the cores of seven relaxed Chandra clusters (Vikhlinin et al. 2006): the law's field of the gas and the
      stars over the hydrostatic field, a median of 0.25 and 0.31 at 0.1 and 0.3 r500, "short of ... the cores'
      field";
@@ -12,8 +12,8 @@ which the features listed below the table in Paper I's Section 2.4 rest:
      CMB lensing of Planck 2018 and ACT DR6 and the cosmic shear of KiDS-1000. The law's lensing power is 4.1 to
      12.5 times the measured CMB lensing power and 14 to 247 times the measured shear, "above the measured
      lensing".
-Table 1's entry for the galaxies comes from Paper I's own fits, and its entry for the small systems from
-mond_gc.py.
+Table 1's entry for the galaxies cites the per-galaxy fits of Li et al. (2018) and the weak-lensing relation of
+Brouwer et al. (2021); its entry for the small systems comes from mond_gc.py.
 
 Inputs, under the data folder passed as the first argument (default data):
     vikhlinin2006/x/mprof.tex                    the TeX source of Vikhlinin et al. (2006), arXiv:astro-ph/0507092

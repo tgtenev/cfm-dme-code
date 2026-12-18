@@ -1,0 +1,19 @@
+The share of the gas in the cosmic proportion inside the edge that a cost of 4 in chi2 allows to depart (gas_departure_bounds.py)
+from the rows of gas_departures.py; for each satellite share kept: the quadratic root, then the
+linear interpolation in parentheses; "-" where the rise stays below 4 at 0.01
+
+brouwer: the adopted model's chi2 209.8, 150.5, 148.6, 153.5
+   deficit  rise at 0.003 and 0.01: -0.2, +32.0; +0.1, +26.1; +0.0, +24.9; +0.1, +22.7   bound by column none: 0.0049 (0.0039), 0.125: 0.0051 (0.0041), 0.18: 0.0052 (0.0041), 0.25: 0.0053 (0.0042)
+   excess   rise at 0.003 and 0.01: +0.0, +0.6; +0.2, +1.7; +0.1, +1.7; +0.1, +2.0   bound by column none: -, 0.125: -, 0.18: -, 0.25: -
+gama: the adopted model's chi2 19.8, 20.4, 20.5, 20.6
+   deficit  rise at 0.003 and 0.01: +0.0, +0.0; +0.0, +0.1; +0.0, +0.1; +0.1, +0.1   bound by column none: -, 0.125: -, 0.18: -, 0.25: -
+   excess   rise at 0.003 and 0.01: -0.1, -0.1; +0.0, +0.1; +0.0, +0.0; +0.0, +0.1   bound by column none: -, 0.125: -, 0.18: -, 0.25: -
+mistele: the adopted model's chi2 63.6, 67.6, 70.6, 80.0
+   deficit  rise at 0.003 and 0.01: -2.3, -4.1; -3.0, -9.9; -3.0, -10.2; -3.3, -12.3   bound by column none: -, 0.125: -, 0.18: -, 0.25: -
+   excess   rise at 0.003 and 0.01: +3.0, +12.5; +3.7, +14.6; +3.7, +14.5; +3.9, +15.3   bound by column none: 0.0039 (0.0037), 0.125: 0.0032 (0.0032), 0.18: 0.0032 (0.0032), 0.25: 0.0031 (0.0031)
+wide-gama: the adopted model's chi2 21.0, 20.8, 20.8, 20.8
+   deficit  rise at 0.003 and 0.01: +0.0, -0.1; +0.0, +0.0; +0.0, +0.0; +0.0, +0.0   bound by column none: -, 0.125: -, 0.18: -, 0.25: -
+   excess   rise at 0.003 and 0.01: -0.1, -0.3; +0.0, -0.2; +0.0, -0.2; -0.1, -0.3   bound by column none: -, 0.125: -, 0.18: -, 0.25: -
+wide-all: the adopted model's chi2 50.6, 55.8, 60.2, 72.6
+   deficit  rise at 0.003 and 0.01: +0.8, +0.9; +1.0, +1.4; +1.0, +1.5; +1.0, +1.7   bound by column none: -, 0.125: -, 0.18: -, 0.25: -
+   excess   rise at 0.003 and 0.01: +0.2, +2.0; +0.2, +2.4; +0.2, +2.4; +0.2, +2.5   bound by column none: -, 0.125: -, 0.18: -, 0.25: -

@@ -1,7 +1,7 @@
 """The test of the direction of a new layer, with the galaxies' speeds taken relative to the local flow.
 
 RESULTS SUPPORTED
-  Paper II, Sect. 3.1, Table 1 and Appendix A.5: with each galaxy's speed through the fabric taken relative to the
+  Paper I §5.2 and Appendix B.2: with each galaxy's speed through the fabric taken relative to the
   Local Group's flow, the speeds are 160 to 320 km/s (line "flow speed over the wide sample"), and the slope of the
   innermost residuals on the gradient rule's central prediction is -0.05 +- 0.38, 2.8 standard deviations below the
   rule's 1, or 3.2 with 200 km/s for each transverse component (the run with --sigma 200). The nine galaxies boosted by

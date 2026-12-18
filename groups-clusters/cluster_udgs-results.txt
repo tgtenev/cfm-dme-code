@@ -1,0 +1,145 @@
+Ultra-diffuse members of Perseus and Hydra I under the two drives, beside Coma (cluster_udgs.py)
+law: free volume 0.19, scale 9.76e-11 m/s^2; ambient field in the drive 0.0123 of the scale under the whole field and 0.0002 under gathered mass
+
+1. Known answers
+1a. Coma, anchored on the law at the projected distances: chi2 of the isolated prediction 34.0, of the whole field 146.5 (coma_udgs-results.txt: 34.0 and 146.5)
+1b. Perseus: cluster-centric distance from NGC 1275 at 75 Mpc against Gannon et al.'s, and their Wolf mass
+    PUDG-R16: 0.511 Mpc against 0.51;  Wolf mass 4.71e8 against 4.70e8
+    PUDG-R15: 0.756 Mpc against 0.76;  Wolf mass 2.29e8 against 2.25e8
+    PUDG-R24: 0.489 Mpc against 0.49;  Wolf mass 12.05e8 against 11.90e8
+    PUDG-R84: 0.656 Mpc against 0.66;  Wolf mass 6.61e8 against 6.74e8
+    PUDG-S74: 0.783 Mpc against 0.78;  Wolf mass 15.86e8 against 16.00e8
+1c. Hydra I: Buttitta et al.'s dynamical masses of the galaxies without rotation, 4 R_eff,c sigma^2 / G, from the inputs
+    Hydra I-UDG4: 0.36e9 against 0.36e9
+    Hydra I-UDG9: 1.04e9 against 1.04e9
+    Hydra I-UDG11: 0.59e9 against 0.59e9
+1d. The dispersions against the compilation of Gannon et al. (stellar sigma)
+    PUDG-R16: 12 +- 3 against 12 +- 3
+    PUDG-R15: 10 +- 4 against 10 +- 4
+    PUDG-R24: not in the compilation
+    PUDG-R84: 19 +- 3 against 19 +- 3
+    PUDG-S74: 22 +- 2 against 22 +- 2
+    Hydra I-UDG1: 23 +- 6 against 23 +- 6
+    Hydra I-UDG4: 13 +- 6 against 13 +- 6
+    Hydra I-UDG7: 61 +- 9 against 61 +- 9
+    Hydra I-UDG8: not in the compilation
+    Hydra I-UDG9: 21 +- 7 against 21 +- 7
+    Hydra I-UDG11: 20 +- 8 against 20 +- 8
+    Hydra I-UDG12: 38 +- 9 against 38 +- 9
+
+2. The clusters' beta models (HIFLUGCS at h = 0.70): field in units of the law's scale, with the whole field's ambient field
+    Perseus: core radius 45.7 kpc, r200 1.90 Mpc; at r = 0.10, 0.30, 0.50, 0.80, 1.00, 1.90 Mpc: mass 0.33, 1.18, 1.99, 3.20, 4.01, 7.63 e14; field 4.74, 1.87, 1.14, 0.71, 0.57, 0.30
+    Hydra I: core radius 67.1 kpc, r200 1.39 Mpc; at r = 0.10, 0.30, 0.50, 0.80, 1.00, 1.39 Mpc: mass 0.15, 0.62, 1.06, 1.71, 2.14, 2.99 e14; field 2.12, 0.98, 0.60, 0.38, 0.31, 0.22
+
+3. Each galaxy at its projected distance. M in 1e8, R the 3D half-mass radius, e the cluster's field (law's scale),
+   sigma_iso the law's isolated dispersion, r_w and r_g the whole field's and the gathered drive's dispersion over it, and
+   each prediction's pull (data - prediction) / error
+   Perseus
+     PUDG-R16        d 0.511 Mpc  M  5.75  R  4.68 kpc  sigma   12 +-  3  e 1.11  sigma_iso  26.7  r_w 0.35  r_g 1.00  pull whole +0.9  gathered -4.9
+     PUDG-R15        d 0.756 Mpc  M  2.59  R  3.28 kpc  sigma   10 +-  4  e 0.76  sigma_iso  21.9  r_w 0.49  r_g 1.00  pull whole -0.2  gathered -3.0
+     PUDG-R24        d 0.489 Mpc  M  3.91  R  4.31 kpc  sigma   20 +-  5  e 1.16  sigma_iso  24.2  r_w 0.28  r_g 0.99  pull whole +2.6  gathered -0.8
+     PUDG-R84        d 0.656 Mpc  M  2.20  R  2.62 kpc  sigma   19 +-  3  e 0.87  sigma_iso  21.1  r_w 0.51  r_g 1.00  pull whole +2.8  gathered -0.7
+     PUDG-S74        d 0.783 Mpc  M  7.85  R  4.69 kpc  sigma   22 +-  2  e 0.73  sigma_iso  29.0  r_w 0.55  r_g 1.00  pull whole +3.0  gathered -3.5
+   Hydra I
+     Hydra I-UDG1    d 0.398 Mpc  M  1.73  R  2.01 kpc  sigma   23 +-  6  e 0.75  sigma_iso  19.9  r_w 0.58  r_g 1.00  pull whole +1.9  gathered +0.5
+     Hydra I-UDG4    d 0.290 Mpc  M  9.07  R  2.99 kpc  sigma   13 +-  6  e 1.01  sigma_iso  30.8  r_w 0.64  r_g 1.00  pull whole -1.1  gathered -3.0
+     Hydra I-UDG7    d 0.125 Mpc  M  0.49  R  1.90 kpc  sigma   61 +-  9  e 1.91  sigma_iso  14.3  r_w 0.36  r_g 0.97  pull whole +6.2  gathered +5.2  (sigma may be overestimated)
+     Hydra I-UDG8    d 0.319 Mpc  M  0.71  R  1.42 kpc  sigma   24 +-  4  e 0.92  sigma_iso  15.9  r_w 0.51  r_g 1.00  pull whole +4.0  gathered +2.0
+     Hydra I-UDG9    d 0.149 Mpc  M  2.62  R  3.41 kpc  sigma   21 +-  7  e 1.71  sigma_iso  21.9  r_w 0.35  r_g 0.95  pull whole +1.9  gathered +0.0
+     Hydra I-UDG11   d 0.333 Mpc  M  1.41  R  2.11 kpc  sigma   20 +-  8  e 0.89  sigma_iso  18.9  r_w 0.49  r_g 1.00  pull whole +1.4  gathered +0.1
+     Hydra I-UDG12   d 0.350 Mpc  M  1.25  R  1.83 kpc  sigma   38 +-  9  e 0.85  sigma_iso  18.3  r_w 0.53  r_g 1.00  pull whole +3.1  gathered +2.2  (sigma may be overestimated)
+
+4. Chi-squared of each drive against the data at the projected distances (positive difference favors gathered mass)
+   sample                                 floor  chi2 gathered  chi2 whole  whole - gathered
+   Coma, eleven (Freundlich et al.)          0%           32.6       146.5             113.9
+   Coma, eleven (Freundlich et al.)         10%           22.4       100.1              77.7
+   Coma, eleven (Freundlich et al.)         20%           12.8        60.2              47.4
+   Perseus, five                             0%           45.9        24.5             -21.3
+   Perseus, five                            10%           35.1        16.3             -18.9
+   Perseus, five                            20%           24.1         9.2             -14.9
+   Perseus without R24, four                 0%           45.2        17.6             -27.6
+   Perseus without R24, four                10%           34.6        10.3             -24.3
+   Perseus without R24, four                20%           23.7         5.0             -18.7
+   Hydra I, five unflagged                   0%           13.2        26.0              12.9
+   Hydra I, five unflagged                  10%           11.7        21.0               9.3
+   Hydra I, five unflagged                  20%            9.3        13.9               4.6
+   Hydra I, seven with the two flagged       0%           45.3        74.4              29.1
+   Hydra I, seven with the two flagged      10%           34.5        55.7              21.3
+   Hydra I, seven with the two flagged      20%           21.7        33.2              11.5
+
+4b. The same with V_rms in place of sigma for the rotating galaxies that have it (Hydra I-UDG1 and UDG8)
+   sample                                 floor  chi2 gathered  chi2 whole  whole - gathered
+   Coma, eleven (Freundlich et al.)          0%           32.6       146.5             113.9
+   Coma, eleven (Freundlich et al.)         10%           22.4       100.1              77.7
+   Coma, eleven (Freundlich et al.)         20%           12.8        60.2              47.4
+   Perseus, five                             0%           45.9        24.5             -21.3
+   Perseus, five                            10%           35.1        16.3             -18.9
+   Perseus, five                            20%           24.1         9.2             -14.9
+   Perseus without R24, four                 0%           45.2        17.6             -27.6
+   Perseus without R24, four                10%           34.6        10.3             -24.3
+   Perseus without R24, four                20%           23.7         5.0             -18.7
+   Hydra I, five unflagged                   0%           17.3        37.2              19.8
+   Hydra I, five unflagged                  10%           14.0        25.6              11.6
+   Hydra I, five unflagged                  20%           10.5        15.1               4.6
+   Hydra I, seven with the two flagged       0%           49.5        85.5              36.1
+   Hydra I, seven with the two flagged      10%           36.8        60.4              23.6
+   Hydra I, seven with the two flagged      20%           22.9        34.4              11.5
+
+5. Deprojected: each galaxy's offset along the line of sight from the Einasto profile of the members (van der Burg et al.
+   2016, concentration 1.83, index 0.92) scaled to each cluster's r200; 100,000 joint draws; the median chi2
+   Perseus, isothermal tail, all: 0%: gathered 46.3, whole 15.7, difference -30.5 (-35.6 to -25.5);  10%: gathered 35.5, whole 10.7, difference -24.7 (-28.0 to -21.3);  20%: gathered 24.4, whole 6.2, difference -18.1 (-20.1 to -16.0)
+      median ratios under the whole field: 0.47, 0.54, 0.42, 0.56, 0.60;  under gathered mass: 1.00, 1.00, 1.00, 1.00, 1.00
+   Perseus, mass held beyond r200, all: 0%: gathered 46.3, whole 15.9, difference -30.3 (-35.4 to -25.2);  10%: gathered 35.5, whole 10.8, difference -24.6 (-27.9 to -21.1);  20%: gathered 24.4, whole 6.3, difference -18.1 (-20.1 to -15.8)
+      median ratios under the whole field: 0.47, 0.54, 0.42, 0.56, 0.60;  under gathered mass: 1.00, 1.00, 1.00, 1.00, 1.00
+   Hydra I, isothermal tail, all: 0%: gathered 44.9, whole 69.4, difference 24.4 (19.2 to 29.1);  10%: gathered 34.2, whole 51.9, difference 17.7 (13.6 to 21.4);  20%: gathered 21.6, whole 31.0, difference 9.5 (6.8 to 12.2)
+   Hydra I, isothermal tail, unflagged: 0%: gathered 13.2, whole 22.8, difference 9.7 (5.4 to 13.3);  10%: gathered 11.7, whole 18.6, difference 6.9 (3.5 to 10.1);  20%: gathered 9.3, whole 12.6, difference 3.3 (1.0 to 5.8)
+      median ratios under the whole field: 0.65, 0.73, 0.35, 0.59, 0.37, 0.57, 0.61;  under gathered mass: 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00
+   Hydra I, mass held beyond r200, all: 0%: gathered 44.9, whole 69.4, difference 24.4 (19.1 to 29.1);  10%: gathered 34.2, whole 51.9, difference 17.6 (13.5 to 21.5);  20%: gathered 21.6, whole 31.0, difference 9.4 (6.8 to 12.2)
+   Hydra I, mass held beyond r200, unflagged: 0%: gathered 13.2, whole 22.8, difference 9.7 (5.4 to 13.3);  10%: gathered 11.7, whole 18.6, difference 6.9 (3.5 to 10.1);  20%: gathered 9.3, whole 12.6, difference 3.3 (1.0 to 5.9)
+      median ratios under the whole field: 0.65, 0.73, 0.35, 0.59, 0.37, 0.57, 0.61;  under gathered mass: 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00
+
+6. One common factor k on each cluster's masses, fitted for each drive at the projected distances, no floor and 10%:
+   the best k and the chi2 there; the factor is the mass-to-light ratio each drive needs relative to the published one
+   Coma, eleven (Freundlich et al.)      0%: gathered k 3.75 chi2 10.5; whole k 11.49 chi2 16.7; difference 6.2;  10%: gathered k 3.75 chi2 8.2; whole k 12.12 chi2 11.7; difference 3.5
+   Perseus, five                         0%: gathered k 0.25 chi2 9.4; whole k 1.88 chi2 7.0; difference -2.5;  10%: gathered k 0.21 chi2 7.4; whole k 1.78 chi2 5.8; difference -1.6
+   Perseus without R24, four             0%: gathered k 0.23 chi2 8.9; whole k 1.78 chi2 4.3; difference -4.6;  10%: gathered k 0.20 chi2 6.7; whole k 1.69 chi2 3.4; difference -3.3
+   Hydra I, five unflagged               0%: gathered k 0.76 chi2 12.7; whole k 2.20 chi2 21.1; difference 8.3;  10%: gathered k 0.65 chi2 10.9; whole k 1.88 chi2 17.9; difference 7.0
+   Hydra I, seven with the two flagged   0%: gathered k 1.36 chi2 44.6; whole k 3.96 chi2 63.9; difference 19.3;  10%: gathered k 1.16 chi2 34.4; whole k 3.56 chi2 49.8; difference 15.5
+
+7. Summary at the projected distances, the published masses: whole field minus gathered mass, chi2
+   floor  0%: Coma +113.9, Perseus -21.3, Hydra I +12.9;  sum +105.5
+   floor 10%: Coma +77.7, Perseus -18.9, Hydra I +9.3;  sum +68.1
+   floor 20%: Coma +47.4, Perseus -14.9, Hydra I +4.6;  sum +37.1
+   with one fitted mass factor per cluster and drive, no floor / 10%:
+   floor  0%: Coma +6.2 (k 3.75 / 11.49), Perseus -2.5 (k 0.25 / 1.88), Hydra I +8.3 (k 0.76 / 2.20);  sum +12.0
+   floor 10%: Coma +3.5 (k 3.75 / 12.12), Perseus -1.6 (k 0.21 / 1.78), Hydra I +7.0 (k 0.65 / 1.88);  sum +9.0
+   with one factor for all three clusters together, fitted for each drive, no floor / 10%:
+   Coma, Perseus and Hydra I: 0%: gathered k 0.61 chi2 82.3; whole k 2.87 chi2 122.4; difference +40.1;  10%: gathered k 0.55 chi2 60.9; whole k 2.87 chi2 91.1; difference +30.3
+   Perseus and Hydra I alone: 0%: gathered k 0.34 chi2 26.2; whole k 1.88 chi2 28.2; difference +2.0;  10%: gathered k 0.32 chi2 21.8; whole k 1.88 chi2 23.8; difference +1.9
+
+8. One V-band mass-to-light ratio for every galaxy, from the compilation's absolute magnitudes M_V and its radii and axis
+   ratios, fitted for each drive across the three clusters. Coma: the four of Freundlich et al.'s eleven that the
+   compilation holds, at their projected distances; Perseus: the four in the compilation; Hydra I: the four unflagged
+   in the compilation (UDG8 is not in it). Sersic index 1 where the source gives none.
+   Coma     DF 44                  d 1.809 Mpc  L_V  2.58e8  R  5.20 kpc  sigma  33 +- 3  M/L_V of the compilation's stellar mass 1.16
+   Coma     DFX1                   d 1.457 Mpc  L_V  1.79e8  R  3.67 kpc  sigma  30 +- 7  M/L_V of the compilation's stellar mass 1.90
+   Coma     J130026.26+272735.2    d 0.941 Mpc  L_V  2.75e8  R  4.92 kpc  sigma  19 +- 5  M/L_V of the compilation's stellar mass 0.57
+   Coma     Yagi275                d 0.475 Mpc  L_V  1.13e8  R  2.70 kpc  sigma  23 +- 6  M/L_V of the compilation's stellar mass 0.83
+   Perseus  PUDG_R16               d 0.511 Mpc  L_V  1.96e8  R  4.68 kpc  sigma  12 +- 3  M/L_V of the compilation's stellar mass 2.94
+   Perseus  PUDG_R15               d 0.756 Mpc  L_V  1.56e8  R  3.28 kpc  sigma  10 +- 4  M/L_V of the compilation's stellar mass 1.66
+   Perseus  PUDG_R84               d 0.656 Mpc  L_V  1.24e8  R  2.62 kpc  sigma  19 +- 3  M/L_V of the compilation's stellar mass 1.78
+   Perseus  PUDG_S74               d 0.783 Mpc  L_V  3.37e8  R  4.69 kpc  sigma  22 +- 2  M/L_V of the compilation's stellar mass 2.33
+   Hydra I  Hydra-I UDG 1          d 0.398 Mpc  L_V  1.21e8  R  2.04 kpc  sigma  23 +- 6  M/L_V of the compilation's stellar mass 1.43
+   Hydra I  Hydra-I UDG 4          d 0.290 Mpc  L_V  1.21e8  R  3.04 kpc  sigma  13 +- 6  M/L_V of the compilation's stellar mass 7.50
+   Hydra I  Hydra-I UDG 9          d 0.149 Mpc  L_V  0.75e8  R  3.38 kpc  sigma  21 +- 7  M/L_V of the compilation's stellar mass 3.49
+   Hydra I  Hydra-I UDG 11         d 0.333 Mpc  L_V  0.60e8  R  2.12 kpc  sigma  20 +- 8  M/L_V of the compilation's stellar mass 2.34
+   the compilation's stellar masses imply M/L_V of 0.57 to 7.50, median 1.84
+   floor  0%: gathered M/L_V 1.07, chi2 33.8 (Coma 16.5, Perseus 13.8, Hydra I 3.5);  whole M/L_V 5.02, chi2 26.7 (Coma 14.9, Perseus 7.5, Hydra I 4.4);  difference -7.1
+   floor 10%: gathered M/L_V 1.02, chi2 23.9 (Coma 9.1, Perseus 11.3, Hydra I 3.5);  whole M/L_V 4.80, chi2 18.5 (Coma 8.9, Perseus 5.5, Hydra I 4.1);  difference -5.4
+   floor 20%: gathered M/L_V 0.66, chi2 15.4 (Coma 6.2, Perseus 5.1, Hydra I 4.2);  whole M/L_V 4.60, chi2 12.2 (Coma 4.8, Perseus 4.0, Hydra I 3.3);  difference -3.3
+   at M/L_V = 1.52, floor 0%: gathered 37.7, whole 115.5, difference +77.8 (by cluster, whole minus gathered: Coma +53.6; Perseus +15.5; Hydra I +8.7)
+   at M/L_V = 1.52, floor 10%: gathered 28.1, whole 69.9, difference +41.7 (by cluster, whole minus gathered: Coma +30.3; Perseus +3.6; Hydra I +7.9)
+   at M/L_V = 1.99, floor 0%: gathered 46.6, whole 86.9, difference +40.3 (by cluster, whole minus gathered: Coma +44.5; Perseus -10.7; Hydra I +6.5)
+   at M/L_V = 1.99, floor 10%: gathered 35.3, whole 52.6, difference +17.3 (by cluster, whole minus gathered: Coma +24.5; Perseus -13.1; Hydra I +5.9)
+   at M/L_V = 2.96, floor 0%: gathered 71.6, whole 50.2, difference -21.5 (by cluster, whole minus gathered: Coma +29.0; Perseus -53.4; Hydra I +2.9)
+   at M/L_V = 2.96, floor 10%: gathered 53.8, whole 30.8, difference -23.0 (by cluster, whole minus gathered: Coma +14.8; Perseus -40.3; Hydra I +2.5)

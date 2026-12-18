@@ -1,0 +1,170 @@
+The ultra-diffuse galaxies of the Coma cluster under the drive on the whole field, galaxy by galaxy and deprojected (coma_udgs.py)
+law: free volume 0.19, scale 9.76e-11 m/s^2; ambient field 0.0100 of 1.2e-10 m/s^2 in the drive on the whole field; fields below in units of the law's scale
+Coma: isothermal beta model, beta 0.71, kT 8.6 keV, mu 0.61, core radius 276 kpc (Freundlich et al. 2022 section 4.1, from Sanders 2003); R200 2.94 Mpc; ultra-diffuse galaxies on the Einasto profile of van der Burg et al. (2016), concentration 1.83, index 0.92
+three standard deviations: Delta chi2 = 9 between the two predictions; 28.5 for the whole field's own chi2 on eleven degrees of freedom
+
+1. Known answers
+1a. The whole-field column of members.py, part 5: a galaxy of M solar masses, half within R, at 0.5 / 1 r500
+    of the seven relaxed Chandra clusters, the median over the clusters; the dispersion over the isolated one (edge in kpc),
+    against the stored results
+    M = 10^8.0, R = 2 kpc: 0.410 / 0.570 (edge 4.0 / 7.3 kpc);  stored 0.41 / 0.57 (edge 4 / 7 kpc)
+    M = 10^8.0, R = 4 kpc: 0.195 / 0.360 (edge 4.0 / 7.3 kpc);  stored 0.20 / 0.36 (edge 4 / 7 kpc)
+    M = 10^8.0, R = 6 kpc: 0.294 / 0.131 (edge 4.0 / 7.3 kpc);  stored 0.29 / 0.13 (edge 4 / 7 kpc)
+    M = 10^8.5, R = 2 kpc: 0.589 / 0.744 (edge 5.8 / 10.7 kpc);  stored 0.59 / 0.74 (edge 6 / 11 kpc)
+    M = 10^8.5, R = 4 kpc: 0.302 / 0.526 (edge 5.8 / 10.7 kpc);  stored 0.30 / 0.53 (edge 6 / 11 kpc)
+    M = 10^8.5, R = 6 kpc: 0.219 / 0.386 (edge 5.8 / 10.7 kpc);  stored 0.22 / 0.39 (edge 6 / 11 kpc)
+    M = 10^9.0, R = 2 kpc: 0.771 / 0.901 (edge 8.6 / 15.8 kpc);  stored 0.77 / 0.90 (edge 9 / 16 kpc)
+    M = 10^9.0, R = 4 kpc: 0.520 / 0.703 (edge 8.6 / 15.8 kpc);  stored 0.52 / 0.70 (edge 9 / 16 kpc)
+    M = 10^9.0, R = 6 kpc: 0.314 / 0.568 (edge 8.6 / 15.8 kpc);  stored 0.31 / 0.57 (edge 9 / 16 kpc)
+    the typical member, 10^8.5 solar masses with half within 4 kpc: 0.30 to 0.53 of the isolated dispersion (Paper II §5.2: 0.30 to 0.53)
+1b. The rubric, every galaxy at the typical ratio with an error of a quarter of its dispersion, Delta = 11 [(1 - r) / 0.25]^2: 38.9 at r = 0.53 and 39.5 at the unrounded 0.526 (about 39); 85.8 at r = 0.30
+1c. Freundlich et al.'s mean deprojected distances from the Einasto profile, computed / their Table 1, column 3
+    1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000
+1d. Freundlich et al.'s Table 2 from the inputs of Table 1: log g_bar and log g_obs at 4/3 Re, computed against the table
+    the largest difference over the 22 values: 0.015 dex (the inputs are given to two figures)
+    the sum over the eleven of (sigma / error)^2: 265.9; the rubric takes 11 / 0.25^2 = 176
+
+2. Coma's whole field and the bridge from the seven clusters
+    r (Mpc):                              0.20    0.50    1.00    1.50    2.00    2.94    4.00    5.00   10.00   20.00
+    hydrostatic mass (1e14 solar m.):     0.46    2.56    6.21    9.70   13.13   19.49   26.62   33.34   66.83  133.73
+    field, isothermal tail:              1.644   1.464   0.888   0.616   0.469   0.322   0.238   0.191   0.096   0.049
+    field, mass held beyond R200:        1.644   1.464   0.888   0.616   0.469   0.322   0.174   0.112   0.030   0.014
+    stretch at the isothermal field:      1.57    1.66    2.14    2.68    3.24    4.30    5.50    6.63   12.26   23.06
+    r500 of the model at the Planck 2018 critical density at z = 0.0231: 1.55 Mpc, with 10.05e14 solar masses; the field at 0.5 / 1 r500: 1.093 / 0.597 (the seven clusters' medians: 1.173 / 0.580)
+    the typical member at 0.5 / 1 r500 of Coma's model: 0.38 / 0.53 (edge 7 / 12 kpc), against 0.30 / 0.53 in the seven clusters
+
+3. Each galaxy at its projected distance, the whole field (face value). M in 1e8 solar masses, R the 3D half-mass radius,
+   e the field in the drive, r_t the tidal radius, M_g the gathered mass within R over M/2, r the dispersion over the isolated
+   one, sigma_law the law's isolated prediction by the Wolf estimator, and the galaxy's term of Delta chi2 with no floor
+   galaxy                 d Mpc     M  R kpc  sigma km/s      e r_t kpc   M_g      r sigma_law   term
+   DF44                   1.809  3.90   6.23     33 +-  3  0.516   14.45  0.84  0.453      24.0   36.2
+   DFX1                   1.457  2.47   4.78     30 +-  7  0.633   10.35  0.80  0.423      21.4    6.1
+   J125848.94+281037.1    0.524  0.50   1.99     18 +- 13  1.427    3.04  0.44  0.298      14.4    0.9
+   J125904.06+281422.4    0.535  0.64   1.85     25 +-  7  1.410    3.32  0.66  0.366      15.3    5.1
+   J125904.20+281507.7    0.553  0.65   2.14     17 +- 10  1.383    3.40  0.50  0.317      15.4    1.3
+   J125929.89+274303.0    0.475  1.37   3.88     21 +-  7  1.503    4.07  0.00  0.265      18.4    4.9
+   J125937.23+274815.2    0.317  0.58   2.42     22 +-  8  1.714    2.75  0.00  0.299      14.9    3.7
+   J130005.40+275333.0    0.188  0.60   2.39     37 +-  6  1.609    2.93  0.00  0.416      15.0   13.0
+   J130026.26+272735.2    0.941  1.33   4.92     19 +-  5  0.935    6.00  0.00  0.168      18.2   10.0
+   J130028.34+274820.5    0.398  0.56   2.81     23 +-  7  1.621    2.85  0.00  0.287      14.7    5.5
+   J130038.63+272835.3    0.937  0.61   2.53     27 +-  5  0.938    4.62  0.67  0.343      15.1   12.6
+   Delta chi2 of the whole field over the isolated prediction, with the isolated prediction at the data:
+     at the projected distances: floor 0:   99.4 (10.0 sd; 8.2 sd on 11);  10%:   69.1 (8.3 sd; 6.4 sd on 11);  20%:   42.8 (6.5 sd; 4.4 sd on 11)
+     at Freundlich et al.'s mean distances: floor 0:   83.0 (9.1 sd; 7.3 sd on 11);  10%:   57.6 (7.6 sd; 5.6 sd on 11);  20%:   35.2 (5.9 sd; 3.7 sd on 11)
+     at the projected distances, no edge and no cluster mass within R: floor 0:   87.9 (9.4 sd; 7.5 sd on 11);  10%:   60.5 (7.8 sd; 5.8 sd on 11);  20%:   36.8 (6.1 sd; 3.8 sd on 11)
+   the median ratio at the projected distances 0.32, range 0.17 to 0.45; at the mean distances 0.42, range 0.31 to 0.51
+   from the rubric to the face value: r = 0.53 for every galaxy with errors of a quarter of each dispersion gives 38.9; with the published errors 58.7; r = 0.30 with the published errors 130.3; each galaxy's own r at its projected distance 99.4
+   cross-check with the law's isolated prediction (Wolf estimator): chi2 of the isolated prediction 34.0, of the whole field 146.5, difference 112.5; with 10% / 20% floors the difference is 76.6 / 46.8
+   the law's isolated prediction over the measured dispersion: 0.73, 0.71, 0.80, 0.61, 0.90, 0.88, 0.68, 0.41, 0.96, 0.64, 0.56
+
+4. Deprojected: each galaxy's offset along the line of sight drawn from the member distribution, 200,000 joint draws
+4a. Per galaxy, the primary case: the 3D distance and the ratio, median and 16th to 84th percentiles; the share of draws
+    with no gathered mass left within R (r_t below 1.26 R) and with r below 1/sqrt(2)
+    galaxy                 d Mpc        3D distance, Mpc               ratio r  no M_g  r<0.71
+    DF44                   1.809      2.06 (1.83 to 2.86)    0.483 (0.46 to 0.56)    0.00    0.99
+    DFX1                   1.457      1.72 (1.48 to 2.53)    0.459 (0.43 to 0.55)    0.00    0.99
+    J125848.94+281037.1    0.524      0.84 (0.56 to 1.73)    0.373 (0.31 to 0.50)    0.00    0.99
+    J125904.06+281422.4    0.535      0.86 (0.57 to 1.74)    0.429 (0.37 to 0.55)    0.00    0.98
+    J125904.20+281507.7    0.553      0.87 (0.58 to 1.75)    0.390 (0.33 to 0.51)    0.00    0.99
+    J125929.89+274303.0    0.475      0.81 (0.51 to 1.69)    0.265 (0.22 to 0.44)    0.40    1.00
+    J125937.23+274815.2    0.317      0.68 (0.36 to 1.58)    0.297 (0.24 to 0.45)    0.32    1.00
+    J130005.40+275333.0    0.188      0.59 (0.24 to 1.50)    0.354 (0.26 to 0.44)    0.39    1.00
+    J130026.26+272735.2    0.941      1.22 (0.97 to 2.06)    0.264 (0.17 to 0.41)    0.20    1.00
+    J130028.34+274820.5    0.398      0.74 (0.43 to 1.64)    0.278 (0.21 to 0.41)    0.43    1.00
+    J130038.63+272835.3    0.937      1.22 (0.96 to 2.06)    0.394 (0.35 to 0.49)    0.00    1.00
+    over all galaxies and draws: median ratio 0.39, 16th to 84th percentiles 0.26 to 0.50, 97.5th 0.63; share of draws above 0.8: 0.001
+    the Einasto draws beyond R200: 0.054 of all; the NFW draws: 0.121; beyond 10 Mpc: 0.0000 and 0.0144
+4b. Delta chi2 of the whole field over the isolated prediction over the draws: median (16th to 84th percentiles; 2.5th to
+    97.5th), the share of draws below 9 and below the eleven-degree threshold; floors added in quadrature
+    Einasto members, isothermal tail, with the edge (primary)
+      floor  0%:   88.3 (78.4 to 96.1; 66.9 to 102.2);  below 9: 0.0000;  below 28.5: 0.0000;  median as sd 9.4 (one), 7.6 (eleven)
+      floor 10%:   61.2 (55.2 to 66.5; 48.8 to 71.0);  below 9: 0.0000;  below 28.5: 0.0000;  median as sd 7.8 (one), 5.8 (eleven)
+      floor 20%:   37.6 (34.1 to 40.8; 30.6 to 43.5);  below 9: 0.0000;  below 28.5: 0.0058;  median as sd 6.1 (one), 3.9 (eleven)
+    Einasto members, mass held beyond R200, with the edge
+      floor  0%:   88.1 (77.2 to 96.0; 61.2 to 102.1);  below 9: 0.0000;  below 28.5: 0.0000;  median as sd 9.4 (one), 7.6 (eleven)
+      floor 10%:   61.0 (54.4 to 66.5; 46.8 to 71.0);  below 9: 0.0000;  below 28.5: 0.0000;  median as sd 7.8 (one), 5.8 (eleven)
+      floor 20%:   37.4 (33.8 to 40.7; 29.9 to 43.5);  below 9: 0.0000;  below 28.5: 0.0115;  median as sd 6.1 (one), 3.9 (eleven)
+    NFW members of the same scale, isothermal tail, with the edge
+      floor  0%:   83.2 (67.4 to 93.5; 52.8 to 100.8);  below 9: 0.0000;  below 28.5: 0.0000;  median as sd 9.1 (one), 7.3 (eleven)
+      floor 10%:   58.0 (49.9 to 64.7; 41.5 to 70.1);  below 9: 0.0000;  below 28.5: 0.0002;  median as sd 7.6 (one), 5.6 (eleven)
+      floor 20%:   36.0 (31.6 to 39.8; 27.1 to 43.1);  below 9: 0.0000;  below 28.5: 0.0475;  median as sd 6.0 (one), 3.8 (eleven)
+    NFW members of the same scale, mass held beyond R200, with the edge
+      floor  0%:   82.4 (62.3 to 93.2; 48.0 to 100.7);  below 9: 0.0000;  below 28.5: 0.0002;  median as sd 9.1 (one), 7.2 (eleven)
+      floor 10%:   57.2 (47.8 to 64.5; 38.8 to 70.0);  below 9: 0.0000;  below 28.5: 0.0011;  median as sd 7.6 (one), 5.5 (eleven)
+      floor 20%:   35.5 (30.8 to 39.7; 25.8 to 43.0);  below 9: 0.0000;  below 28.5: 0.0752;  median as sd 6.0 (one), 3.7 (eleven)
+    Einasto members, isothermal tail, no edge and no cluster mass within R
+      floor  0%:   76.3 (68.6 to 81.3; 58.9 to 84.3);  below 9: 0.0000;  below 28.5: 0.0000;  median as sd 8.7 (one), 6.8 (eleven)
+      floor 10%:   52.1 (47.8 to 55.4; 42.8 to 57.6);  below 9: 0.0000;  below 28.5: 0.0000;  median as sd 7.2 (one), 5.2 (eleven)
+      floor 20%:   31.6 (29.3 to 33.4; 26.7 to 34.8);  below 9: 0.0000;  below 28.5: 0.0989;  median as sd 5.6 (one), 3.3 (eleven)
+    NFW members, mass held beyond R200, no edge and no cluster mass within R
+      floor  0%:   72.1 (52.9 to 80.0; 41.6 to 84.1);  below 9: 0.0000;  below 28.5: 0.0008;  median as sd 8.5 (one), 6.6 (eleven)
+      floor 10%:   49.2 (40.9 to 54.5; 33.4 to 57.5);  below 9: 0.0000;  below 28.5: 0.0049;  median as sd 7.0 (one), 4.9 (eleven)
+      floor 20%:   29.9 (26.2 to 33.0; 22.1 to 34.8);  below 9: 0.0000;  below 28.5: 0.3471;  median as sd 5.5 (one), 3.1 (eleven)
+    the primary case with the cluster's mass, and so its field, 0.8 times the model's
+      floor  0%:   76.0 (66.5 to 83.4; 55.9 to 88.8);  below 9: 0.0000;  below 28.5: 0.0000;  median as sd 8.7 (one), 6.8 (eleven)
+      floor 10%:   53.3 (47.4 to 58.3; 41.3 to 62.4);  below 9: 0.0000;  below 28.5: 0.0000;  median as sd 7.3 (one), 5.2 (eleven)
+      floor 20%:   33.0 (29.6 to 36.0; 26.1 to 38.6);  below 9: 0.0000;  below 28.5: 0.0967;  median as sd 5.7 (one), 3.5 (eleven)
+    the primary case with each floor as a minimum on the error instead of a quadrature sum:
+      floor 10%: 82.8 (73.9 to 90.2)
+      floor 20%: 56.8 (51.4 to 61.8)
+    the primary case anchored on the law's isolated prediction (Wolf estimator): chi2 of the isolated prediction, and the
+    whole field's chi2 and its excess over the isolated prediction, median (16th to 84th percentiles)
+      floor  0%: isolated 34.0;  whole field 135.8 (127.0 to 141.8);  excess 101.7 (93.0 to 107.8)
+      floor 10%: isolated 23.4;  whole field 92.3 (87.3 to 96.5);  excess 68.8 (63.9 to 73.0)
+      floor 20%: isolated 13.4;  whole field 55.2 (52.3 to 57.8);  excess 41.7 (38.9 to 44.3)
+
+5. The systematic floor, as a share of each dispersion added in quadrature, at which the median Delta chi2 falls to 9 and
+   to 28.5
+   face value: 0.66 and 0.30
+   deprojected, primary: 0.61 and 0.26
+   deprojected, NFW members, mass held beyond R200: 0.59 and 0.25
+   deprojected, primary, no edge: 0.54 and 0.22
+   deprojected, primary, the cluster's mass 0.8 times: 0.56 and 0.23
+
+6. Tidal heating. At the projected distance / at the median deprojected distance (primary case): the tidal radius under the
+   whole field, R over it, the ratio r, sqrt(2) r (the most a bound member reaches after heating, as a share of the isolated
+   dispersion), the crossing time R / sigma, the cluster orbital period 2 pi r / v_c at that distance, and gamma, the internal
+   orbits per orbit about the cluster, sqrt(g(R) r / (R e)) with g(R) the member's field under the whole field (Brada and
+   Milgrom 2000a, as McGaugh and Wolf (2010) report them: above 8 a satellite is
+   only slightly perturbed, below about 8 it puffs up and its dispersion drops, below 2 it disrupts into a stream, its
+   dispersion first falling and then rising)
+   galaxy                      r_t kpc      R / r_t            r    sqrt(2) r t_cross Myr    orbit Gyr        gamma
+   DF44                   14.5 /  16.2  0.43 / 0.39  0.45 / 0.48  0.64 / 0.68         184   6.6 /  7.5   3.3 /  3.9
+   DFX1                   10.3 /  11.9  0.46 / 0.40  0.42 / 0.46  0.60 / 0.65         156   5.4 /  6.3   2.9 /  3.6
+   J125848.94+281037.1     3.0 /   4.0  0.66 / 0.50  0.30 / 0.37  0.42 / 0.53         108   2.1 /  3.2   1.3 /  2.4
+   J125904.06+281422.4     3.3 /   4.4  0.56 / 0.42  0.37 / 0.43  0.52 / 0.61          72   2.2 /  3.3   1.9 /  3.3
+   J125904.20+281507.7     3.4 /   4.5  0.63 / 0.48  0.32 / 0.39  0.45 / 0.55         123   2.2 /  3.3   1.4 /  2.6
+   J125929.89+274303.0     4.1 /   5.4  0.95 / 0.71  0.27 / 0.25  0.38 / 0.36         180   2.0 /  3.1   0.7 /  1.0
+   J125937.23+274815.2     2.8 /   3.7  0.88 / 0.66  0.30 / 0.28  0.42 / 0.40         108   1.5 /  2.7   0.8 /  1.3
+   J130005.40+275333.0     2.9 /   3.4  0.82 / 0.70  0.42 / 0.26  0.59 / 0.37          63   1.2 /  2.4   0.9 /  1.1
+   J130026.26+272735.2     6.0 /   7.3  0.82 / 0.68  0.17 / 0.26  0.24 / 0.37         253   3.6 /  4.5   0.6 /  1.2
+   J130028.34+274820.5     2.8 /   3.8  0.99 / 0.73  0.29 / 0.22  0.41 / 0.31         120   1.8 /  2.9   0.7 /  0.9
+   J130038.63+272835.3     4.6 /   5.6  0.55 / 0.45  0.34 / 0.39  0.48 / 0.56          92   3.5 /  4.5   2.0 /  3.0
+   gamma below 2 at the projected / median deprojected distance: 8 / 5 of eleven; below 8: 11 / 11
+   share of all draws in which a galaxy at its measured dispersion would be unbound under the whole field (r below 1/sqrt(2)): 0.993; in which every one of the eleven would be: 0.924
+   share of draws in which at least 9 of the eleven would be: 1.000
+   crossing times 63 to 253 Myr
+
+7. The factor on each galaxy's mass at which the whole field's dispersion reaches the isolated dispersion of the published
+   mass (the measured one), at the projected distance, at Freundlich et al.'s mean distance with and without the edge, and at
+   the median deprojected distance (primary case). Freundlich et al.'s Fig. 11 gives, for MOND's external field at the mean
+   distances, best-fit mass-to-light ratios averaging 11.5 (isotropic) and 7.0 (radial anisotropy 0.5) against their adopted
+   0.37 to 1.48, which average 1.06
+   DF44                     4.4    3.7    3.6    4.0
+   DFX1                     4.9    4.0    3.9    4.4
+   J125848.94+281037.1      7.2    5.2    5.1    6.0
+   J125904.06+281422.4      5.9    4.3    4.2    4.9
+   J125904.20+281507.7      6.8    4.8    4.7    5.6
+   J125929.89+274303.0      9.4    6.3    6.0    7.5
+   J125937.23+274815.2      9.0    6.4    6.2    7.6
+   J130005.40+275333.0      7.6    6.6    6.3    7.7
+   J130026.26+272735.2      9.1    6.7    6.4    7.7
+   J130028.34+274820.5     10.7    7.3    7.0    8.7
+   J130038.63+272835.3      6.6    5.0    4.9    5.7
+   median over the eleven: 7.2, 5.2, 5.1, 6.0;  range of the last column 4.0 to 8.7
+
+8. Summary: Delta chi2 of the whole field over the isolated prediction on the eleven galaxies (isolated prediction at the data)
+   the rubric: 38.9
+   floor  0%: face value 99.4;  deprojected 88.3 (78.4 to 96.1);  lowest median over the 7 cases 72.1
+   floor 10%: face value 69.1;  deprojected 61.2 (55.2 to 66.5);  lowest median over the 7 cases 49.2
+   floor 20%: face value 42.8;  deprojected 37.6 (34.1 to 40.8);  lowest median over the 7 cases 29.9

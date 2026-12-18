@@ -1,8 +1,8 @@
 #!/usr/bin/perl
 # quality_split.pl: the scatter about the radial-acceleration relation in the SPARC galaxies of quality flag Q = 2
-# against those of Q = 1, below and above the scale, for Paper II §6.5 (disturbed galaxies).
+# against those of Q = 1, below and above the scale, for Paper I §5.2 (disturbed galaxies).
 #
-# Paper II §6.5: the median per-galaxy ratio of the scatter below a0 (y = g_bar/a0 < 1) to the scatter above it
+# Paper I §5.2: the median per-galaxy ratio of the scatter below a0 (y = g_bar/a0 < 1) to the scatter above it
 # (y >= 1) is 0.648 for Q = 2 against 0.452 for Q = 1 (quality_split-results.txt line 11), a difference erased or
 # reversed in 12 to 25 percent of the bootstrap resamplings: the fraction of draws in which the ratio of Q = 2 to
 # Q = 1 is at or below 1 is 0.1232 for the ratio of the medians and 0.2517 for the ratio of the pooled scatters

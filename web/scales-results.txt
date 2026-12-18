@@ -1,0 +1,128 @@
+The elements that turn the law on and off, as lengths, rates and contrasts (scales.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; the law's scale 9.760e-11 m/s^2 and free volume 0.19; bodies of the run base at redshift 0.2
+
+1. The scales that the model holds
+   the expansion rate today 67.36 km/s/Mpc and its floor, the de Sitter rate, 55.74 km/s/Mpc; at redshift 0.2 the rate is 1.109 of today's
+   the Hubble length c/H0 4451 Mpc and the de Sitter length c/H_dS 5378 Mpc
+   the law's scale a0 9.760e-11 m/s^2; c H_dS 5.416e-10 m/s^2; their ratio c H_dS / a0 5.55, against 1 / ln(1 + free volume) = 5.75
+   the length c^2 / a0 29843 Mpc, 6.71 Hubble lengths; in the deep regime the field is sqrt(1.092 a0 g_N)
+   the field of sessile mass at the lenses 1.20e-12 m/s^2 = 0.0123 a0, where the stretch is 90
+   the length over which a field of strength g meets the binding criterion, g / H^2: 664 Mpc for a0 today and 6.6 Mpc for the ambient field at redshift 0.2
+   the one mass that a0, H0 and G form, a0^3 / (G H0^4): 3.08e+20 solar masses
+   the sphere that holds a mass at the critical density over the sphere that holds it at the mean matter density, in radius: 0.68 today and 0.76 at redshift 0.2
+   the critical density today 1.259e+11 Msun/Mpc^3; the mean density of matter 3.969e+10 and of the baryons 6.208e+09; baryon share 0.1564, cosmic proportion 5.39
+   the catchment length with its memory time, its set-point strain, the binding criterion's bound across it, and the speeds v at which v^2/c^2 is the
+   set-point strain and its per-axis share:
+          58 pc: memory time     189 yr; set-point strain 3.24e-08; bound H0^2 l_c 8.5e-18 m/s^2; v    54 km/s for the strain and    31 km/s for its per-axis share
+         200 pc: memory time     652 yr; set-point strain 1.12e-07; bound H0^2 l_c 2.9e-17 m/s^2; v   100 km/s for the strain and    58 km/s for its per-axis share
+        3000 pc: memory time    9785 yr; set-point strain 1.67e-06; bound H0^2 l_c 4.4e-16 m/s^2; v   388 km/s for the strain and   224 km/s for its per-axis share
+
+2. The bodies of the web's halo model at redshift 0.2. Masses in solar masses, lengths in physical Mpc unless marked.
+   a. the baryons and the contrast on the body's own scale
+      log M200c   baryons    central stars and cold gas   hot gas    central over baryons   baryons over f_b M200c   sigma    nu
+        10.0    4.914e+06    4.608e+06                  0.000e+00    0.938                  0.003                   3.517  0.479
+        11.0    8.263e+08    7.737e+08                  0.000e+00    0.936                  0.053                   2.727  0.618
+        11.5    8.860e+09    8.191e+09                  0.000e+00    0.925                  0.179                   2.363  0.714
+        12.0    4.630e+10    3.929e+10                  0.000e+00    0.849                  0.296                   2.021  0.834
+        12.5    1.230e+11    7.749e+10                  0.000e+00    0.630                  0.249                   1.704  0.990
+        12.8    2.123e+11    1.010e+11                  0.000e+00    0.475                  0.215                   1.526  1.105
+        13.0    9.767e+11    1.187e+11                  6.676e+11    0.122                  0.624                   1.412  1.194
+        13.5    3.320e+12    1.758e+11                  2.501e+12    0.053                  0.671                   1.148  1.468
+        14.0    1.161e+13    2.593e+11                  9.363e+12    0.022                  0.742                   0.913  1.846
+        14.5    4.127e+13    3.824e+11                  3.501e+13    0.009                  0.834                   0.708  2.380
+        15.0    1.484e+14    5.637e+11                  1.308e+14    0.004                  0.949                   0.534  3.158
+   b. the lengths: r200c; the Lagrangian radius of the halo and of the baryons; the radius at which the baryons' Newtonian field is a0 (kpc);
+      the inner radius, where the baryons' own Newtonian gradient is H^2; the radius at which the boost saturates in the ambient field; the binding
+      radius of the boosted field in the deep regime and with the saturated boost; the binding radius that applies; and it over the halo's Lagrangian radius
+      log M200c   r200c    R_lag    R_bar    r(a0)/kpc   inner    saturates   binding deep binding saturated binding  binding / R_lag saturates / R_lag
+        10.0    0.043   0.327   0.048       0.1    0.020    0.007      0.217        0.088           0.088    0.27            0.02
+        11.0    0.092   0.703   0.264       1.1    0.108    0.093      0.783        0.485           0.485    0.69            0.13
+        11.5    0.135   1.033   0.582       3.6    0.239    0.304      1.417        1.070           1.070    1.04            0.29
+        12.0    0.198   1.516   1.010       8.1    0.415    0.695      2.142        1.857           1.857    1.23            0.46
+        12.5    0.290   2.224   1.399      13.3    0.575    1.132      2.734        2.572           2.572    1.16            0.51
+        12.8    0.365   2.800   1.678      17.4    0.689    1.488      3.135        3.086           3.086    1.10            0.53
+        13.0    0.426   3.265   2.791      37.3    1.146    3.191      4.590        5.132           5.132    1.57            0.98
+        13.5    0.625   4.792   4.196      68.9    1.724    5.883      6.233        7.716           7.716    1.61            1.23
+        14.0    0.917   7.034   6.368     128.7    2.616   10.999      8.523       11.711           8.523    1.21            1.56
+        14.5    1.346  10.325   9.721     242.8    3.993   20.742     11.704       17.875          11.704    1.13            2.01
+        15.0    1.976  15.155  14.893     460.4    6.117   39.336     16.118       27.387          16.118    1.06            2.60
+   c. the speeds and the depth of the well: the flat speed of the law on the baryons, the halo's circular speed at r200c, its square over c^2,
+      the temperature of gas at that speed, and the law's mass within r200c on the baryons as a point, over M200c
+      log M200c   flat speed (km/s)   v200 (km/s)   v200^2/c^2   kT (keV)   law's mass over M200c at r200c
+        10.0       16.2                31.8      1.12e-08     0.003      0.044
+        11.0       58.5                68.5      5.22e-08     0.015      0.694
+        11.5      105.8               100.5      1.12e-07     0.032      1.119
+        12.0      160.0               147.6      2.42e-07     0.068      1.196
+        12.5      204.2               216.6      5.22e-07     0.147      0.907
+        12.8      234.1               272.7      8.27e-07     0.233      0.753
+        13.0      342.9               317.9      1.12e-06     0.316      1.208
+        13.5      465.5               466.6      2.42e-06     0.682      1.044
+        14.0      636.6               684.9      5.22e-06     1.469      0.918
+        14.5      874.2              1005.3      1.12e-05     3.165      0.818
+        15.0     1203.8              1475.5      2.42e-05     6.819      0.736
+
+3. The halo masses at which two lengths coincide or a quantity reaches a scale of the model, as log10 M200c in solar masses, at redshift 0.2
+   and today. A star marks a mass between 10^12.5 and 10^13.5.
+                                                                                                 at redshift 0.2                    today
+   the binding radius equals the halo's Lagrangian radius                                                  11.44             11.40, 14.94
+   the binding radius equals the baryons' Lagrangian radius                               none between 10 and 15                    14.99
+   the boost saturates at the halo's Lagrangian radius                                                    13.04*                   13.40*
+   the boost saturates at r200c                                                                            10.99                    10.90
+   the inner radius equals r200c                                                                           10.81                    10.67
+   the law's mass on the baryons within r200c equals M200c                                11.33, 12.35, 12.94*, 13.67   11.02, 12.52*, 12.93*, 14.00
+   the baryons' Newtonian field is a0 at 0.1 r200c                                                        13.29*                   13.39*
+   the rms linear contrast on the body's own scale is 1                                                    13.81                    14.03
+   the rms linear contrast on the body's own scale is 1.062                                                13.68                    13.91
+   the rms linear contrast on the body's own scale is 1.15                                                13.50*                    13.74
+   the rms linear contrast on the body's own scale is 1.3                                                 13.21*                   13.46*
+   the rms linear contrast on the body's own scale is 1.4                                                 13.02*                   13.28*
+   the rms linear contrast on the body's own scale is 1.5                                                 12.84*                   13.11*
+   the rms linear contrast on the body's own scale is 1.583                                               12.70*                   12.98*
+   the rms linear contrast on the body's own scale is 1.686                                               12.53*                   12.82*
+   v200^2/c^2 is the set-point strain for a catchment length of 58 pc                                      10.69                    10.73
+   (flat speed)^2/c^2 is that strain                                                                       10.93                    10.84
+   v200^2/c^2 is the set-point strain for a catchment length of 200 pc                                     11.49                    11.54
+   (flat speed)^2/c^2 is that strain                                                                       11.44                    11.34
+   v200^2/c^2 is the set-point strain for a catchment length of 3000 pc                                   13.26*                   13.30*
+   (flat speed)^2/c^2 is that strain                                                                      13.20*                   13.18*
+   gas at the halo's circular speed has kT = 0.3 keV                                                      12.97*                   13.01*
+   gas at the halo's circular speed has kT = 1 keV                                                         13.75                    13.79
+   the central galaxy holds half of the baryons                                                           12.75*                   12.62*
+   the baryons within r200c are half of the cosmic share                                                  12.96*                   12.96*
+
+4. The binding criterion, |dg/dr| > H^2, as a density and as a linear contrast
+   for a point mass it is a mean enclosed density above 1.00 of the critical density, the sphere of the Lagrangian radius at the critical density;
+   for the boosted field of the deep regime, v^2/r, it is a phantom density v^2/(4 pi G r^2) above 2/3 of the critical density;
+   for a uniform excess it is an excess density above 2.00 of the critical density.
+   The uniform excess as a contrast of the matter, and the linear contrast of a spherical region that has reached it (matter-era relation):
+      redshift   0.0: matter's share of the critical density 0.315; contrast  6.35; linear contrast 1.154; radius over the largest radius 0.99, after the turnaround
+      redshift   0.2: matter's share of the critical density 0.443; contrast  4.51; linear contrast 1.060; radius over the largest radius 1.00, before the turnaround
+      redshift   0.5: matter's share of the critical density 0.608; contrast  3.29; linear contrast 0.964; radius over the largest radius 0.99, before the turnaround
+      redshift   1.0: matter's share of the critical density 0.786; contrast  2.54; linear contrast 0.880; radius over the largest radius 0.96, before the turnaround
+      redshift   3.0: matter's share of the critical density 0.967; contrast  2.07; linear contrast 0.811; radius over the largest radius 0.93, before the turnaround
+      redshift  20.0: matter's share of the critical density 1.000; contrast  2.00; linear contrast 0.799; radius over the largest radius 0.92, before the turnaround
+   for comparison: the adopted cap 1; the turnaround 1.062 (density 5.55 of the mean); the collapse to half the largest radius 1.583; the collapse 1.686
+   a region at a linear contrast of 1.4 has passed the turnaround and stands at 0.83 of its largest radius
+   a region at a linear contrast of 1.5 has passed the turnaround and stands at 0.68 of its largest radius
+
+5. The change of each quantity across the decade of mass round the threshold, from 10^12.5 to 10^13.5 solar masses at redshift 0.2
+   the rms contrast on the body's own scale                          1.7 ->       1.15   (a factor of 0.67)
+   the halo's circular speed squared                            5.22e-07 ->   2.42e-06   (a factor of 4.64)
+   the binding radius over the halo's Lagrangian radius             1.16 ->       1.61   (a factor of 1.39)
+   the saturation radius over the halo's Lagrangian radius         0.509 ->       1.23   (a factor of 2.41)
+   the law's mass over M200c at r200c                              0.907 ->       1.04   (a factor of 1.15)
+   the central galaxy's share of the baryons                        0.63 ->      0.053   (a factor of 0.08)
+   the baryons over the cosmic share within r200c                  0.249 ->      0.671   (a factor of 2.70)
+   the hot gas over the baryons                                        0 ->      0.753
+
+6. The scale of the cap: the comoving wavenumber at which the pattern's windowed rms contrast is one, the Gaussian radius of that window,
+   the radius of the sphere with the same second moment, the mass that the sphere holds at the mean matter density, and the mass whose own
+   sphere has an rms contrast of one in the stage-1 arrays
+      redshift 0: k  0.516 h/Mpc; Gaussian radius  4.07 Mpc; sphere  9.11 Mpc; mass 10^14.10; own contrast of one at 10^14.03; 1/k  2.88 physical Mpc
+      redshift 0.2: k  0.613 h/Mpc; Gaussian radius  3.43 Mpc; sphere  7.66 Mpc; mass 10^13.87; own contrast of one at 10^13.81; 1/k  2.02 physical Mpc
+      redshift 0.5: k  0.802 h/Mpc; Gaussian radius  2.62 Mpc; sphere  5.85 Mpc; mass 10^13.52; own contrast of one at 10^13.46; 1/k  1.23 physical Mpc
+      redshift 1: k  1.256 h/Mpc; Gaussian radius  1.67 Mpc; sphere  3.74 Mpc; mass 10^12.94; own contrast of one at 10^12.88; 1/k  0.59 physical Mpc
+      redshift 2: k  2.873 h/Mpc; Gaussian radius  0.73 Mpc; sphere  1.63 Mpc; mass 10^11.86; own contrast of one at 10^11.81; 1/k  0.17 physical Mpc
+      redshift 3: k  6.029 h/Mpc; Gaussian radius  0.35 Mpc; sphere  0.78 Mpc; mass 10^10.89; own contrast of one at 10^10.85; 1/k  0.06 physical Mpc
+      redshift 4: k 11.792 h/Mpc; Gaussian radius  0.18 Mpc; sphere  0.40 Mpc; mass 10^10.02; own contrast of one at 10^nan; 1/k  0.03 physical Mpc

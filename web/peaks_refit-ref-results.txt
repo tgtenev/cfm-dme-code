@@ -1,0 +1,4 @@
+The acoustic peaks refitted, variant ref (peaks_refit.py)
+standard, tau prior: total chi^2 583.01 (peaks_fit.py: 583.01); omega_b 0.02234, omega_c 0.12063, 100theta_MC 1.04081, n_s 0.96273, ln10^10A_s 3.05314, tau 0.05793, A_planck 1.00050
+(iii) drive on gathered mass: at the standard fit's parameters, total 1220.91, +637.90 from the standard model (peaks_fit.py: +637.90); coefficient at z 1090 0.3038; TT ratio at l 100, 220, 300, 540: 1.0618, 1.0947, 1.1081, 0.9866; run time 547 s
+(ii) drive on the whole field: at the standard fit's parameters, total 602.12, +19.11 from the standard model (peaks_fit.py: +19.11); coefficient at z 1090 0.0271; TT ratio at l 100, 220, 300, 540: 1.0107, 1.0139, 1.0149, 0.9952; run time 725 s

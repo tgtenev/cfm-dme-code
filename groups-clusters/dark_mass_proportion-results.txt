@@ -1,0 +1,67 @@
+The groups and the clusters with a dark mass in one proportion to the baryons, with the law off and on
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+setup: Planck 2018 background: flat, Omega_m = 0.3152, Omega_b = 0.0493, H0 = 67.36 km/s/Mpc; cosmic proportion with the neutrinos counted, (1 - f_b) / f_b = 5.39; ambient field 0.01 of 1.2e-10 m/s^2
+
+1. The six validated group stacks (M2, L2, M3, L3, L4, M4; M500c 1.32e+13 to 5.46e+13 Msun): chi2 over 72 points
+   no dark mass: the baryons alone, Newtonian 796.7; the baryons under the law 135.3
+   model over data in the bands 0.1 to 0.3, 0.3 to 1 and 1 to 3 Mpc: baryons alone 0.13, 0.14, 0.16; baryons under the law 0.61, 0.92, 1.26
+   dark mass in the shape of the halo, law off:
+      one proportion for every stack: 3: 319.4, 4: 221.1, 4.8: 164.3, 5.39: 134.8, 6: 115.5, 7: 108.3, 8: 131.4, 9: 184.9, 10: 268.8, 12: 527.7
+      best common proportion 6.74 at chi2 107.2; the amount free in each stack: chi2 104.2, proportions 7.2, 7.0, 6.1, 7.7, 6.8, 6.7
+      at the cosmic proportion 5.39: chi2 134.7; model over data in the three bands: 0.97, 0.88, 0.55
+   dark mass in the shape of the halo, law on:
+      one proportion for every stack: 3: 114.8, 4: 132.5, 4.8: 158.3, 5.39: 184.6, 6: 218.8, 7: 291.2, 8: 385.1, 9: 501.9, 10: 642.4, 12: 998.1
+      best common proportion 2.21 at chi2 110.9; the amount free in each stack: chi2 101.3, proportions 0.5, 1.4, 0.1, 3.2, 3.3, 3.0
+      at the cosmic proportion 5.39: chi2 184.8; model over data in the three bands: 1.20, 1.37, 1.46
+   dark mass in the shape of the baryons, law off:
+      one proportion for every stack: 3: 345.9, 4: 245.7, 4.8: 183.5, 5.39: 147.9, 6: 120.2, 7: 94.9, 8: 94.7, 9: 119.4, 10: 169.1, 12: 343.6
+      best common proportion 7.51 at chi2 91.7; the amount free in each stack: chi2 88.7, proportions 7.4, 7.7, 6.7, 8.5, 7.8, 7.5
+      at the cosmic proportion 5.39: chi2 147.7; model over data in the three bands: 0.83, 0.80, 0.55
+   dark mass in the shape of the baryons, law on:
+      one proportion for every stack: 3: 116.3, 4: 129.1, 4.8: 148.4, 5.39: 168.2, 6: 194.1, 7: 249.2, 8: 320.9, 9: 410.5, 10: 518.6, 12: 793.9
+      best common proportion 2.30 at chi2 113.9; the amount free in each stack: chi2 103.5, proportions 0.3, 1.4, 0.0, 3.5, 3.8, 3.2
+      at the cosmic proportion 5.39: chi2 168.3; model over data in the three bands: 1.08, 1.32, 1.46
+   the two light bins below the threshold (M1 and L1), 12 points each, at the cosmic proportion and with no dark mass:
+      M1 (M500c 5.27e+12 Msun): no dark mass, law on 14.4; no dark mass, law off 26.2; halo, law off: 10.5; halo, law on: 20.1; baryons, law off: 10.0; baryons, law on: 19.6
+      L1 (M500c 7.58e+12 Msun): no dark mass, law on 14.7; no dark mass, law off 70.1; halo, law off: 14.4; halo, law on: 26.2; baryons, law off: 14.5; baryons, law on: 25.6
+
+2. The seven clusters: the median over the seven of the rms of log10(predicted / hydrostatic mass) at 0.05 to 1 r500, in dex
+   no dark mass: the baryons alone, Newtonian 0.951; the baryons under the law 0.487
+   predicted over hydrostatic at 0.1, 0.3, 0.5 and 1 r500 (median of the seven): baryons alone 0.10, 0.10, 0.11, 0.13; baryons under the law 0.24, 0.29, 0.38, 0.55
+   dark mass in the shape of the halo, law off:
+      one proportion for every cluster: 3: 0.306, 4: 0.211, 4.8: 0.149, 5.39: 0.110, 6: 0.075, 7: 0.056, 8: 0.096, 9: 0.138, 10: 0.174, 12: 0.242
+      best common proportion 6.57 at 0.050 dex; the amount free in each cluster: median 0.045 dex, proportions 6.2, 6.2, 6.4, 6.8, 6.9, 7.1, 8.2
+      at the cosmic proportion 5.39: 0.110 dex; predicted over hydrostatic at 0.1, 0.3, 0.5 and 1 r500: 0.80, 0.80, 0.79, 0.85
+   dark mass in the shape of the halo, law on:
+      one proportion for every cluster: 3: 0.214, 4: 0.145, 4.8: 0.097, 5.39: 0.066, 6: 0.056, 7: 0.072, 8: 0.114, 9: 0.153, 10: 0.188, 12: 0.252
+      best common proportion 6.36 at 0.058 dex; the amount free in each cluster: median 0.053 dex, proportions 5.6, 5.7, 5.9, 6.1, 6.4, 6.4, 7.5
+      at the cosmic proportion 5.39: 0.066 dex; predicted over hydrostatic at 0.1, 0.3, 0.5 and 1 r500: 0.83, 0.87, 0.90, 1.06
+   dark mass in the shape of the baryons, law off:
+      one proportion for every cluster: 3: 0.357, 4: 0.262, 4.8: 0.200, 5.39: 0.160, 6: 0.125, 7: 0.088, 8: 0.068, 9: 0.087, 10: 0.119, 12: 0.184
+      best common proportion 8.12 at 0.068 dex; the amount free in each cluster: median 0.068 dex, proportions 7.2, 7.5, 7.7, 7.8, 8.0, 8.2, 8.9
+      at the cosmic proportion 5.39: 0.160 dex; predicted over hydrostatic at 0.1, 0.3, 0.5 and 1 r500: 0.64, 0.63, 0.71, 0.85
+   dark mass in the shape of the baryons, law on:
+      one proportion for every cluster: 3: 0.255, 4: 0.192, 4.8: 0.147, 5.39: 0.119, 6: 0.100, 7: 0.081, 8: 0.080, 9: 0.105, 10: 0.135, 12: 0.196
+      best common proportion 7.69 at 0.078 dex; the amount free in each cluster: median 0.077 dex, proportions 6.5, 6.9, 7.2, 7.2, 7.3, 7.7, 8.0
+      at the cosmic proportion 5.39: 0.118 dex; predicted over hydrostatic at 0.1, 0.3, 0.5 and 1 r500: 0.68, 0.70, 0.81, 1.06
+
+3. One proportion for the thirteen systems, the dark mass in the shape of the halo with the law off
+   groups: chi2 over 72 points, and the model over the data in the three bands with each bin's covariance (median of the six, with the range of the bins)
+   clusters: the median rms in dex, and predicted over hydrostatic at 0.1, 0.3, 0.5 and 1 r500 (median of the seven, with the range)
+   proportion 5.39: groups chi2 134.7, bands 0.92 (0.74 to 1.41), 0.87 (0.80 to 0.95), 0.50 (0.43 to 0.62); clusters 0.110 dex, 0.80 (0.73 to 0.88), 0.80 (0.70 to 0.84), 0.79 (0.72 to 0.86), 0.85 (0.72 to 0.94)
+   proportion 6.57: groups chi2 107.7, bands 1.09 (0.88 to 1.68), 1.03 (0.95 to 1.13), 0.57 (0.49 to 0.72); clusters 0.050 dex, 0.95 (0.87 to 1.05), 0.95 (0.84 to 1.00), 0.93 (0.85 to 1.02), 1.01 (0.85 to 1.11)
+   proportion 6.60: groups chi2 107.5, bands 1.10 (0.88 to 1.68), 1.03 (0.95 to 1.13), 0.57 (0.49 to 0.73); clusters 0.050 dex, 0.96 (0.87 to 1.05), 0.95 (0.84 to 1.01), 0.94 (0.85 to 1.02), 1.01 (0.85 to 1.11)
+   proportion 6.74: groups chi2 107.2, bands 1.12 (0.90 to 1.71), 1.05 (0.97 to 1.15), 0.58 (0.50 to 0.74); clusters 0.054 dex, 0.98 (0.89 to 1.07), 0.97 (0.86 to 1.03), 0.95 (0.87 to 1.04), 1.03 (0.87 to 1.13)
+   groups with the halo's shape continued beyond r200c: best common proportion 6.59 at chi2 63.5; the amount free in each stack: chi2 60.2, proportions 7.0, 6.9, 6.0, 7.7, 6.6, 6.5
+      proportion 5.39: chi2 87.5, bands 0.92 (0.74 to 1.41), 0.86 (0.78 to 0.91), 0.73 (0.59 to 0.84)
+      proportion 6.00: chi2 69.3, bands 1.01 (0.81 to 1.54), 0.94 (0.85 to 1.00), 0.80 (0.65 to 0.92)
+      proportion 6.60: chi2 63.5, bands 1.09 (0.88 to 1.68), 1.02 (0.93 to 1.08), 0.86 (0.70 to 0.99)
+      proportion 6.59: chi2 63.5, bands 1.09 (0.88 to 1.68), 1.02 (0.93 to 1.08), 0.86 (0.70 to 0.99)
+   the same shape with the law on: best common proportion 1.69 at chi2 120.5; the amount free in each stack: chi2 109.6, proportions 0.0, 0.7, 0.0, 2.9, 2.8, 2.5; at 6.6: chi2 316.5, bands 1.25, 1.45, 1.75
+   the fitted standard profile of group_stack.py, one halo mass for each stack: chi2 56.1
+   the two light bins below the threshold with the continued shape, 12 points each: M1: 6.6 times the baryons 8.6, the cosmic proportion 9.2, the law with no dark mass 14.4, the fitted standard profile 8.9; L1: 6.6 times the baryons 4.5, the cosmic proportion 9.0, the law with no dark mass 14.7, the fitted standard profile 2.8
+   the clusters' own fitted halos, the total mass of the file's M200 and c200 for each cluster: median rms 0.050 dex (0.032 to 0.082)
+   the clusters at the proportion 6.6: rms of each cluster 0.100, 0.037, 0.058, 0.050, 0.081, 0.049, 0.041 dex
+   the baryons alone in the same convention: 0.12, 0.14, 0.16
+   the fitted standard profile of group_stack.py in the same convention: 0.86, 1.02, 0.99
+   figure data at the proportion 6.6: dark_mass_proportion-figdata.json

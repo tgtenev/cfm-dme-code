@@ -2,12 +2,12 @@
 algebraic relation averaged over the gas layer?
 
 RESULTS SUPPORTED
-  Paper II, Sect. 6.1: against the vertically gas-averaged accelerations (R below), the slope test disfavors the full
+  Paper I §5.1 and Table 3: against the vertically gas-averaged accelerations (R below), the slope test disfavors the full
   offset (F below) at about 3 SD in the inner disks (3.1 SD on the model's own field, 2.8 SD on SPARC's tables, line
   "Slope test" of part 2), and the observed Delta chi^2 sits about 5 SD from its value for noiseless rotation curves
   made by the full solution (4.82 and 4.96 SD, line "observed" of part 2). With the mass-to-light priors and the mocks
   centred 10 and 20 percent higher (--ml-centres), the slope test falls to 2.6 to 2.7 and 2.2 to 2.3 SD, and that
-  distance to 4.2 to 4.4 and 3.7 to 3.8 SD (the files -ml0.55- and -ml0.60-). Paper II, Sect. 7.3, item 3: the share of
+  distance to 4.2 to 4.4 and 3.7 to 3.8 SD (the files -ml0.55- and -ml0.60-). Paper I §§5.1 and 6.2: the share of
   AQUAL's own part that the data show, 0.40 to 0.45 by the slope test (the slope itself), and lower by the Delta chi^2
   comparison (its position between the two expectations of part 2).
 
@@ -45,8 +45,8 @@ OUTPUTS AND COMMANDS, from the repository root (about 5 min each; the two can ru
   python rotation-curves/gas_layer_baseline.py --input sparc --ml-centres 0.6,0.84 --out rotation-curves/gas_layer_baseline-sparc-ml0.60-results.txt
   --input model uses the model's own Newtonian field for every model, sparc SPARC's tabulated g_bar. --nboot N sets the
   draws for the Delta chi^2 SDs (300), --nslope N those for the slope SDs (2000). --ml-centres D,B centres the disk and
-  bulge mass-to-light priors, and the noiseless mocks, at the ratios D and B instead of 0.5 and 0.7 (Paper II,
-  Sect. 6.1). Needs numpy.
+  bulge mass-to-light priors, and the noiseless mocks, at the ratios D and B instead of 0.5 and 0.7 (Paper I
+  §5.1). Needs numpy.
 """
 import csv, importlib.util, math, os, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -148,7 +148,7 @@ def main():
     out(f"Delta chi^2 SDs from {NBOOT} galaxy-bootstrap draws; slope SDs from {NSLOPE}.")
     if ML:
         out(f"VARIANT: mass-to-light priors, and the noiseless mocks, centred at {ML} (disk, bulge) instead of 0.5,0.7, a test of the "
-            "stellar normalization (Paper II, Sect. 6.1).")
+            "stellar normalization (Paper I, Sect. 5.1).")
     out("=" * 112)
     T1, gals = AF.load()
     GT = read_gamma_t()

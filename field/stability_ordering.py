@@ -12,7 +12,7 @@ gives the chain mean-field estimate, 4 (J/a) chi(T) = 1 with chi = exp(2J/T)/T.
 Algorithm: Wolff single-cluster updates with a bond probability 1 - exp(-2 J_ij / T), and the crossing of the Binder
 cumulant U4 = 1 - <m^4>/(3 <m^2>^2) for three sizes. Each run has a fixed seed, so the output repeats exactly.
 
-Supports Paper II section 5.3 and Table 1: 6 and 12 neighbours; ordering points of 4.50 and 9.79 per pair and 1.63
+Supports Paper I §4.2: 6 and 12 neighbours; ordering points of 4.50 and 9.79 per pair and 1.63
 with couplings by shared area; margins of 5.7 and 19.5 against 9.75, from 55 to 190 misfit energies per domain.
 
 Inputs: none. Output: field/stability_ordering-results.txt.

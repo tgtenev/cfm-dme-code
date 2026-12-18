@@ -1,0 +1,300 @@
+The acoustic peaks under the rule of gathered mass, refitted to the Planck 2018 spectra (peaks_fit.py)
+known answer (d): Plik lite at the release's reference spectrum gives chi^2 = 582.6696 against 582.6696
+the lensing routine on CAMB's unlensed spectra returns CAMB's lensed TT and EE within 5.3e-04 over l 30 to 2508
+
+(i) The standard model, no boost
+   tau prior: chi^2 = 582.65 on 613 band powers (TT 204.8, TE 187.1, EE 196.8, each with its own block), priors 0.04 (A_planck) + 0.32 (tau), total 583.01
+      omega_b 0.02234, omega_c 0.12063, 100theta_MC 1.04081, n_s 0.96273, ln10^10A_s 3.05314, tau 0.05793, A_planck 1.00050, H0 67.08 km/s/Mpc
+   tau free: chi^2 = 577.33 on 613 band powers (TT 200.4, TE 186.0, EE 196.6, each with its own block), priors 0.00 (A_planck) + 0.00 (tau), total 577.33
+      omega_b 0.02252, omega_c 0.11867, 100theta_MC 1.04103, n_s 0.96954, ln10^10A_s 3.16825, tau 0.11825, A_planck 1.00006, H0 67.99 km/s/Mpc
+   the standard fit's 1-sigma errors (from the curvature of chi^2): omega_b 0.00015, omega_c 0.00136, 100theta_MC 0.00031, n_s 0.00437, ln10^10A_s 0.01440, tau 0.00680
+   run time so far 62 s
+
+(ii) drive on the whole field
+   reference, at the standard fit's parameters without refitting: total chi^2 602.12, +19.11 from the standard model
+   the coefficient at redshift 1090: 0.0271 -> 0.0271 (largest change at z 500 to 3000: 0.0122), then 0.0271 -> 0.0271 (largest change at z 500 to 3000: 0.0000)
+   the ratio to the standard spectra at the standard fit's parameters:
+      l   30 to  100: TT 1.0039 to 1.0106 (largest at l 99), EE 0.9998 to 1.0000 (at l 99), TE shift -0.0030 to -0.0003 of sqrt(TT EE)
+      l  100 to  300: TT 1.0107 to 1.0149 (largest at l 299), EE 0.9991 to 1.0046 (at l 247), TE shift -0.0041 to +0.0087 of sqrt(TT EE)
+      l  300 to  600: TT 0.9935 to 1.0149 (largest at l 302), EE 0.9943 to 1.0055 (at l 571), TE shift -0.0032 to +0.0113 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9974 to 1.0021 (largest at l 600), EE 0.9950 to 1.0017 (at l 600), TE shift -0.0028 to +0.0018 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9987 to 1.0009 (largest at l 1087), EE 0.9987 to 1.0013 (at l 1203), TE shift -0.0007 to +0.0017 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9994 to 1.0009 (largest at l 1500), EE 0.9993 to 1.0006 (at l 1842), TE shift -0.0003 to +0.0008 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9997 to 1.0007 (largest at l 2046), EE 0.9995 to 1.0004 (at l 2489), TE shift -0.0002 to +0.0005 of sqrt(TT EE)
+   tau prior, refitted: chi^2 = 591.78 on 613 band powers (TT 206.8, TE 196.2, EE 196.6, each with its own block), priors 0.04 (A_planck) + 0.31 (tau), total 592.12
+      omega_b 0.02207, omega_c 0.12038, 100theta_MC 1.04094, n_s 0.96819, ln10^10A_s 3.04880, tau 0.05788, A_planck 1.00047, H0 66.99 km/s/Mpc
+      Delta chi^2 from the standard model +9.11, that is 3.0 sigma against the model at equal numbers of parameters; outer iterations 592.27, 592.12, 592.12
+      shifts from the standard fit, in its 1-sigma errors: omega_b -1.84, omega_c -0.18, 100theta_MC +0.40, n_s +1.25, ln10^10A_s -0.30, tau -0.01
+      with the ratio applied to the lensed spectra instead: chi^2 total 592.24
+      the ratio at the refitted parameters:
+      l   30 to  100: TT 1.0040 to 1.0106 (largest at l 99), EE 0.9998 to 1.0000 (at l 99), TE shift -0.0030 to -0.0003 of sqrt(TT EE)
+      l  100 to  300: TT 1.0107 to 1.0148 (largest at l 299), EE 0.9991 to 1.0045 (at l 246), TE shift -0.0041 to +0.0086 of sqrt(TT EE)
+      l  300 to  600: TT 0.9936 to 1.0148 (largest at l 301), EE 0.9944 to 1.0055 (at l 571), TE shift -0.0032 to +0.0112 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9975 to 1.0020 (largest at l 600), EE 0.9950 to 1.0016 (at l 600), TE shift -0.0028 to +0.0017 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9987 to 1.0009 (largest at l 1086), EE 0.9987 to 1.0013 (at l 1203), TE shift -0.0007 to +0.0017 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9994 to 1.0009 (largest at l 1500), EE 0.9993 to 1.0006 (at l 1842), TE shift -0.0003 to +0.0008 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9997 to 1.0007 (largest at l 2044), EE 0.9995 to 1.0004 (at l 2489), TE shift -0.0002 to +0.0005 of sqrt(TT EE)
+      the Weyl potential over the standard one, a pointer to the lensing that the fit keeps standard:
+      z =   1090: 0.9998 at k 0.011, 0.9960 at k 0.031, 0.9950 at k 0.101, 0.9947 at k 0.301
+      z =    200: 0.9905 at k 0.011, 0.9401 at k 0.031, 0.9526 at k 0.101, 0.9504 at k 0.301
+      z =     10: 0.9555 at k 0.011, 0.7838 at k 0.031, 0.8409 at k 0.101, 0.8355 at k 0.301
+      z =      2: 0.9352 at k 0.011, 0.6992 at k 0.031, 0.7808 at k 0.101, 0.7738 at k 0.301
+      z =      1: 0.9272 at k 0.011, 0.6668 at k 0.031, 0.7577 at k 0.101, 0.7502 at k 0.301
+   run time so far 1045 s
+   tau free, refitted: chi^2 = 586.73 on 613 band powers (TT 202.8, TE 194.4, EE 197.2, each with its own block), priors 0.00 (A_planck) + 0.00 (tau), total 586.73
+      omega_b 0.02227, omega_c 0.11833, 100theta_MC 1.04115, n_s 0.97489, ln10^10A_s 3.16820, tau 0.12036, A_planck 1.00003, H0 67.95 km/s/Mpc
+      Delta chi^2 from the standard model +9.40, that is 3.1 sigma against the model at equal numbers of parameters; outer iterations 586.84, 586.73, 586.73; the start at the model's fit with the prior reaches 586.73, the start at the standard fit with tau free 586.73
+   run time so far 2707 s
+
+(iii) drive on gathered mass
+   reference, at the standard fit's parameters without refitting: total chi^2 1220.91, +637.90 from the standard model
+   the coefficient at redshift 1090: 0.3025 -> 0.3038 (largest change at z 500 to 3000: 0.0067), then 0.3038 -> 0.3038 (largest change at z 500 to 3000: 0.0000)
+   the ratio to the standard spectra at the standard fit's parameters:
+      l   30 to  100: TT 1.0139 to 1.0612 (largest at l 99), EE 0.9981 to 0.9999 (at l 99), TE shift -0.0160 to -0.0016 of sqrt(TT EE)
+      l  100 to  300: TT 1.0618 to 1.1080 (largest at l 299), EE 0.9912 to 1.0636 (at l 243), TE shift -0.0201 to +0.0639 of sqrt(TT EE)
+      l  300 to  600: TT 0.9787 to 1.1090 (largest at l 316), EE 0.9522 to 1.0720 (at l 473), TE shift -0.0235 to +0.0699 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9953 to 1.0108 (largest at l 925), EE 0.9595 to 1.0064 (at l 600), TE shift -0.0059 to +0.0099 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9938 to 1.0033 (largest at l 1076), EE 0.9881 to 1.0119 (at l 1090), TE shift -0.0051 to +0.0097 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9970 to 1.0038 (largest at l 1536), EE 0.9945 to 1.0050 (at l 1839), TE shift -0.0021 to +0.0043 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9984 to 1.0024 (largest at l 2150), EE 0.9965 to 1.0029 (at l 2483), TE shift -0.0012 to +0.0025 of sqrt(TT EE)
+   tau prior, refitted: chi^2 = 774.39 on 613 band powers (TT 287.5, TE 294.3, EE 222.3, each with its own block), priors 0.03 (A_planck) + 0.43 (tau), total 774.86
+      omega_b 0.02094, omega_c 0.12612, 100theta_MC 1.04185, n_s 0.99214, ln10^10A_s 3.04471, tau 0.05859, A_planck 1.00045, H0 64.42 km/s/Mpc
+      Delta chi^2 from the standard model +191.85, that is 13.9 sigma against the model at equal numbers of parameters; outer iterations 795.04, 774.39, 774.87, 774.85
+      shifts from the standard fit, in its 1-sigma errors: omega_b -9.54, omega_c +4.03, 100theta_MC +3.35, n_s +6.73, ln10^10A_s -0.59, tau +0.10
+      with the ratio applied to the lensed spectra instead: chi^2 total 778.46
+      the ratio at the refitted parameters:
+      l   30 to  100: TT 1.0139 to 1.0602 (largest at l 99), EE 0.9981 to 1.0000 (at l 99), TE shift -0.0158 to -0.0017 of sqrt(TT EE)
+      l  100 to  300: TT 1.0607 to 1.1050 (largest at l 299), EE 0.9917 to 1.0617 (at l 242), TE shift -0.0200 to +0.0625 of sqrt(TT EE)
+      l  300 to  600: TT 0.9787 to 1.1055 (largest at l 311), EE 0.9536 to 1.0700 (at l 472), TE shift -0.0227 to +0.0679 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9960 to 1.0108 (largest at l 920), EE 0.9610 to 1.0066 (at l 600), TE shift -0.0053 to +0.0100 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9937 to 1.0035 (largest at l 1074), EE 0.9882 to 1.0119 (at l 1089), TE shift -0.0050 to +0.0097 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9970 to 1.0039 (largest at l 1530), EE 0.9944 to 1.0050 (at l 1838), TE shift -0.0021 to +0.0044 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9985 to 1.0025 (largest at l 2142), EE 0.9965 to 1.0030 (at l 2482), TE shift -0.0012 to +0.0026 of sqrt(TT EE)
+      the Weyl potential over the standard one, a pointer to the lensing that the fit keeps standard:
+      z =   1090: 0.9980 at k 0.011, 0.9554 at k 0.031, 0.9420 at k 0.101, 0.9382 at k 0.301
+      z =    200: 0.9569 at k 0.011, 0.7204 at k 0.031, 0.7715 at k 0.101, 0.7599 at k 0.301
+      z =     10: 0.8340 at k 0.011, 0.1837 at k 0.031, 0.3944 at k 0.101, 0.3713 at k 0.301
+      z =      2: 0.7712 at k 0.011, -0.0694 at k 0.031, 0.2174 at k 0.101, 0.1894 at k 0.301
+      z =      1: 0.7495 at k 0.011, -0.1538 at k 0.031, 0.1582 at k 0.101, 0.1286 at k 0.301
+   run time so far 3770 s
+   tau free, refitted: chi^2 = 766.84 on 613 band powers (TT 284.6, TE 286.9, EE 226.8, each with its own block), priors 0.01 (A_planck) + 0.00 (tau), total 766.85
+      omega_b 0.02128, omega_c 0.12212, 100theta_MC 1.04213, n_s 1.00127, ln10^10A_s 3.21204, tau 0.14698, A_planck 0.99974, H0 66.14 km/s/Mpc
+      Delta chi^2 from the standard model +189.53, that is 13.8 sigma against the model at equal numbers of parameters; outer iterations 765.09, 766.81, 766.85; the start at the model's fit with the prior reaches 766.85, the start at the standard fit with tau free 766.87
+   run time so far 5435 s
+
+(iii-a) gathered mass, deficits unboosted (half the coefficient)
+   reference, at the standard fit's parameters without refitting: total chi^2 725.70, +142.69 from the standard model
+   the coefficient at redshift 1090: 0.3025 -> 0.3031 (largest change at z 500 to 3000: 0.0032), then 0.3031 -> 0.3031 (largest change at z 500 to 3000: 0.0000)
+   the ratio to the standard spectra at the standard fit's parameters:
+      l   30 to  100: TT 1.0067 to 1.0290 (largest at l 99), EE 0.9990 to 0.9999 (at l 99), TE shift -0.0080 to -0.0008 of sqrt(TT EE)
+      l  100 to  300: TT 1.0293 to 1.0496 (largest at l 299), EE 0.9956 to 1.0314 (at l 243), TE shift -0.0100 to +0.0315 of sqrt(TT EE)
+      l  300 to  600: TT 0.9878 to 1.0498 (largest at l 310), EE 0.9758 to 1.0354 (at l 472), TE shift -0.0119 to +0.0344 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9974 to 1.0051 (largest at l 923), EE 0.9797 to 1.0032 (at l 600), TE shift -0.0029 to +0.0050 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9967 to 1.0016 (largest at l 1074), EE 0.9940 to 1.0059 (at l 1202), TE shift -0.0026 to +0.0048 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9984 to 1.0018 (largest at l 1535), EE 0.9972 to 1.0025 (at l 1839), TE shift -0.0011 to +0.0022 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9991 to 1.0011 (largest at l 2148), EE 0.9983 to 1.0015 (at l 2483), TE shift -0.0006 to +0.0013 of sqrt(TT EE)
+   tau prior, refitted: chi^2 = 631.31 on 613 band powers (TT 221.2, TE 222.1, EE 201.3, each with its own block), priors 0.01 (A_planck) + 0.15 (tau), total 631.48
+      omega_b 0.02162, omega_c 0.12325, 100theta_MC 1.04133, n_s 0.97628, ln10^10A_s 3.04598, tau 0.05675, A_planck 1.00028, H0 65.77 km/s/Mpc
+      Delta chi^2 from the standard model +48.47, that is 7.0 sigma against the model at equal numbers of parameters; outer iterations 633.65, 631.46, 631.48
+      shifts from the standard fit, in its 1-sigma errors: omega_b -4.89, omega_c +1.92, 100theta_MC +1.67, n_s +3.10, ln10^10A_s -0.50, tau -0.17
+      with the ratio applied to the lensed spectra instead: chi^2 total 632.38
+      the ratio at the refitted parameters:
+      l   30 to  100: TT 1.0067 to 1.0289 (largest at l 99), EE 0.9990 to 1.0000 (at l 99), TE shift -0.0080 to -0.0009 of sqrt(TT EE)
+      l  100 to  300: TT 1.0291 to 1.0490 (largest at l 299), EE 0.9957 to 1.0310 (at l 243), TE shift -0.0100 to +0.0312 of sqrt(TT EE)
+      l  300 to  600: TT 0.9878 to 1.0491 (largest at l 307), EE 0.9761 to 1.0350 (at l 472), TE shift -0.0117 to +0.0339 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9975 to 1.0051 (largest at l 921), EE 0.9800 to 1.0033 (at l 600), TE shift -0.0028 to +0.0050 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9967 to 1.0016 (largest at l 1073), EE 0.9940 to 1.0060 (at l 1201), TE shift -0.0025 to +0.0048 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9984 to 1.0018 (largest at l 1532), EE 0.9972 to 1.0025 (at l 1839), TE shift -0.0010 to +0.0022 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9991 to 1.0011 (largest at l 2145), EE 0.9982 to 1.0015 (at l 2482), TE shift -0.0006 to +0.0013 of sqrt(TT EE)
+   run time so far 5908 s
+   tau free, refitted: chi^2 = 628.31 on 613 band powers (TT 219.5, TE 220.0, EE 202.5, each with its own block), priors 0.00 (A_planck) + 0.00 (tau), total 628.31
+      omega_b 0.02179, omega_c 0.12141, 100theta_MC 1.04149, n_s 0.98123, ln10^10A_s 3.14030, tau 0.10621, A_planck 0.99992, H0 66.58 km/s/Mpc
+      Delta chi^2 from the standard model +50.98, that is 7.1 sigma against the model at equal numbers of parameters; outer iterations 630.50, 628.29, 628.31; the start at the model's fit with the prior reaches 628.31, the start at the standard fit with tau free 628.31
+   run time so far 6700 s
+
+(iii-b) gathered mass, the light gathered as well
+   reference, at the standard fit's parameters without refitting: total chi^2 3818.60, +3235.59 from the standard model
+   the coefficient at redshift 1090: 0.0719 -> 0.0721 (largest change at z 500 to 3000: 0.0084), then 0.0721 -> 0.0721 (largest change at z 500 to 3000: 0.0000)
+   the ratio to the standard spectra at the standard fit's parameters:
+      l   30 to  100: TT 1.3731 to 2.9364 (largest at l 30), EE 0.9971 to 1.1560 (at l 30), TE shift -0.0758 to +0.3284 of sqrt(TT EE)
+      l  100 to  300: TT 1.1431 to 1.3688 (largest at l 100), EE 0.9876 to 1.0536 (at l 245), TE shift -0.0757 to +0.0786 of sqrt(TT EE)
+      l  300 to  600: TT 0.9617 to 1.1429 (largest at l 300), EE 0.9447 to 1.0560 (at l 470), TE shift -0.0263 to +0.0853 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9827 to 1.0155 (largest at l 600), EE 0.9510 to 1.0173 (at l 600), TE shift -0.0217 to +0.0109 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9943 to 1.0066 (largest at l 1454), EE 0.9892 to 1.0115 (at l 1000), TE shift -0.0048 to +0.0091 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9971 to 1.0065 (largest at l 1500), EE 0.9948 to 1.0051 (at l 1843), TE shift -0.0025 to +0.0048 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9985 to 1.0054 (largest at l 2019), EE 0.9963 to 1.0035 (at l 2491), TE shift -0.0019 to +0.0033 of sqrt(TT EE)
+   tau prior, refitted: chi^2 = 1579.01 on 613 band powers (TT 818.8, TE 419.9, EE 335.3, each with its own block), priors 2.29 (A_planck) + 4.48 (tau), total 1585.77
+      omega_b 0.01998, omega_c 0.11112, 100theta_MC 1.04211, n_s 1.08549, ln10^10A_s 3.00652, tau 0.06881, A_planck 1.00378, H0 69.12 km/s/Mpc
+      Delta chi^2 from the standard model +1002.76, that is 31.7 sigma against the model at equal numbers of parameters; outer iterations 1502.10, 1566.16, 1569.62, 1569.63
+      shifts from the standard fit, in its 1-sigma errors: omega_b -16.02, omega_c -6.98, 100theta_MC +4.17, n_s +28.09, ln10^10A_s -3.24, tau +1.60
+      with the ratio applied to the lensed spectra instead: chi^2 total 1589.32
+      the ratio at the refitted parameters:
+      l   30 to  100: TT 1.3982 to 3.1282 (largest at l 30), EE 0.9970 to 1.2518 (at l 30), TE shift -0.0794 to +0.5049 of sqrt(TT EE)
+      l  100 to  300: TT 1.1425 to 1.3936 (largest at l 100), EE 0.9886 to 1.0523 (at l 242), TE shift -0.0794 to +0.0802 of sqrt(TT EE)
+      l  300 to  600: TT 0.9601 to 1.1422 (largest at l 300), EE 0.9452 to 1.0555 (at l 469), TE shift -0.0261 to +0.0850 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9838 to 1.0161 (largest at l 600), EE 0.9513 to 1.0172 (at l 600), TE shift -0.0218 to +0.0110 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9940 to 1.0069 (largest at l 1418), EE 0.9891 to 1.0115 (at l 1000), TE shift -0.0049 to +0.0091 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9969 to 1.0066 (largest at l 1500), EE 0.9946 to 1.0053 (at l 1845), TE shift -0.0026 to +0.0050 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9985 to 1.0057 (largest at l 2012), EE 0.9960 to 1.0038 (at l 2493), TE shift -0.0020 to +0.0034 of sqrt(TT EE)
+      the Weyl potential over the standard one, a pointer to the lensing that the fit keeps standard:
+      z =   1090: 0.9971 at k 0.011, 0.9543 at k 0.031, 0.9474 at k 0.101, 0.9437 at k 0.301
+      z =    200: 0.8415 at k 0.011, 0.6242 at k 0.031, 0.6498 at k 0.101, 0.6574 at k 0.301
+      z =     10: 0.3229 at k 0.011, -0.1185 at k 0.031, -0.0142 at k 0.101, 0.0195 at k 0.301
+      z =      2: -0.1322 at k 0.011, -0.3527 at k 0.031, -0.2866 at k 0.101, -0.2647 at k 0.301
+      z =      1: -0.2646 at k 0.011, -0.3229 at k 0.031, -0.2943 at k 0.101, -0.2845 at k 0.301
+   run time so far 7307 s
+   tau free, refitted: chi^2 = 1570.75 on 613 band powers (TT 834.5, TE 407.7, EE 335.7, each with its own block), priors 1.90 (A_planck) + 0.00 (tau), total 1572.65
+      omega_b 0.02026, omega_c 0.10865, 100theta_MC 1.04231, n_s 1.08972, ln10^10A_s 3.11602, tau 0.12596, A_planck 1.00345, H0 70.38 km/s/Mpc
+      Delta chi^2 from the standard model +995.32, that is 31.5 sigma against the model at equal numbers of parameters; outer iterations 1483.15, 1553.31, 1555.55, 1555.60; the start at the model's fit with the prior reaches 1572.99, the start at the standard fit with tau free 1572.65
+   run time so far 8394 s
+
+(iii-r) gathered mass, the mean linear response
+   reference, at the standard fit's parameters without refitting: total chi^2 923.93, +340.92 from the standard model
+   the coefficient at redshift 1090: 0.2059 -> 0.2064 (largest change at z 500 to 3000: 0.0042), then 0.2064 -> 0.2064 (largest change at z 500 to 3000: 0.0000)
+   the ratio to the standard spectra at the standard fit's parameters:
+      l   30 to  100: TT 1.0108 to 1.0461 (largest at l 99), EE 0.9987 to 0.9999 (at l 99), TE shift -0.0122 to -0.0012 of sqrt(TT EE)
+      l  100 to  300: TT 1.0465 to 1.0778 (largest at l 299), EE 0.9939 to 1.0418 (at l 243), TE shift -0.0155 to +0.0458 of sqrt(TT EE)
+      l  300 to  600: TT 0.9806 to 1.0784 (largest at l 314), EE 0.9643 to 1.0478 (at l 472), TE shift -0.0163 to +0.0514 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9939 to 1.0073 (largest at l 922), EE 0.9696 to 1.0043 (at l 600), TE shift -0.0062 to +0.0071 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9950 to 1.0025 (largest at l 1079), EE 0.9918 to 1.0072 (at l 1202), TE shift -0.0031 to +0.0070 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9977 to 1.0028 (largest at l 1529), EE 0.9963 to 1.0031 (at l 1840), TE shift -0.0013 to +0.0031 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9988 to 1.0019 (largest at l 2139), EE 0.9976 to 1.0020 (at l 2484), TE shift -0.0008 to +0.0019 of sqrt(TT EE)
+   tau prior, refitted: chi^2 = 695.74 on 613 band powers (TT 250.0, TE 256.1, EE 210.1, each with its own block), priors 0.02 (A_planck) + 0.31 (tau), total 696.08
+      omega_b 0.02123, omega_c 0.12381, 100theta_MC 1.04154, n_s 0.98519, ln10^10A_s 3.04410, tau 0.05792, A_planck 1.00039, H0 65.33 km/s/Mpc
+      Delta chi^2 from the standard model +113.07, that is 10.6 sigma against the model at equal numbers of parameters; outer iterations 704.09, 695.96, 696.08, 696.08
+      shifts from the standard fit, in its 1-sigma errors: omega_b -7.53, omega_c +2.34, 100theta_MC +2.32, n_s +5.14, ln10^10A_s -0.63, tau -0.00
+      with the ratio applied to the lensed spectra instead: chi^2 total 698.24
+      the ratio at the refitted parameters:
+      l   30 to  100: TT 1.0108 to 1.0458 (largest at l 99), EE 0.9987 to 1.0000 (at l 99), TE shift -0.0122 to -0.0013 of sqrt(TT EE)
+      l  100 to  300: TT 1.0462 to 1.0767 (largest at l 299), EE 0.9942 to 1.0412 (at l 243), TE shift -0.0156 to +0.0454 of sqrt(TT EE)
+      l  300 to  600: TT 0.9808 to 1.0769 (largest at l 309), EE 0.9649 to 1.0472 (at l 471), TE shift -0.0160 to +0.0506 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9943 to 1.0073 (largest at l 918), EE 0.9702 to 1.0044 (at l 600), TE shift -0.0059 to +0.0072 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9949 to 1.0026 (largest at l 1077), EE 0.9918 to 1.0073 (at l 1202), TE shift -0.0031 to +0.0070 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9977 to 1.0028 (largest at l 1525), EE 0.9962 to 1.0032 (at l 1839), TE shift -0.0013 to +0.0032 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9988 to 1.0020 (largest at l 2133), EE 0.9976 to 1.0020 (at l 2484), TE shift -0.0008 to +0.0019 of sqrt(TT EE)
+   run time so far 8945 s
+
+(iii-w4) gathered mass, window k^4/(k^4 + (aH)^4)
+   reference, at the standard fit's parameters without refitting: total chi^2 1245.65, +662.64 from the standard model
+   the coefficient at redshift 1090: 0.3025 -> 0.3038 (largest change at z 500 to 3000: 0.0067), then 0.3038 -> 0.3038 (largest change at z 500 to 3000: 0.0000)
+   the ratio to the standard spectra at the standard fit's parameters:
+      l   30 to  100: TT 1.0150 to 1.0648 (largest at l 99), EE 0.9977 to 0.9999 (at l 99), TE shift -0.0177 to -0.0022 of sqrt(TT EE)
+      l  100 to  300: TT 1.0653 to 1.1099 (largest at l 299), EE 0.9896 to 1.0671 (at l 243), TE shift -0.0212 to +0.0656 of sqrt(TT EE)
+      l  300 to  600: TT 0.9792 to 1.1108 (largest at l 315), EE 0.9522 to 1.0734 (at l 473), TE shift -0.0237 to +0.0708 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9953 to 1.0109 (largest at l 925), EE 0.9596 to 1.0065 (at l 600), TE shift -0.0056 to +0.0099 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9938 to 1.0033 (largest at l 1076), EE 0.9881 to 1.0121 (at l 1090), TE shift -0.0051 to +0.0097 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9970 to 1.0039 (largest at l 1536), EE 0.9945 to 1.0050 (at l 1839), TE shift -0.0021 to +0.0043 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9984 to 1.0024 (largest at l 2150), EE 0.9965 to 1.0029 (at l 2483), TE shift -0.0012 to +0.0025 of sqrt(TT EE)
+   tau prior, refitted: chi^2 = 777.62 on 613 band powers (TT 288.4, TE 296.0, EE 223.1, each with its own block), priors 0.03 (A_planck) + 0.43 (tau), total 778.08
+      omega_b 0.02092, omega_c 0.12639, 100theta_MC 1.04184, n_s 0.99271, ln10^10A_s 3.04472, tau 0.05860, A_planck 1.00044, H0 64.32 km/s/Mpc
+      Delta chi^2 from the standard model +195.07, that is 14.0 sigma against the model at equal numbers of parameters; outer iterations 798.69, 777.51, 778.08, 778.08
+      shifts from the standard fit, in its 1-sigma errors: omega_b -9.64, omega_c +4.23, 100theta_MC +3.30, n_s +6.86, ln10^10A_s -0.58, tau +0.10
+      with the ratio applied to the lensed spectra instead: chi^2 total 781.74
+      the ratio at the refitted parameters:
+      l   30 to  100: TT 1.0150 to 1.0636 (largest at l 99), EE 0.9978 to 1.0000 (at l 99), TE shift -0.0174 to -0.0024 of sqrt(TT EE)
+      l  100 to  300: TT 1.0642 to 1.1069 (largest at l 299), EE 0.9902 to 1.0651 (at l 242), TE shift -0.0211 to +0.0642 of sqrt(TT EE)
+      l  300 to  600: TT 0.9792 to 1.1073 (largest at l 309), EE 0.9536 to 1.0713 (at l 471), TE shift -0.0230 to +0.0688 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9963 to 1.0109 (largest at l 920), EE 0.9611 to 1.0067 (at l 600), TE shift -0.0051 to +0.0100 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9937 to 1.0036 (largest at l 1074), EE 0.9882 to 1.0120 (at l 1089), TE shift -0.0051 to +0.0097 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9970 to 1.0039 (largest at l 1530), EE 0.9944 to 1.0050 (at l 1838), TE shift -0.0021 to +0.0044 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9985 to 1.0025 (largest at l 2142), EE 0.9965 to 1.0030 (at l 2482), TE shift -0.0012 to +0.0026 of sqrt(TT EE)
+   run time so far 9503 s
+
+(iii-w2h) gathered mass, window k^2/(k^2 + (2aH)^2)
+   reference, at the standard fit's parameters without refitting: total chi^2 1155.14, +572.14 from the standard model
+   the coefficient at redshift 1090: 0.3025 -> 0.3038 (largest change at z 500 to 3000: 0.0066), then 0.3038 -> 0.3038 (largest change at z 500 to 3000: 0.0000)
+   the ratio to the standard spectra at the standard fit's parameters:
+      l   30 to  100: TT 1.0113 to 1.0521 (largest at l 99), EE 0.9989 to 1.0000 (at l 99), TE shift -0.0120 to -0.0003 of sqrt(TT EE)
+      l  100 to  300: TT 1.0526 to 1.1023 (largest at l 299), EE 0.9946 to 1.0547 (at l 243), TE shift -0.0173 to +0.0592 of sqrt(TT EE)
+      l  300 to  600: TT 0.9773 to 1.1038 (largest at l 319), EE 0.9523 to 1.0678 (at l 474), TE shift -0.0227 to +0.0671 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9942 to 1.0104 (largest at l 925), EE 0.9595 to 1.0062 (at l 600), TE shift -0.0065 to +0.0098 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9937 to 1.0033 (largest at l 1077), EE 0.9882 to 1.0115 (at l 1202), TE shift -0.0050 to +0.0096 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9970 to 1.0038 (largest at l 1535), EE 0.9945 to 1.0049 (at l 1839), TE shift -0.0021 to +0.0043 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9984 to 1.0024 (largest at l 2149), EE 0.9966 to 1.0029 (at l 2483), TE shift -0.0012 to +0.0025 of sqrt(TT EE)
+   tau prior, refitted: chi^2 = 765.14 on 613 band powers (TT 284.8, TE 288.9, EE 220.5, each with its own block), priors 0.04 (A_planck) + 0.50 (tau), total 765.67
+      omega_b 0.02099, omega_c 0.12525, 100theta_MC 1.04190, n_s 0.99068, ln10^10A_s 3.04527, tau 0.05895, A_planck 1.00048, H0 64.77 km/s/Mpc
+      Delta chi^2 from the standard model +182.66, that is 13.5 sigma against the model at equal numbers of parameters; outer iterations 784.37, 765.27, 765.68, 765.67
+      shifts from the standard fit, in its 1-sigma errors: omega_b -9.14, omega_c +3.39, 100theta_MC +3.48, n_s +6.39, ln10^10A_s -0.55, tau +0.15
+      with the ratio applied to the lensed spectra instead: chi^2 total 769.13
+      the ratio at the refitted parameters:
+      l   30 to  100: TT 1.0114 to 1.0512 (largest at l 99), EE 0.9990 to 1.0001 (at l 99), TE shift -0.0119 to -0.0002 of sqrt(TT EE)
+      l  100 to  300: TT 1.0517 to 1.0997 (largest at l 299), EE 0.9950 to 1.0531 (at l 242), TE shift -0.0172 to +0.0581 of sqrt(TT EE)
+      l  300 to  600: TT 0.9774 to 1.1005 (largest at l 314), EE 0.9536 to 1.0660 (at l 472), TE shift -0.0220 to +0.0653 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9947 to 1.0105 (largest at l 920), EE 0.9608 to 1.0063 (at l 600), TE shift -0.0060 to +0.0099 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9936 to 1.0035 (largest at l 1074), EE 0.9882 to 1.0115 (at l 1201), TE shift -0.0049 to +0.0096 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9969 to 1.0039 (largest at l 1530), EE 0.9945 to 1.0049 (at l 1838), TE shift -0.0020 to +0.0044 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9984 to 1.0025 (largest at l 2142), EE 0.9965 to 1.0030 (at l 2482), TE shift -0.0012 to +0.0026 of sqrt(TT EE)
+   run time so far 10050 s
+
+(iii-z200) gathered mass, boost off below redshift 200
+   reference, at the standard fit's parameters without refitting: total chi^2 1189.99, +606.98 from the standard model
+   the coefficient at redshift 1090: 0.3025 -> 0.3038 (largest change at z 500 to 3000: 0.0067), then 0.3038 -> 0.3038 (largest change at z 500 to 3000: 0.0000)
+   the ratio to the standard spectra at the standard fit's parameters:
+      l   30 to  100: TT 1.0082 to 1.0492 (largest at l 99), EE 0.9981 to 1.0000 (at l 99), TE shift -0.0158 to -0.0015 of sqrt(TT EE)
+      l  100 to  300: TT 1.0498 to 1.1056 (largest at l 299), EE 0.9912 to 1.0636 (at l 243), TE shift -0.0203 to +0.0639 of sqrt(TT EE)
+      l  300 to  600: TT 0.9800 to 1.1072 (largest at l 319), EE 0.9522 to 1.0720 (at l 473), TE shift -0.0235 to +0.0698 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9971 to 1.0123 (largest at l 927), EE 0.9595 to 1.0064 (at l 600), TE shift -0.0059 to +0.0099 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9947 to 1.0041 (largest at l 1080), EE 0.9881 to 1.0119 (at l 1090), TE shift -0.0051 to +0.0097 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9977 to 1.0047 (largest at l 1538), EE 0.9945 to 1.0050 (at l 1839), TE shift -0.0021 to +0.0043 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9993 to 1.0032 (largest at l 2154), EE 0.9965 to 1.0029 (at l 2483), TE shift -0.0012 to +0.0025 of sqrt(TT EE)
+   tau prior, refitted: chi^2 = 771.59 on 613 band powers (TT 287.4, TE 292.9, EE 223.5, each with its own block), priors 0.03 (A_planck) + 0.49 (tau), total 772.12
+      omega_b 0.02099, omega_c 0.12581, 100theta_MC 1.04189, n_s 0.99046, ln10^10A_s 3.04471, tau 0.05892, A_planck 1.00046, H0 64.58 km/s/Mpc
+      Delta chi^2 from the standard model +189.11, that is 13.8 sigma against the model at equal numbers of parameters; outer iterations 792.00, 771.63, 772.12, 772.11
+      shifts from the standard fit, in its 1-sigma errors: omega_b -9.18, omega_c +3.80, 100theta_MC +3.46, n_s +6.35, ln10^10A_s -0.59, tau +0.15
+      with the ratio applied to the lensed spectra instead: chi^2 total 775.75
+      the ratio at the refitted parameters:
+      l   30 to  100: TT 1.0082 to 1.0484 (largest at l 99), EE 0.9981 to 1.0000 (at l 99), TE shift -0.0156 to -0.0015 of sqrt(TT EE)
+      l  100 to  300: TT 1.0491 to 1.1028 (largest at l 299), EE 0.9917 to 1.0618 (at l 242), TE shift -0.0202 to +0.0626 of sqrt(TT EE)
+      l  300 to  600: TT 0.9800 to 1.1036 (largest at l 314), EE 0.9535 to 1.0701 (at l 472), TE shift -0.0227 to +0.0680 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9973 to 1.0123 (largest at l 922), EE 0.9609 to 1.0066 (at l 600), TE shift -0.0056 to +0.0100 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9945 to 1.0043 (largest at l 1078), EE 0.9882 to 1.0119 (at l 1089), TE shift -0.0050 to +0.0097 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9976 to 1.0048 (largest at l 1532), EE 0.9944 to 1.0050 (at l 1838), TE shift -0.0021 to +0.0044 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9993 to 1.0033 (largest at l 2146), EE 0.9965 to 1.0030 (at l 2482), TE shift -0.0012 to +0.0026 of sqrt(TT EE)
+   run time so far 10581 s
+
+(ii-z200) whole field, boost off below redshift 200
+   reference, at the standard fit's parameters without refitting: total chi^2 600.87, +17.87 from the standard model
+   the coefficient at redshift 1090: 0.0271 -> 0.0271 (largest change at z 500 to 3000: 0.0122), then 0.0271 -> 0.0271 (largest change at z 500 to 3000: 0.0000)
+   the ratio to the standard spectra at the standard fit's parameters:
+      l   30 to  100: TT 1.0012 to 1.0076 (largest at l 99), EE 0.9998 to 1.0000 (at l 99), TE shift -0.0029 to -0.0003 of sqrt(TT EE)
+      l  100 to  300: TT 1.0077 to 1.0137 (largest at l 299), EE 0.9991 to 1.0046 (at l 247), TE shift -0.0041 to +0.0087 of sqrt(TT EE)
+      l  300 to  600: TT 0.9931 to 1.0137 (largest at l 300), EE 0.9943 to 1.0055 (at l 571), TE shift -0.0032 to +0.0113 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9975 to 1.0020 (largest at l 600), EE 0.9950 to 1.0017 (at l 600), TE shift -0.0028 to +0.0018 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9987 to 1.0009 (largest at l 1086), EE 0.9987 to 1.0013 (at l 1203), TE shift -0.0007 to +0.0017 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9994 to 1.0009 (largest at l 1500), EE 0.9993 to 1.0006 (at l 1842), TE shift -0.0003 to +0.0008 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9997 to 1.0007 (largest at l 2045), EE 0.9995 to 1.0004 (at l 2489), TE shift -0.0002 to +0.0005 of sqrt(TT EE)
+   tau prior, refitted: chi^2 = 591.90 on 613 band powers (TT 206.8, TE 196.3, EE 196.8, each with its own block), priors 0.04 (A_planck) + 0.32 (tau), total 592.26
+      omega_b 0.02208, omega_c 0.12035, 100theta_MC 1.04094, n_s 0.96751, ln10^10A_s 3.04936, tau 0.05798, A_planck 1.00048, H0 67.01 km/s/Mpc
+      Delta chi^2 from the standard model +9.25, that is 3.0 sigma against the model at equal numbers of parameters; outer iterations 592.38, 592.26, 592.26
+      shifts from the standard fit, in its 1-sigma errors: omega_b -1.77, omega_c -0.20, 100theta_MC +0.41, n_s +1.09, ln10^10A_s -0.26, tau +0.01
+      with the ratio applied to the lensed spectra instead: chi^2 total 592.39
+      the ratio at the refitted parameters:
+      l   30 to  100: TT 1.0012 to 1.0076 (largest at l 99), EE 0.9998 to 1.0000 (at l 99), TE shift -0.0029 to -0.0003 of sqrt(TT EE)
+      l  100 to  300: TT 1.0077 to 1.0137 (largest at l 298), EE 0.9991 to 1.0045 (at l 246), TE shift -0.0041 to +0.0086 of sqrt(TT EE)
+      l  300 to  600: TT 0.9931 to 1.0136 (largest at l 300), EE 0.9944 to 1.0055 (at l 571), TE shift -0.0031 to +0.0112 of sqrt(TT EE)
+      l  600 to 1000: TT 0.9975 to 1.0020 (largest at l 600), EE 0.9950 to 1.0016 (at l 600), TE shift -0.0028 to +0.0017 of sqrt(TT EE)
+      l 1000 to 1500: TT 0.9987 to 1.0009 (largest at l 1086), EE 0.9987 to 1.0013 (at l 1203), TE shift -0.0007 to +0.0017 of sqrt(TT EE)
+      l 1500 to 2000: TT 0.9994 to 1.0009 (largest at l 1500), EE 0.9993 to 1.0006 (at l 1842), TE shift -0.0003 to +0.0008 of sqrt(TT EE)
+      l 2000 to 2508: TT 0.9997 to 1.0007 (largest at l 2043), EE 0.9995 to 1.0004 (at l 2489), TE shift -0.0002 to +0.0005 of sqrt(TT EE)
+   run time so far 11008 s
+
+Summary: refitted chi^2 on the 613 band powers plus the priors, and the difference from the standard model
+   tau prior 0.054 +- 0.007:
+      (i) standard: total 583.01 (Plik lite 582.65), Delta +0.00, 0.0 sigma; tau 0.0579
+      (ii) drive on the whole field: total 592.12 (Plik lite 591.78), Delta +9.11, 3.0 sigma; tau 0.0579
+      (iii) drive on gathered mass: total 774.86 (Plik lite 774.39), Delta +191.85, 13.9 sigma; tau 0.0586
+      (iii-a) gathered mass, deficits unboosted (half the coefficient): total 631.48 (Plik lite 631.31), Delta +48.47, 7.0 sigma; tau 0.0568
+      (iii-b) gathered mass, the light gathered as well: total 1585.77 (Plik lite 1579.01), Delta +1002.76, 31.7 sigma; tau 0.0688
+      (iii-r) gathered mass, the mean linear response: total 696.08 (Plik lite 695.74), Delta +113.07, 10.6 sigma; tau 0.0579
+      (iii-w4) gathered mass, window k^4/(k^4 + (aH)^4): total 778.08 (Plik lite 777.62), Delta +195.07, 14.0 sigma; tau 0.0586
+      (iii-w2h) gathered mass, window k^2/(k^2 + (2aH)^2): total 765.67 (Plik lite 765.14), Delta +182.66, 13.5 sigma; tau 0.0589
+      (iii-z200) gathered mass, boost off below redshift 200: total 772.12 (Plik lite 771.59), Delta +189.11, 13.8 sigma; tau 0.0589
+      (ii-z200) whole field, boost off below redshift 200: total 592.26 (Plik lite 591.90), Delta +9.25, 3.0 sigma; tau 0.0580
+   tau free:
+      (i) standard: total 577.33 (Plik lite 577.33), Delta +0.00, 0.0 sigma; tau 0.1183
+      (ii) drive on the whole field: total 586.73 (Plik lite 586.73), Delta +9.40, 3.1 sigma; tau 0.1204
+      (iii) drive on gathered mass: total 766.85 (Plik lite 766.84), Delta +189.53, 13.8 sigma; tau 0.1470
+      (iii-a) gathered mass, deficits unboosted (half the coefficient): total 628.31 (Plik lite 628.31), Delta +50.98, 7.1 sigma; tau 0.1062
+      (iii-b) gathered mass, the light gathered as well: total 1572.65 (Plik lite 1570.75), Delta +995.32, 31.5 sigma; tau 0.1260
+
+Run time 11008 s.

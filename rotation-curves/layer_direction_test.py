@@ -1,16 +1,16 @@
 """The direction of a new layer, tested on the innermost points of strongly boosted SPARC galaxies against their
-speeds through the fabric (Paper II, section 3.1 and Table 1).
+speeds through the fabric (Paper I §5.2).
 
-Paper II section 3.1 adopts as an identification that each smoothing lays its new layer across the transmitted flux,
+Paper I §3.3 adopts as an identification that each smoothing lays its new layer across the transmitted flux,
 and this test selects that rule over laying the layer across the local interior gradient of the freshly smoothed
 domain. The two are called the flux rule and the gradient rule here. A body that moves at speed v through the fabric
 leaves its stored axes trailing by
     Delta = F 2 v T nu^p,    T = (1/Gamma) (nu - 1 + delta)/delta,
 with T the mean interval between smoothings at stretch nu and 1/Gamma the mean interval between renewal events at a
-domain (Paper II Eq. (8)). 1/Gamma = delta tau_eq spans 190 to 650 yr over the tightened kinetic window of Paper II
-section 4.1, which gives T = 1,200 to 4,100 yr at the crossover field, as section 3.1 states. The flux rule has p = 0
-and F = 0.85 to 0.92 (Paper II Appendix A.3). The gradient rule has p = 1 and F = 1.0 to 2.6, its logarithmic factor of
-section 3.1 inside a body whose arrangement ends at 5.4 to 100 body radii. Both factors are the first-order solutions
+domain (Paper I Eq. (16)). 1/Gamma = delta tau_eq spans 190 to 650 yr over the tightened kinetic window of Paper I
+§4.1, which gives T = 1,200 to 4,100 yr at the crossover field, as §5.2 states. The flux rule has p = 0
+and F = 0.85 to 0.92 (Paper I Appendix A.2). The gradient rule has p = 1 and F = 1.0 to 2.6, its logarithmic factor of
+§5.2 inside a body whose arrangement ends at 5.4 to 100 body radii. Both factors are the first-order solutions
 of kinetics/steady_dipole.py. Under the gradient rule the boost at the innermost points of strongly boosted galaxies
 falls where the trail nears the radius, so their residuals from the radial-acceleration relation would fall with the
 speed and with the trail. The flux rule predicts no such fall.
@@ -19,11 +19,11 @@ Steps.
   1. The fit. The boost law of Paper I, Eq. (8) (code T3 in refit_core.py), at delta = 0.19 and a0 = 0.976e-10 m/s^2.
      The free volume is the constrained fit's, rounded to 0.19 as Paper I does for derived quantities, and the scale
      lies between the constrained fit's best scales of 0.973e-10 and 0.981e-10 m/s^2 at H0 = 67.4 and 73 km/s/Mpc
-     (Paper I section 5.3). The law acts on SPARC's tabulated baryonic field. Every galaxy's mass-to-light ratios,
+     (Paper I §6.1). The law acts on SPARC's tabulated baryonic field. Every galaxy's mass-to-light ratios,
      distance and inclination are refitted by the fit machinery of refit_core.py, over all points with a positive
      baryonic field. The residual at a point is log10(g_obs/q^2) - log10(g_law).
   2. The sample. The galaxies whose innermost valid point the law boosts by more than 5 (the wide sample, the 32
-     strongly boosted galaxies of Paper II) and, among them, those boosted by more than 10, the boost being
+     strongly boosted galaxies of Paper I §5.2) and, among them, those boosted by more than 10, the boost being
      nu(g_bar/a0) at the fitted ratios.
   3. The speeds. The heliocentric velocity and position of each galaxy, read from the replies in the data folder,
      converted to the frame of the microwave background with the Sun's motion of 369.82 km/s toward
@@ -50,7 +50,7 @@ Steps.
      displacement for the boost left; H0 = 67.4 km/s/Mpc and a relative transverse velocity of 100 and 300 km/s per
      component for the speeds.
 
-The numbers of Paper II section 3.1 and Table 1, by section of the results file:
+The numbers of Paper I §5.2 and Appendix B.2, by section of the results file:
   1: the 32 galaxies of the wide sample and the 9 boosted by more than 10; the innermost errors sigma_obs of
      UGCA 444, DDO 64 and NGC 3109, 0.351, 0.639 and 0.232 dex.
   2: the flow speeds of 515 to 694 km/s, a factor of 1.35.
@@ -68,7 +68,7 @@ and the data folder given as the first argument, data/sparc-velocities-2026-11-2
 The reader fetches it with fetch_sesame.py, fetch_vizier.py, fetch_vizier_hi.py and fetch_retry.py, in that order.
 Its four manifests, sesame-manifest.tsv, vizier-manifest.tsv, vizier-hi-manifest.tsv and vizier-retry-manifest.tsv,
 list every query with its address, time and the SHA-256 of its reply, and the folder's SHA256SUMS gives the
-checksums of the replies that Paper II used. The script reads the replies as text only.
+checksums of the replies that Paper I uses. The script reads the replies as text only.
 Output: rotation-curves/layer_direction_test-results.txt.
 
 Run from the repository root (six to eight minutes; numpy and scipy):
@@ -99,7 +99,7 @@ import boost_left as BL                        # noqa: E402
 
 DELTA, A0 = 0.19, 0.976e-10                    # the free volume and the scale of the fit (step 1 of the header)
 LAM = math.log1p(DELTA)
-T_EVENT = (190.0, 650.0)                       # yr, 1/Gamma over the tightened kinetic window (Paper II section 4.1)
+T_EVENT = (190.0, 650.0)                       # yr, 1/Gamma over the tightened kinetic window (Paper I §4.1)
 RULE = {"grad": "the gradient rule", "flux": "the flux rule"}
 FAC = {"grad": (1.0, 2.6), "flux": (0.85, 0.92)}   # the first-order factors F (kinetics/steady_dipole.py)
 POW = {"grad": 1, "flux": 0}

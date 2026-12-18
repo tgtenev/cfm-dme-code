@@ -7,7 +7,7 @@ field/stability_threshold_mc-sc0.txt. The script then varies the fold's symmetry
 of neighbours, the fluctuation corrections (three-dimensional values against mean field) and a tail of the coupling
 (lattice sums of 1/r^p, validated against the published Lennard-Jones sums), and gives the band that these span.
 
-Supports Paper II section 5.3 and Table 1: the ordering point of about 9.75 for twelve neighbours and about 4.5 for
+Supports Paper I §4.2: the ordering point of about 9.75 for twelve neighbours and about 4.5 for
 six, and the band of 4.40 to 15.50 across the fold's symmetry, the number of neighbours and the fluctuation
 corrections, against which kinetics/kinetic_windows.py gives the margins of 5.7 and 3.6.
 

@@ -1,0 +1,20 @@
+MOND on the six group stacks and the seven relaxed clusters (mond_groups_clusters.py)
+the working pair: free volume delta_fv = 0.19, scale a0 = 9.7600e-11 m/s^2; lambda = 0.17395, deep-regime factor delta_fv/lambda = 1.0922, deep normalization a0 delta_fv/lambda = 1.0660e-10 m/s^2
+1. The six group stacks, 72 points: chi2 and the model over the data in the bands 0.1 to 0.3, 0.3 to 1 and 1 to 3 Mpc
+   the law off, one proportion in the halo shape continued, at 6.59      63.5   1.15, 1.02, 0.90
+   the law on all the baryons, no dark mass                             135.3   0.61, 0.92, 1.26
+   known answers returned: 135.3 and 63.5 at 6.59, as proportion_by_system.py gives them
+   the baryons alone, Newtonian                                         796.7   0.13, 0.14, 0.16
+   MOND, no external field                                              139.0   0.65, 0.98, 1.33
+   MOND in its own ambient field, 0.040                                 125.5   0.65, 0.99, 1.26
+
+2. The seven clusters: the median over the seven of the rms of log10(predicted over hydrostatic mass) at 0.05 to 1 r500, in dex,
+   and the median predicted over hydrostatic mass at 0.1, 0.3, 0.5 and 1 r500
+   the law off at its best proportion, 6.57                           0.050 dex   (0.95, 0.95, 0.93, 1.01)
+   the law on at the cosmic proportion                                0.066 dex   (0.83, 0.87, 0.90, 1.06)
+   known answers returned: 0.050 and 0.066 dex, as proportion_by_system.py gives them
+   the baryons alone, Newtonian                                       0.951 dex   (0.10, 0.10, 0.11, 0.13)
+   MOND, no external field                                            0.458 dex   (0.25, 0.31, 0.41, 0.59)
+   MOND in its own ambient field, 0.040                               0.458 dex   (0.25, 0.31, 0.41, 0.59)
+   known answer returned: MOND with no external field gives 0.25, 0.31 and 0.59 of the hydrostatic field at 0.1, 0.3 and 1 r500,
+   as mond_lenses_groups_clusters-results.txt section 1 gives it; the median ratio of masses equals the median ratio of fields at a radius
